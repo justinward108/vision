@@ -12,7 +12,7 @@ The tool catalog contains the 64 teaching-card tools from `Recovery_Meeting_Mega
 | `/tools` | Browse by name or ID, with pagination |
 | `/tool` | Explain a selected tool and show its original resource |
 | `/exercise` | Optional neutral prompts with Begin, Next or skip, Back, Clarify, Pause, Resume and Stop |
-| `/ask` | Cited recovery, mental-health and treatment information |
+| `/ask` | Cited recovery-program, mental-health and treatment information |
 | `/medication` | Information about approved uses, common off-label uses, evidence, side effects and warnings, with country supplied |
 | `/worksheet` | Search for the original worksheet or resource and check download/access requirements |
 | `/resources` | Search by city/region and country, prioritizing non-police crisis and peer services |
@@ -23,7 +23,24 @@ Information commands call OpenAI Responses with web search. The default model is
 
 Medication instructions distinguish approved and off-label uses and require an appropriate source for the latter. The policy excludes personal diagnosis, medication selection, dosing, tapering and recommendations to change treatment. Emergency support covers possible suicide, self-harm, overdose, severe reactions, dangerous withdrawal and imminent harm. An early keyword check supplements the model's safety instructions. It is not a reliable clinical risk assessment or a monitoring service.
 
-Resource searches request current coverage, hours, eligibility and police-involvement policies from first-party sources. Unknown policies must be labeled unknown. Health answers are restricted to the source domains listed in `recovery_bot/policy.py`. Resource searches allow broader domains to find local community providers. Citation validation confirms that links were returned by the search tool. It does not prove that every claim is accurate or that a provider's policy is unchanged.
+Resource searches request current coverage, hours, eligibility and police-involvement policies from first-party sources. Unknown policies must be labeled unknown. Medication answers use the clinical/skills source domains listed in `recovery_bot/policy.py`. Other informational answers can also cite official recovery-program domains. Resource searches allow broader domains to find local community providers. Citation validation confirms that links were returned by the search tool. It does not prove that every claim is accurate or that a provider's policy is unchanged.
+
+## Recovery programs
+
+Use `/ask` for questions about 12-step fellowships and secular, spiritual or faith-based recovery programs. Coverage includes steps, traditions, sponsorship, meeting formats, program terminology, literature, participation and requested factual comparisons. Official starting points are kept in `data/programs.json`.
+
+| Program | Official source |
+| --- | --- |
+| Alcoholics Anonymous | https://www.aa.org/ |
+| Narcotics Anonymous | https://na.org/ |
+| Sex and Love Addicts Anonymous or SLAA | https://slaafws.org/ |
+| Women for Sobriety or WFS | https://www.womenforsobriety.org/ |
+| Celebrate Recovery | https://celebraterecovery.com/ |
+| Recovery Dharma | https://recoverydharma.org/ |
+
+Women for Sobriety describes its meetings as secular. Vision attributes each program's stated beliefs and practices to its official sources and explains local variation when verified. Its instructions require neutral comparisons, respect for participant beliefs and sexual identities, and verification of meeting information. Fellowship literature is a source for program descriptions, not clinical claims about medication safety or effectiveness. Program pages are therefore excluded from the medication command's source filter and citation validation.
+
+The 64-tool exercise catalog retains its existing scope. Recovery-program questions use the sourced information flow and existing topic checks and limits.
 
 ## Usage and privacy
 
@@ -77,7 +94,7 @@ The service creates `/var/lib/vision` and restricts filesystem writes to it. Con
 
 ## Validation and launch status
 
-Twenty-seven local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
+Thirty-two local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
 
 Linux service startup, Discord server installation, model access and live clinical-answer quality still need acceptance testing. Before a public launch, review a sample of medication, off-label, resource, adversarial and crisis answers with a qualified reviewer and test in a private Discord server. Actual source content, clinical accuracy and local service availability cannot be established by mocked responses.
 

@@ -9,9 +9,9 @@ from urllib.parse import urlparse
 import aiohttp
 
 from .budget import Budget
-from .catalog import TOOLS
+from .catalog import PROGRAMS, TOOLS
 from .config import Settings
-from .policy import EMERGENCY_MESSAGE, HEALTH_DOMAINS, OFF_TOPIC_MESSAGE, SYSTEM_PROMPT, TOPIC_PROMPT, possible_emergency
+from .policy import EMERGENCY_MESSAGE, HEALTH_DOMAINS, INFORMATION_DOMAINS, OFF_TOPIC_MESSAGE, SYSTEM_PROMPT, TOPIC_PROMPT, possible_emergency
 
 
 class AnswerUnavailable(Exception):
@@ -38,7 +38,7 @@ def split_answer(text: str, limit: int = 1800) -> list[str]:
     return chunks
 
 
-def allowed_source(url: str, resource_search: bool = False) -> bool:
+def allowed_source(url: str, resource_search: bool = False, program_sources: bool = True) -> bool:
     try:
         parsed = urlparse(url)
         host = parsed.hostname or ""
@@ -52,12 +52,13 @@ def allowed_source(url: str, resource_search: bool = False) -> bool:
                 return False
             except ValueError:
                 return bool(host and "." in host and not parsed.port and not host.endswith(".local"))
-        return any(host == domain or host.endswith("." + domain) for domain in HEALTH_DOMAINS)
+        domains = INFORMATION_DOMAINS if program_sources else HEALTH_DOMAINS
+        return any(host == domain or host.endswith("." + domain) for domain in domains)
     except ValueError:
         return False
 
 
-def cited_answer(response: dict, resource_search: bool = False) -> str:
+def cited_answer(response: dict, resource_search: bool = False, program_sources: bool = True) -> str:
     if response.get("status") != "completed":
         raise AnswerUnavailable("The source lookup did not finish. Please try a shorter question.")
     searched = any(item.get("type") == "web_search_call" for item in response.get("output", []))
@@ -86,7 +87,7 @@ def cited_answer(response: dict, resource_search: bool = False) -> str:
             for citation in sorted(citations, key=lambda c: c.get("start_index", 0), reverse=True):
                 url = citation.get("url", "")
                 start, end = citation.get("start_index"), citation.get("end_index")
-                if url not in source_urls or not allowed_source(url, resource_search) or not isinstance(start, int) or not isinstance(end, int):
+                if url not in source_urls or not allowed_source(url, resource_search, program_sources) or not isinstance(start, int) or not isinstance(end, int):
                     raise AnswerUnavailable("A source could not be verified for this answer.")
                 if not 0 <= start < end <= len(text):
                     raise AnswerUnavailable("A citation could not be verified for this answer.")
@@ -166,11 +167,17 @@ class AnswerService:
         if kind not in {"information", "medication", "worksheet", "resources"}:
             raise ValueError("Unknown information request type")
         resource_search = kind == "resources"
+        program_sources = kind != "medication"
         tool = {"type": "web_search", "search_context_size": "low"}
         if not resource_search:
-            tool["filters"] = {"allowed_domains": HEALTH_DOMAINS}
+            domains = INFORMATION_DOMAINS if program_sources else HEALTH_DOMAINS
+            tool["filters"] = {"allowed_domains": domains}
         tool_index = "\n".join(f"{t['id']} {t['name']} {t['source_url']}" for t in TOOLS)
         instructions = SYSTEM_PROMPT + "\n\nTool references from the supplied guide\n" + tool_index
+        program_index = "\n".join(
+            f"{program['name']} ({', '.join(program['aliases'])}) {program['url']}" for program in PROGRAMS
+        )
+        instructions += "\n\nOfficial recovery-program starting points\n" + program_index
         body = {
             "model": self.settings.model,
             "reasoning": {"effort": "low"},
@@ -196,4 +203,4 @@ class AnswerService:
             if route == "unclear":
                 return "Could you clarify how your question relates to recovery, mental health, medications, treatment, tools or related resources?"
             data = await self.request_response(body)
-        return cited_answer(data, resource_search)
+        return cited_answer(data, resource_search, program_sources)

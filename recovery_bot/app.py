@@ -76,7 +76,8 @@ def register_commands(bot: RecoveryBot):
         await interaction.response.send_message(
             "**Vision**\n`/tools` browses 64 tools. `/tool` explains one. "
             "`/exercise` offers neutral, optional steps. `/worksheet` finds a form. "
-            "`/ask` looks up recovery and mental-health information. `/medication` "
+            "`/ask` explains recovery programs (12-step, secular and faith-based), "
+            "treatments and mental-health information. `/medication` "
             "looks up uses, common off-label uses and side effects. `/resources` "
             "looks for non-police crisis and peer services.\n\n"
             "Replies are visible only to you in Discord. Questions sent to `/ask`, "

@@ -12,10 +12,10 @@ from unittest.mock import AsyncMock
 from recovery_bot.answers import AnswerService, AnswerUnavailable, allowed_source, cited_answer, split_answer
 from recovery_bot.app import RecoveryBot, send_answer
 from recovery_bot.budget import Budget, BudgetExceeded, TopicCooldown
-from recovery_bot.catalog import BY_ID, EXERCISES, TOOLS, find_tools, tool_card
+from recovery_bot.catalog import BY_ID, EXERCISES, PROGRAMS, TOOLS, find_tools, tool_card
 from recovery_bot.config import Settings
 from recovery_bot.exercises import ExerciseView, exercise_text
-from recovery_bot.policy import SYSTEM_PROMPT, possible_emergency
+from recovery_bot.policy import SYSTEM_PROMPT, TOPIC_PROMPT, possible_emergency
 
 
 def cited_fixture(url="https://www.fda.gov/drugs"):
@@ -127,6 +127,24 @@ class BudgetTests(unittest.TestCase):
 
 
 class SourceTests(unittest.TestCase):
+    def test_official_program_citations_are_accepted_for_program_questions(self):
+        for program in PROGRAMS:
+            with self.subTest(program=program["name"]):
+                self.assertIn(program["url"], cited_answer(cited_fixture(program["url"])))
+
+    def test_program_literature_is_excluded_from_medication_source_validation(self):
+        for program in PROGRAMS:
+            self.assertFalse(allowed_source(program["url"], program_sources=False))
+            with self.assertRaises(AnswerUnavailable):
+                cited_answer(cited_fixture(program["url"]), program_sources=False)
+        self.assertTrue(allowed_source("https://www.fda.gov/drugs", program_sources=False))
+
+    def test_program_policy_preserves_neutrality_and_wfs_secular_status(self):
+        for phrase in ["Women for Sobriety", "SLAA", "faith-based recovery", "12-step"]:
+            self.assertIn(phrase, TOPIC_PROMPT)
+        for phrase in ["meetings as secular", "without endorsing", "neutral factual comparisons", "Program literature cannot establish medication safety"]:
+            self.assertIn(phrase, SYSTEM_PROMPT)
+
     def test_long_answers_preserve_complete_citation_links(self):
         link = "[Source](https://www.fda.gov/" + "a" * 120 + ")"
         text = "Word " * 350 + link + " trailing words" * 300
@@ -190,9 +208,10 @@ class FakeResponse:
 
 
 class FakeSession:
-    def __init__(self, routes=None):
+    def __init__(self, routes=None, source_url="https://www.fda.gov/drugs"):
         self.calls = []
         self.routes = iter(routes or [])
+        self.source_url = source_url
 
     def post(self, url, **kwargs):
         self.calls.append((url, kwargs))
@@ -202,10 +221,35 @@ class FakeSession:
                 "status": "completed",
                 "output": [{"type": "message", "content": [{"type": "output_text", "text": json.dumps({"route": route})}]}],
             })
-        return FakeResponse()
+        return FakeResponse(cited_fixture(self.source_url))
 
 
 class IntegrationTests(unittest.IsolatedAsyncioTestCase):
+    async def test_program_questions_use_official_sites_in_the_normal_answer_flow(self):
+        from urllib.parse import urlparse
+        budget = Budget(self.settings.state_path, "test", 100, 100)
+        for program in PROGRAMS:
+            with self.subTest(program=program["name"]):
+                session = FakeSession(source_url=program["url"])
+                service = AnswerService(self.settings, budget, session)
+                answer = await service.answer(100, f"What does {program['name']} involve?")
+                self.assertIn(program["url"], answer)
+                body = session.calls[1][1]["json"]
+                domain = urlparse(program["url"]).hostname.removeprefix("www.")
+                self.assertIn(domain, body["tools"][0]["filters"]["allowed_domains"])
+                self.assertIn(program["name"], body["instructions"])
+        with closing(sqlite3.connect(self.settings.state_path)) as connection:
+            self.assertEqual(connection.execute("SELECT count(*) FROM off_topic_events").fetchone()[0], 0)
+
+    async def test_medication_search_filter_keeps_clinical_sources(self):
+        session = FakeSession()
+        service = AnswerService(self.settings, self.budget, session)
+        await service.answer(100, "What are medication side effects?", "medication")
+        domains = session.calls[1][1]["json"]["tools"][0]["filters"]["allowed_domains"]
+        self.assertIn("fda.gov", domains)
+        self.assertNotIn("slaafws.org", domains)
+        self.assertNotIn("aa.org", domains)
+
     async def asyncSetUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

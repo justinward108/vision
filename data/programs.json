@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Alcoholics Anonymous",
+    "aliases": ["AA", "A.A.", "12-step", "twelve-step"],
+    "url": "https://www.aa.org/"
+  },
+  {
+    "name": "Narcotics Anonymous",
+    "aliases": ["NA", "N.A."],
+    "url": "https://na.org/"
+  },
+  {
+    "name": "Sex and Love Addicts Anonymous",
+    "aliases": ["SLAA", "S.L.A.A."],
+    "url": "https://slaafws.org/"
+  },
+  {
+    "name": "Women for Sobriety",
+    "aliases": ["WFS", "New Life Program"],
+    "url": "https://www.womenforsobriety.org/"
+  },
+  {
+    "name": "Celebrate Recovery",
+    "aliases": ["Christian recovery", "Christ-centered recovery"],
+    "url": "https://celebraterecovery.com/"
+  },
+  {
+    "name": "Recovery Dharma",
+    "aliases": ["Buddhist-inspired recovery"],
+    "url": "https://recoverydharma.org/"
+  }
+]

@@ -5,6 +5,7 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent.parent / "data"
 TOOLS = json.loads((DATA / "tools.json").read_text(encoding="utf-8"))
 EXERCISES = json.loads((DATA / "exercises.json").read_text(encoding="utf-8"))
+PROGRAMS = json.loads((DATA / "programs.json").read_text(encoding="utf-8"))
 BY_ID = {tool["id"]: tool for tool in TOOLS}
 
 
