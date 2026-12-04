@@ -19,7 +19,10 @@ class RecoveryBot(discord.Client):
         super().__init__(intents=discord.Intents.none(), allowed_mentions=discord.AllowedMentions.none())
         self.settings = settings
         self.tree = app_commands.CommandTree(self)
-        self.budget = Budget(settings.state_path, settings.discord_token, settings.daily_limit, settings.user_daily_limit)
+        self.budget = Budget(
+            settings.state_path, settings.discord_token, settings.daily_limit, settings.user_daily_limit,
+            settings.off_topic_threshold, settings.off_topic_window_minutes, settings.off_topic_cooldown_minutes,
+        )
         self.http_session = None
         self.answers = None
         register_commands(self)
@@ -83,8 +86,11 @@ def register_commands(bot: RecoveryBot):
             "own data policies. Exercises use your own private notes.\n\n"
             "This is general information. It cannot monitor safety or dispatch help. "
             "In immediate medical danger, seek urgent medical care.\n\n"
-            f"AI limits are {bot.settings.daily_limit} requests per UTC day for this bot "
-            f"and {bot.settings.user_daily_limit} per person. Tools and exercises do not use AI.",
+            f"AI limits are {bot.settings.daily_limit} questions per UTC day for this bot "
+            f"and {bot.settings.user_daily_limit} per person. "
+            f"{bot.settings.off_topic_threshold} off-topic questions within {bot.settings.off_topic_window_minutes} minutes "
+            f"pause AI questions for {bot.settings.off_topic_cooldown_minutes} minutes. "
+            "Tools and exercises do not use AI.",
             ephemeral=True,
         )
 

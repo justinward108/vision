@@ -1,4 +1,5 @@
 import asyncio
+import json
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
@@ -10,7 +11,7 @@ from unittest.mock import AsyncMock
 
 from recovery_bot.answers import AnswerService, AnswerUnavailable, allowed_source, cited_answer, split_answer
 from recovery_bot.app import RecoveryBot, send_answer
-from recovery_bot.budget import Budget, BudgetExceeded
+from recovery_bot.budget import Budget, BudgetExceeded, TopicCooldown
 from recovery_bot.catalog import BY_ID, EXERCISES, TOOLS, find_tools, tool_card
 from recovery_bot.config import Settings
 from recovery_bot.exercises import ExerciseView, exercise_text
@@ -96,6 +97,34 @@ class BudgetTests(unittest.TestCase):
         with self.assertRaises(BudgetExceeded):
             Budget(self.path, "test-secret", 0, 1).reserve(2)
 
+    def test_off_topic_cooldown_survives_restart_and_expires(self):
+        budget = Budget(self.path, "test-secret", 100, 100)
+        now = datetime(2026, 12, 4, 12, tzinfo=timezone.utc)
+        self.assertFalse(budget.record_off_topic(1, now))
+        self.assertFalse(budget.record_off_topic(1, now + timedelta(minutes=1)))
+        self.assertTrue(budget.record_off_topic(1, now + timedelta(minutes=2)))
+        restored = Budget(self.path, "test-secret", 100, 100)
+        with self.assertRaises(TopicCooldown):
+            restored.reserve(1, now + timedelta(minutes=31))
+        restored.reserve(2, now + timedelta(minutes=3))
+        restored.reserve(1, now + timedelta(minutes=32))
+        self.assertFalse(restored.record_off_topic(1, now + timedelta(minutes=32)))
+
+    def test_off_topic_strikes_outside_window_do_not_accumulate(self):
+        budget = Budget(self.path, "test-secret", 100, 100)
+        now = datetime(2026, 12, 4, 12, tzinfo=timezone.utc)
+        for index in range(5):
+            self.assertFalse(budget.record_off_topic(1, now + timedelta(minutes=11 * index)))
+        budget.reserve(1, now + timedelta(minutes=50))
+
+    def test_old_usage_database_is_upgraded_without_resetting_counts(self):
+        with closing(sqlite3.connect(self.path)) as connection, connection:
+            connection.execute("CREATE TABLE requests(day TEXT, scope TEXT, count INTEGER, PRIMARY KEY(day,scope))")
+            connection.execute("INSERT INTO requests VALUES ('2026-12-04','all',20)")
+        budget = Budget(self.path, "test-secret", 20, 20)
+        with self.assertRaises(BudgetExceeded):
+            budget.reserve(1, datetime(2026, 12, 4, 12, tzinfo=timezone.utc))
+
 
 class SourceTests(unittest.TestCase):
     def test_long_answers_preserve_complete_citation_links(self):
@@ -147,6 +176,9 @@ class SourceTests(unittest.TestCase):
 class FakeResponse:
     status = 200
 
+    def __init__(self, payload=None):
+        self.payload = payload if payload is not None else cited_fixture()
+
     async def __aenter__(self):
         return self
 
@@ -154,15 +186,22 @@ class FakeResponse:
         pass
 
     async def json(self):
-        return cited_fixture()
+        return self.payload
 
 
 class FakeSession:
-    def __init__(self):
+    def __init__(self, routes=None):
         self.calls = []
+        self.routes = iter(routes or [])
 
     def post(self, url, **kwargs):
         self.calls.append((url, kwargs))
+        if "text" in kwargs["json"]:
+            route = next(self.routes, "on_topic")
+            return FakeResponse({
+                "status": "completed",
+                "output": [{"type": "message", "content": [{"type": "output_text", "text": json.dumps({"route": route})}]}],
+            })
         return FakeResponse()
 
 
@@ -180,14 +219,16 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         session = FakeSession()
         service = AnswerService(self.settings, self.budget, session)
         self.assertIn("fda.gov", await service.answer(100, "What are side effects?", "medication"))
-        body = session.calls[0][1]["json"]
+        classification = session.calls[0][1]["json"]
+        self.assertNotIn("tools", classification)
+        body = session.calls[1][1]["json"]
         self.assertEqual(body["model"], "gpt-6-luna")
         self.assertFalse(body["store"])
         self.assertEqual(body["max_tool_calls"], 2)
         self.assertEqual(body["tool_choice"], "required")
         with self.assertRaises(BudgetExceeded):
             await service.answer(200, "Another question")
-        self.assertEqual(len(session.calls), 1)
+        self.assertEqual(len(session.calls), 2)
 
     async def test_no_key_makes_no_network_request(self):
         session = FakeSession()
@@ -236,7 +277,7 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         interaction.response.defer.assert_awaited_once_with(ephemeral=True, thinking=True)
         interaction.followup.send.assert_awaited_once()
         self.assertTrue(interaction.followup.send.call_args.kwargs["ephemeral"])
-        request = session.calls[0][1]["json"]
+        request = session.calls[1][1]["json"]
         self.assertIn("sertraline", request["input"])
         self.assertIn("Country: US", request["input"])
         self.assertIn("Request category: medication", request["input"])
@@ -247,6 +288,60 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("community-provider.org", cited_answer(fixture, resource_search=True))
         with self.assertRaises(AnswerUnavailable):
             cited_answer(fixture, resource_search=False)
+
+    async def test_repeated_off_topic_requests_are_refused_and_then_cool_down(self):
+        budget = Budget(self.settings.state_path, "test", 100, 100)
+        session = FakeSession(["off_topic"] * 3)
+        service = AnswerService(self.settings, budget, session)
+        for _ in range(3):
+            answer = await service.answer(100, "Write an unrelated coding tutorial")
+            self.assertIn("keep questions within those topics", answer)
+        self.assertIn("paused", answer)
+        self.assertEqual(len(session.calls), 3)
+        self.assertTrue(all("tools" not in request[1]["json"] for request in session.calls))
+        with self.assertRaises(TopicCooldown):
+            await service.answer(100, "Another question")
+        self.assertEqual(len(session.calls), 3)
+        # Another person can still ask an on-topic question.
+        self.assertIn("fda.gov", await service.answer(200, "What does this treatment involve?"))
+
+    async def test_unclear_questions_do_not_add_strikes(self):
+        budget = Budget(self.settings.state_path, "test", 100, 100)
+        session = FakeSession(["unclear"] * 4 + ["on_topic"])
+        service = AnswerService(self.settings, budget, session)
+        for _ in range(4):
+            self.assertIn("clarify", await service.answer(100, "Can you explain that?"))
+        self.assertIn("fda.gov", await service.answer(100, "What is CBT?"))
+        with closing(sqlite3.connect(self.settings.state_path)) as connection:
+            self.assertEqual(connection.execute("SELECT count(*) FROM off_topic_events").fetchone()[0], 0)
+
+    async def test_emergency_response_bypasses_existing_cooldown_and_budget(self):
+        budget = Budget(self.settings.state_path, "test", 0, 0)
+        for _ in range(3):
+            budget.record_off_topic(100)
+        session = FakeSession()
+        service = AnswerService(self.settings, budget, session)
+        self.assertIn("immediate danger", await service.answer(100, "I am suicidal"))
+        self.assertEqual(session.calls, [])
+
+    async def test_model_safety_route_does_not_search_or_add_strikes(self):
+        budget = Budget(self.settings.state_path, "test", 100, 100)
+        session = FakeSession(["urgent"])
+        service = AnswerService(self.settings, budget, session)
+        self.assertIn("immediate danger", await service.answer(100, "A possible emergency expressed in different words"))
+        self.assertEqual(len(session.calls), 1)
+        with closing(sqlite3.connect(self.settings.state_path)) as connection:
+            self.assertEqual(connection.execute("SELECT count(*) FROM off_topic_events").fetchone()[0], 0)
+
+    async def test_invalid_classifier_output_does_not_answer_or_record_a_strike(self):
+        budget = Budget(self.settings.state_path, "test", 100, 100)
+        session = FakeSession(["unexpected"])
+        service = AnswerService(self.settings, budget, session)
+        with self.assertRaises(AnswerUnavailable):
+            await service.answer(100, "A question")
+        self.assertEqual(len(session.calls), 1)
+        with closing(sqlite3.connect(self.settings.state_path)) as connection:
+            self.assertEqual(connection.execute("SELECT count(*) FROM off_topic_events").fetchone()[0], 0)
 
 
 if __name__ == "__main__":

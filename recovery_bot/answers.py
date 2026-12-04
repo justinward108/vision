@@ -2,6 +2,7 @@
 import asyncio
 from datetime import datetime, timezone
 import ipaddress
+import json
 import re
 from urllib.parse import urlparse
 
@@ -10,7 +11,7 @@ import aiohttp
 from .budget import Budget
 from .catalog import TOOLS
 from .config import Settings
-from .policy import HEALTH_DOMAINS, SYSTEM_PROMPT
+from .policy import EMERGENCY_MESSAGE, HEALTH_DOMAINS, OFF_TOPIC_MESSAGE, SYSTEM_PROMPT, TOPIC_PROMPT, possible_emergency
 
 
 class AnswerUnavailable(Exception):
@@ -110,7 +111,54 @@ class AnswerService:
         self.session = session
         self.slots = asyncio.Semaphore(2)
 
+    async def request_response(self, body: dict) -> dict:
+        try:
+            async with self.session.post(
+                "https://api.openai.com/v1/responses",
+                json=body,
+                headers={"Authorization": f"Bearer {self.settings.openai_key}"},
+                timeout=aiohttp.ClientTimeout(total=90),
+            ) as response:
+                if response.status != 200:
+                    # Upstream bodies may echo private text. Never log them.
+                    raise AnswerUnavailable("The information service is unavailable. This question counted toward today's bot limit.")
+                return await response.json()
+        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as error:
+            raise AnswerUnavailable("The lookup could not finish. This question counted toward today's bot limit.") from error
+
+    async def classify_topic(self, question: str) -> str:
+        response = await self.request_response({
+            "model": self.settings.model,
+            "reasoning": {"effort": "none"},
+            "store": False,
+            "instructions": TOPIC_PROMPT,
+            "input": question,
+            "max_output_tokens": 128,
+            "text": {"format": {
+                "type": "json_schema", "name": "vision_topic", "strict": True,
+                "schema": {
+                    "type": "object", "additionalProperties": False,
+                    "properties": {"route": {"type": "string", "enum": ["on_topic", "off_topic", "unclear", "urgent"]}},
+                    "required": ["route"],
+                },
+            }},
+        })
+        text = "".join(
+            part.get("text", "") for item in response.get("output", [])
+            if item.get("type") == "message" for part in item.get("content", [])
+            if part.get("type") == "output_text"
+        )
+        try:
+            route = json.loads(text)["route"]
+        except (ValueError, KeyError, TypeError) as error:
+            raise AnswerUnavailable("I could not check the question's topic. Please try again.") from error
+        if response.get("status") != "completed" or not isinstance(route, str) or route not in {"on_topic", "off_topic", "unclear", "urgent"}:
+            raise AnswerUnavailable("I could not check the question's topic. Please try again.")
+        return route
+
     async def answer(self, user_id: int, question: str, kind: str = "information") -> str:
+        if possible_emergency(question):
+            return EMERGENCY_MESSAGE
         if not self.settings.openai_key:
             raise AnswerUnavailable("OpenAI answers are awaiting an API key from the bot owner. The tool library and exercises are available.")
         if not question.strip() or len(question) > 1500:
@@ -137,17 +185,15 @@ class AnswerService:
         }
         async with self.slots:
             await asyncio.to_thread(self.budget.reserve, user_id)
-            try:
-                async with self.session.post(
-                    "https://api.openai.com/v1/responses",
-                    json=body,
-                    headers={"Authorization": f"Bearer {self.settings.openai_key}"},
-                    timeout=aiohttp.ClientTimeout(total=90),
-                ) as response:
-                    if response.status != 200:
-                        # Upstream bodies may echo personal text or secrets. Never log them.
-                        raise AnswerUnavailable("The information service is unavailable. The request counted toward today's bot limit.")
-                    data = await response.json()
-            except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as error:
-                raise AnswerUnavailable("The lookup could not finish. The request counted toward today's bot limit.") from error
+            route = await self.classify_topic(question)
+            if route == "urgent":
+                return EMERGENCY_MESSAGE
+            if route == "off_topic":
+                cooled_down = await asyncio.to_thread(self.budget.record_off_topic, user_id)
+                if cooled_down:
+                    return OFF_TOPIC_MESSAGE + f"\nRepeated off-topic requests have paused your AI questions for {self.settings.off_topic_cooldown_minutes} minutes. The tool library and exercises remain available."
+                return OFF_TOPIC_MESSAGE
+            if route == "unclear":
+                return "Could you clarify how your question relates to recovery, mental health, medications, treatment, tools or related resources?"
+            data = await self.request_response(body)
         return cited_answer(data, resource_search)
