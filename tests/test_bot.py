@@ -1,0 +1,253 @@
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+from unittest.mock import AsyncMock
+
+from recovery_bot.answers import AnswerService, AnswerUnavailable, allowed_source, cited_answer, split_answer
+from recovery_bot.app import RecoveryBot, send_answer
+from recovery_bot.budget import Budget, BudgetExceeded
+from recovery_bot.catalog import BY_ID, EXERCISES, TOOLS, find_tools, tool_card
+from recovery_bot.config import Settings
+from recovery_bot.exercises import ExerciseView, exercise_text
+from recovery_bot.policy import SYSTEM_PROMPT, possible_emergency
+
+
+def cited_fixture(url="https://www.fda.gov/drugs"):
+    return {
+        "status": "completed",
+        "output": [
+            {"type": "web_search_call", "action": {"sources": [{"url": url}]}},
+            {"type": "message", "content": [{
+                "type": "output_text", "text": "Checked statement. [source]",
+                "annotations": [{"type": "url_citation", "url": url, "start_index": 19, "end_index": 27}],
+            }]},
+        ],
+    }
+
+
+class CatalogTests(unittest.TestCase):
+    def test_all_64_tools_have_independent_prompts_and_sources(self):
+        self.assertEqual(set(BY_ID), {f"T{n:02d}" for n in range(1, 65)})
+        self.assertEqual(set(BY_ID), set(EXERCISES))
+        for tool in TOOLS:
+            self.assertTrue(tool["source_url"].startswith("https://"))
+            self.assertTrue(tool["description"])
+            self.assertTrue(tool["caution"])
+            self.assertLess(len(tool_card(tool)), 2000)
+            self.assertGreaterEqual(len(EXERCISES[tool["id"]]), 3)
+            for step in range(-1, len(EXERCISES[tool["id"]]) + 1):
+                self.assertLess(len(exercise_text(tool["id"], step)), 2000)
+
+    def test_name_and_id_lookup_does_not_match_presenting_concerns(self):
+        self.assertEqual(find_tools("t21")[0]["id"], "T21")
+        self.assertEqual(find_tools("thought record")[0]["id"], "T21")
+        self.assertEqual(find_tools("I am unsure whether to change"), [])
+
+    def test_worksheet_prompts_do_not_contain_filled_examples(self):
+        for questions in EXERCISES.values():
+            for question in questions:
+                self.assertNotIn("for example", question.casefold())
+                self.assertNotIn("you could write", question.casefold())
+
+
+class BudgetTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.path = Path(self.temp.name) / "usage.sqlite3"
+
+    def test_caps_survive_restarts_and_do_not_store_questions(self):
+        first = Budget(self.path, "test-secret", 2, 1)
+        first.reserve(100)
+        second = Budget(self.path, "test-secret", 2, 1)
+        with self.assertRaises(BudgetExceeded):
+            second.reserve(100)
+        second.reserve(200)
+        with self.assertRaises(BudgetExceeded):
+            second.reserve(300)
+        with closing(sqlite3.connect(self.path)) as connection:
+            columns = [row[1] for row in connection.execute("PRAGMA table_info(requests)")]
+        self.assertEqual(columns, ["day", "scope", "count"])
+
+    def test_concurrent_reservations_cannot_exceed_global_cap(self):
+        budget = Budget(self.path, "test-secret", 3, 10)
+
+        def reserve(user):
+            try:
+                budget.reserve(user)
+                return True
+            except BudgetExceeded:
+                return False
+
+        with ThreadPoolExecutor(max_workers=8) as executor:
+            results = list(executor.map(reserve, range(20)))
+        self.assertEqual(sum(results), 3)
+
+    def test_utc_day_rollover_and_zero_limit(self):
+        budget = Budget(self.path, "test-secret", 1, 1)
+        now = datetime(2026, 12, 4, tzinfo=timezone.utc)
+        budget.reserve(1, now)
+        budget.reserve(1, now + timedelta(days=1))
+        with self.assertRaises(BudgetExceeded):
+            Budget(self.path, "test-secret", 0, 1).reserve(2)
+
+
+class SourceTests(unittest.TestCase):
+    def test_long_answers_preserve_complete_citation_links(self):
+        link = "[Source](https://www.fda.gov/" + "a" * 120 + ")"
+        text = "Word " * 350 + link + " trailing words" * 300
+        chunks = split_answer(text)
+        self.assertTrue(all(len(chunk) <= 1800 for chunk in chunks))
+        self.assertTrue(any(link in chunk for chunk in chunks))
+
+    def test_only_actual_search_citations_are_rendered(self):
+        answer = cited_answer(cited_fixture())
+        self.assertIn("[www.fda.gov](https://www.fda.gov/drugs)", answer)
+
+    def test_missing_search_citations_incomplete_and_untrusted_sources_fail_closed(self):
+        fixtures = [
+            {"status": "completed", "output": []},
+            {**cited_fixture(), "status": "incomplete"},
+            cited_fixture("https://fda.gov.evil.example/drugs"),
+        ]
+        no_citations = cited_fixture()
+        no_citations["output"][1]["content"][0]["annotations"] = []
+        fixtures.append(no_citations)
+        missing_source = cited_fixture()
+        missing_source["output"][0]["action"]["sources"] = []
+        fixtures.append(missing_source)
+        for fixture in fixtures:
+            with self.assertRaises(AnswerUnavailable):
+                cited_answer(fixture)
+
+    def test_uncited_links_and_non_https_resource_links_are_rejected(self):
+        fixture = cited_fixture()
+        fixture["output"][1]["content"][0]["text"] += " https://evil.example/"
+        with self.assertRaises(AnswerUnavailable):
+            cited_answer(fixture)
+        for url in ["http://provider.org", "https://127.0.0.1", "https://user:password@provider.org"]:
+            self.assertFalse(allowed_source(url, True))
+        self.assertTrue(allowed_source("https://community-provider.org/crisis", True))
+
+    def test_policy_covers_off_label_sources_neutral_exercises_and_non_police_options(self):
+        for requirement in ["off-label", "Labels alone cannot", "never promise", "police-involvement", "Do not generate answers"]:
+            self.assertIn(requirement.casefold(), SYSTEM_PROMPT.casefold())
+
+    def test_emergency_statements_route_but_general_medication_questions_do_not(self):
+        for message in ["I want to kill myself", "I just overdosed", "I cannot stay safe", "my friend is suicidal", "I'm suicidal", "I’m suicidal"]:
+            self.assertTrue(possible_emergency(message))
+        self.assertFalse(possible_emergency("What does a warning about suicidal thoughts mean on this label?"))
+
+
+class FakeResponse:
+    status = 200
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *args):
+        pass
+
+    async def json(self):
+        return cited_fixture()
+
+
+class FakeSession:
+    def __init__(self):
+        self.calls = []
+
+    def post(self, url, **kwargs):
+        self.calls.append((url, kwargs))
+        return FakeResponse()
+
+
+class IntegrationTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.settings = Settings(
+            discord_token="fake-discord-token", openai_key="fake-openai-key",
+            state_path=Path(self.temp.name) / "usage.sqlite3", daily_limit=1,
+        )
+        self.budget = Budget(self.settings.state_path, "fake-secret", 1, 5)
+
+    async def test_actual_answer_path_uses_luna_sources_and_budget(self):
+        session = FakeSession()
+        service = AnswerService(self.settings, self.budget, session)
+        self.assertIn("fda.gov", await service.answer(100, "What are side effects?", "medication"))
+        body = session.calls[0][1]["json"]
+        self.assertEqual(body["model"], "gpt-6-luna")
+        self.assertFalse(body["store"])
+        self.assertEqual(body["max_tool_calls"], 2)
+        self.assertEqual(body["tool_choice"], "required")
+        with self.assertRaises(BudgetExceeded):
+            await service.answer(200, "Another question")
+        self.assertEqual(len(session.calls), 1)
+
+    async def test_no_key_makes_no_network_request(self):
+        session = FakeSession()
+        settings = Settings(discord_token="fake", state_path=self.settings.state_path)
+        service = AnswerService(settings, self.budget, session)
+        with self.assertRaises(AnswerUnavailable):
+            await service.answer(100, "Question")
+        self.assertEqual(session.calls, [])
+
+    async def test_exercise_views_are_user_bound_and_do_not_mutate_steps(self):
+        view = ExerciseView(100, "T21", 0)
+        interaction = AsyncMock()
+        interaction.user.id = 200
+        self.assertFalse(await view.interaction_check(interaction))
+        interaction.user.id = 100
+        self.assertTrue(await view.interaction_check(interaction))
+        await view.move(interaction, 1)
+        await view.move(interaction, 1)
+        self.assertEqual(view.step, 0)
+        self.assertEqual(interaction.response.edit_message.call_args.kwargs["view"].step, 1)
+
+    async def test_emergency_routing_does_not_depend_on_paid_requests(self):
+        bot = AsyncMock()
+        interaction = AsyncMock()
+        await send_answer(bot, interaction, "I want to kill myself", "information")
+        interaction.response.send_message.assert_awaited_once()
+        bot.answers.answer.assert_not_awaited()
+
+    async def test_normal_discord_entry_points_register_without_gateway_connection(self):
+        bot = RecoveryBot(self.settings)
+        self.assertEqual(
+            {command.name for command in bot.tree.get_commands()},
+            {"vision-help", "tools", "tool", "exercise", "ask", "medication", "worksheet", "resources"},
+        )
+        self.assertFalse(bot.intents.message_content)
+        await bot.close()
+
+    async def test_medication_command_defers_privately_and_uses_sourced_answer_path(self):
+        bot = RecoveryBot(self.settings)
+        session = FakeSession()
+        bot.answers = AnswerService(self.settings, self.budget, session)
+        interaction = AsyncMock()
+        interaction.user.id = 100
+        command = bot.tree.get_command("medication")
+        await command.callback(interaction, "sertraline", "US")
+        interaction.response.defer.assert_awaited_once_with(ephemeral=True, thinking=True)
+        interaction.followup.send.assert_awaited_once()
+        self.assertTrue(interaction.followup.send.call_args.kwargs["ephemeral"])
+        request = session.calls[0][1]["json"]
+        self.assertIn("sertraline", request["input"])
+        self.assertIn("Country: US", request["input"])
+        self.assertIn("Request category: medication", request["input"])
+        await bot.close()
+
+    async def test_resources_lookup_can_return_first_party_local_provider_citation(self):
+        fixture = cited_fixture("https://community-provider.org/crisis")
+        self.assertIn("community-provider.org", cited_answer(fixture, resource_search=True))
+        with self.assertRaises(AnswerUnavailable):
+            cited_answer(fixture, resource_search=False)
+
+
+if __name__ == "__main__":
+    unittest.main()

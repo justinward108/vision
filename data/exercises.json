@@ -1,0 +1,381 @@
+{
+  "T01": [
+    "What benefits of continuing would you like to record?",
+    "What costs of continuing would you like to record?",
+    "What benefits of changing would you like to record?",
+    "What costs of changing would you like to record?",
+    "What do you notice when you review your own entries?"
+  ],
+  "T02": [
+    "Which values would you like to record?",
+    "How would you order those values for yourself?",
+    "What, if anything, do you want to note about your actions and those values?"
+  ],
+  "T03": [
+    "Read question 1 in the original Five Questions resource. What is your own response?",
+    "Read question 2 in the original Five Questions resource. What is your own response?",
+    "Read question 3 in the original Five Questions resource. What is your own response?",
+    "Read question 4 in the original Five Questions resource. What is your own response?",
+    "Read question 5 in the original Five Questions resource. What is your own response?"
+  ],
+  "T04": [
+    "What change do you want to record?",
+    "What are your own reasons for that change?",
+    "What steps have you chosen?",
+    "What support and possible obstacles do you want to record?",
+    "How will you decide when to review your plan?"
+  ],
+  "T05": [
+    "What would you like to say in your own words?",
+    "What feels important to you about that?",
+    "What would you like a listener to understand?"
+  ],
+  "T06": [
+    "What personally chosen value do you want to record?",
+    "What action, if any, would express that value?",
+    "When would you like to review your choice?"
+  ],
+  "T07": [
+    "What would you like to be different?",
+    "When, if ever, has some part of that already happened?",
+    "What do you notice about those occasions?"
+  ],
+  "T08": [
+    "What would zero mean on your own scale?",
+    "What would ten mean?",
+    "Where would you place yourself now?",
+    "What supports that rating?",
+    "What would a change of one point mean to you?"
+  ],
+  "T09": [
+    "Which triggers have you noticed?",
+    "How would you rank them for yourself?",
+    "What do you want to record about their context?"
+  ],
+  "T10": [
+    "When did the urge occur?",
+    "What was happening around that time?",
+    "How would you describe the urge?",
+    "What happened next?",
+    "What patterns, if any, do you notice in your entries?"
+  ],
+  "T11": [
+    "Which DENTS option would you like to examine?",
+    "What would that option look like in your own words?",
+    "What do you want to note about its feasibility?"
+  ],
+  "T12": [
+    "How would you describe the urge as separate from yourself?",
+    "What message does it seem to give?",
+    "What reply would you choose to record?"
+  ],
+  "T13": [
+    "What choice do you want to examine?",
+    "What do you expect in the first hour?",
+    "What do you expect the next day and later?",
+    "What other choice do you want to compare?",
+    "What differences do you notice in your own predictions?"
+  ],
+  "T14": [
+    "What do you notice about hunger, anger, loneliness and tiredness?",
+    "Which of these, if any, feels relevant?",
+    "What would you like to record about it?"
+  ],
+  "T15": [
+    "Would observing an urge feel manageable right now? You may stop or skip.",
+    "What do you notice about it without changing it?",
+    "What, if anything, changed during your observation?"
+  ],
+  "T16": [
+    "Would you like to pause here?",
+    "What do you observe?",
+    "Would you prefer comfortable breathing or noticing your surroundings?",
+    "What else do you notice?",
+    "What response do you choose?"
+  ],
+  "T17": [
+    "What interval would you choose for a pause?",
+    "What change of setting, if any, do you choose?",
+    "What would you like to record for that interval?"
+  ],
+  "T18": [
+    "What personal reasons do you want on your reminder card?",
+    "What actions have you chosen to include?",
+    "Which support contacts do you want to keep in your private notes?",
+    "Where will you keep your card?"
+  ],
+  "T19": [
+    "What activating event would you like to record?",
+    "What belief or interpretation did you notice?",
+    "What emotional or behavioral consequences did you notice?",
+    "What, if anything, would you like to examine about that belief?"
+  ],
+  "T20": [
+    "What belief would you like to examine?",
+    "What reasons support it?",
+    "What reasons do not support it?",
+    "What wording, if any, would you choose after reviewing your own reasons?"
+  ],
+  "T21": [
+    "What situation do you want to record?",
+    "What thought went through your mind?",
+    "What emotions did you notice, and how intense were they?",
+    "What evidence supports the thought?",
+    "What evidence does not support the thought?",
+    "What balanced alternative, if any, can you write in your own words?",
+    "How would you rate your emotions now?"
+  ],
+  "T22": [
+    "What prediction do you want to understand?",
+    "What would count as an observation about it?",
+    "What questions or safety considerations would you want to review with a qualified professional?",
+    "What do you want to record for that conversation?"
+  ],
+  "T23": [
+    "What thought would you like to notice?",
+    "How would it read after the words I am having the thought that?",
+    "What feeling do you notice alongside it?",
+    "What value and chosen action, if any, do you want to record?"
+  ],
+  "T24": [
+    "What happened that you could observe?",
+    "What interpretations did you add?",
+    "What emotion did you notice?",
+    "How do you understand the relationship between the facts and your emotion?"
+  ],
+  "T25": [
+    "What problem do you want to define?",
+    "Which part is within your control?",
+    "What options can you generate?",
+    "Which option, if any, do you choose to examine?",
+    "How would you review the outcome?"
+  ],
+  "T26": [
+    "Would you like to pause before proceeding?",
+    "What do you observe about the situation and your response?",
+    "What do you want to consider before acting?",
+    "How do you choose to proceed?"
+  ],
+  "T27": [
+    "Which part of the TIPP explanation do you want to understand?",
+    "What physical or medical concerns would you want to discuss with a qualified professional?",
+    "What questions would you like to keep for that discussion?"
+  ],
+  "T28": [
+    "What do you notice in your present surroundings?",
+    "Would you like to continue, change your focus, or stop?",
+    "What, if anything, do you notice afterward?"
+  ],
+  "T29": [
+    "Would you like to review the source guidance before considering a practice?",
+    "What comfort, pain or medical considerations do you want to record?",
+    "What questions would you want clarified before proceeding?"
+  ],
+  "T30": [
+    "What happened, described without a global judgment of yourself?",
+    "What responsibility do you recognize?",
+    "What would a supportive and honest response sound like in your own words?",
+    "What, if anything, do you want to record about repair?"
+  ],
+  "T31": [
+    "What event do you want to examine at a level of detail you choose?",
+    "What context and earlier vulnerabilities did you notice?",
+    "What thoughts, feelings and actions followed in sequence?",
+    "What consequences did you notice?",
+    "Where, if anywhere, do you see a possible point of change?"
+  ],
+  "T32": [
+    "What recurring cue do you want to record?",
+    "What response have you chosen?",
+    "What backup and support options have you chosen?",
+    "When would you like to review this plan?"
+  ],
+  "T33": [
+    "What commitments do you want to place in your week?",
+    "What time periods do you want to examine?",
+    "What activities or support have you chosen for those periods?",
+    "What flexibility do you want to leave?"
+  ],
+  "T34": [
+    "Which life areas do you want to review?",
+    "How would you privately describe your satisfaction in each?",
+    "Which area, if any, do you want to consider further?",
+    "What action, if any, do you choose?"
+  ],
+  "T35": [
+    "What needs did the behavior meet for you?",
+    "What possible pursuits can you generate yourself?",
+    "Which, if any, do you want to explore?",
+    "What would a small trial mean to you?"
+  ],
+  "T36": [
+    "What outcome would you like from the conversation?",
+    "What statement would you choose in your own words?",
+    "What boundary concerns your own actions?",
+    "What do you want to consider about safety before contact?"
+  ],
+  "T37": [
+    "What is your objective?",
+    "How would you describe the facts?",
+    "How would you express your feelings?",
+    "What would you assert or request?",
+    "What reinforcement, focus, confidence and negotiation points do you choose to record?"
+  ],
+  "T38": [
+    "What relationship goal do you want to record?",
+    "What would gentle and interested communication mean in your words?",
+    "What can you validate without agreeing?",
+    "What would an easy manner mean for this conversation?"
+  ],
+  "T39": [
+    "What would fairness mean here?",
+    "What do you want to record about apologies?",
+    "Which of your own values matter here?",
+    "What would truthful communication sound like in your words?"
+  ],
+  "T40": [
+    "What do you feel or experience?",
+    "What do you need or request?",
+    "What limit or refusal do you choose to state?",
+    "How would you word it yourself?"
+  ],
+  "T41": [
+    "What did you hear the other person say?",
+    "How would you check whether you understood?",
+    "What responsibility, if any, do you recognize?",
+    "What specific request do you want to make?"
+  ],
+  "T42": [
+    "Which people or groups do you consider safe and reachable? Keep names in your private notes.",
+    "How would you contact them?",
+    "Which backup contacts have you chosen?",
+    "What do you want to note about availability?"
+  ],
+  "T43": [
+    "What useful or enjoyable activities would you like to consider?",
+    "Which action, if any, do you choose?",
+    "When would you like to try it?",
+    "What would you like to observe afterward?"
+  ],
+  "T44": [
+    "What task do you want to break down?",
+    "What smaller steps can you identify?",
+    "Which first step do you choose?",
+    "When would you like to review it?"
+  ],
+  "T45": [
+    "What cue do you want to record?",
+    "What response do you choose for that cue?",
+    "How would you write your own if-then statement?",
+    "What backup, if any, do you choose?"
+  ],
+  "T46": [
+    "What has changed since your last review?",
+    "What seemed helpful or unhelpful to you?",
+    "What would you like to keep or revise?",
+    "When would you like to review again?"
+  ],
+  "T47": [
+    "What goal do you choose?",
+    "How would you describe it so you could recognize progress?",
+    "What makes it realistic and personally agreeable to you?",
+    "What time frame and first step do you choose?"
+  ],
+  "T48": [
+    "What needs or interests do you want to explore?",
+    "What possible activities can you name?",
+    "Which, if any, would you like to try?",
+    "What would you want to learn from trying it?"
+  ],
+  "T49": [
+    "What is your objective for the conversation?",
+    "What factual description would you use?",
+    "What acknowledgment and request would you write in your own words?",
+    "What do you want to consider about safety before contact?"
+  ],
+  "T50": [
+    "What limit do you want to define?",
+    "Which actions are under your own control?",
+    "How would you state the boundary in your own words?",
+    "What would you choose to do if the limit is crossed?"
+  ],
+  "T51": [
+    "What emotion and action urge do you notice?",
+    "How do you understand whether the emotion fits the facts?",
+    "What consequences do you expect from acting on the urge?",
+    "What alternative action, if any, can you identify yourself?"
+  ],
+  "T52": [
+    "Which sensory experiences do you personally find comfortable?",
+    "Which, if any, would you choose to explore?",
+    "What do you notice, and would you like to stop or continue?"
+  ],
+  "T53": [
+    "Which IMPROVE option do you want to understand from the source?",
+    "What would that option mean in your own words?",
+    "What do you notice about its fit for you?"
+  ],
+  "T54": [
+    "What present fact do you want to acknowledge?",
+    "What thoughts and feelings arise about it?",
+    "What response remains within your control?",
+    "What would you like to record about that response?"
+  ],
+  "T55": [
+    "What urge do you want to examine?",
+    "What pros and cons do you see in acting on it?",
+    "What pros and cons do you see in not acting on it?",
+    "What do you notice when you compare your own entries?"
+  ],
+  "T56": [
+    "Does this worry involve something requiring action now?",
+    "What worry do you want to note privately?",
+    "What later review time, if any, do you choose?",
+    "What did you notice when you reviewed it?"
+  ],
+  "T57": [
+    "What do you notice about your current sleep and wind-down routine?",
+    "What routine change, if any, do you choose to consider?",
+    "What questions about persistent sleep difficulty would you like to bring to a clinician?"
+  ],
+  "T58": [
+    "What uncomfortable feeling do you notice?",
+    "What personally chosen value matters here?",
+    "What action, if any, do you choose alongside that feeling?",
+    "What do you want to record about willingness?"
+  ],
+  "T59": [
+    "What does your importance scale mean to you?",
+    "Where would you place yourself, and what are your reasons?",
+    "What does your confidence scale mean to you?",
+    "What would a one-point change mean in your own words?"
+  ],
+  "T60": [
+    "How have you managed to get through the hardest parts so far?",
+    "What do you notice about your own efforts and supports?",
+    "What, if anything, do you want to carry forward?"
+  ],
+  "T61": [
+    "Would you like to review the source before an optional awareness practice?",
+    "What focus would you personally choose?",
+    "Would you prefer to continue, change focus, or stop?",
+    "What do you notice afterward?"
+  ],
+  "T62": [
+    "Would imagery feel comfortable to you right now?",
+    "What personally chosen place or image, if any, would you like to consider?",
+    "What details do you notice?",
+    "Would you like to continue or stop?"
+  ],
+  "T63": [
+    "Would you like to review the official guidance before considering this practice?",
+    "What pain, injury or medical considerations do you want to record?",
+    "What questions would you like to clarify with a qualified professional?"
+  ],
+  "T64": [
+    "What period would you like to observe?",
+    "What activities occurred?",
+    "What did you notice about your mood or energy alongside them?",
+    "What patterns, if any, do you see in your own entries?"
+  ]
+}

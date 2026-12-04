@@ -1,0 +1,26 @@
+[Unit]
+Description=Vision Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vision
+Group=vision
+WorkingDirectory=/opt/vision
+EnvironmentFile=/etc/vision.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=STATE_PATH=/var/lib/vision/usage.sqlite3
+ExecStart=/opt/vision/.venv/bin/python -m recovery_bot
+Restart=on-failure
+RestartSec=10
+StateDirectory=vision
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/vision
+
+[Install]
+WantedBy=multi-user.target
