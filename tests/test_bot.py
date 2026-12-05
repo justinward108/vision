@@ -14,7 +14,7 @@ from recovery_bot.app import RecoveryBot, send_answer
 from recovery_bot.budget import Budget, BudgetExceeded, TopicCooldown
 from recovery_bot.catalog import BY_ID, EXERCISES, PROGRAMS, TOOLS, find_tools, tool_card
 from recovery_bot.config import Settings
-from recovery_bot.exercises import ExerciseView, exercise_text
+from recovery_bot.exercises import ExerciseView, clarification_text, exercise_text
 from recovery_bot.policy import SYSTEM_PROMPT, TOPIC_PROMPT, possible_emergency
 
 
@@ -43,6 +43,7 @@ class CatalogTests(unittest.TestCase):
             self.assertGreaterEqual(len(EXERCISES[tool["id"]]), 3)
             for step in range(-1, len(EXERCISES[tool["id"]]) + 1):
                 self.assertLess(len(exercise_text(tool["id"], step)), 2000)
+                self.assertLess(len(clarification_text(tool["id"], step)), 2000)
 
     def test_name_and_id_lookup_does_not_match_presenting_concerns(self):
         self.assertEqual(find_tools("t21")[0]["id"], "T21")
@@ -51,9 +52,26 @@ class CatalogTests(unittest.TestCase):
 
     def test_worksheet_prompts_do_not_contain_filled_examples(self):
         for questions in EXERCISES.values():
-            for question in questions:
-                self.assertNotIn("for example", question.casefold())
-                self.assertNotIn("you could write", question.casefold())
+            for step in questions:
+                self.assertEqual(set(step), {"question", "explanation", "clarification"})
+                for text in step.values():
+                    self.assertTrue(text.strip())
+                    self.assertNotIn("for example", text.casefold())
+                    self.assertNotIn("you could write", text.casefold())
+                self.assertNotEqual(step["explanation"], step["clarification"])
+
+    def test_walkthrough_explains_fields_before_asking_for_personal_content(self):
+        abc = exercise_text("T19", 0)
+        self.assertLess(abc.index("The activating event is"), abc.index("What activating event"))
+        balanced = exercise_text("T21", 5)
+        self.assertIn("both sides of your evidence", balanced)
+        self.assertIn("uncertainty", clarification_text("T21", 5))
+        self.assertNotIn("Read question", exercise_text("T03", 0))
+
+    def test_dear_man_has_separate_teaching_steps(self):
+        self.assertEqual(len(EXERCISES["T37"]), 8)
+        for index, term in enumerate(["Describe", "Express", "Assert", "Reinforce", "Mindful", "Appearing confident", "Negotiate"], start=1):
+            self.assertIn(term, exercise_text("T37", index))
 
 
 class BudgetTests(unittest.TestCase):
@@ -293,6 +311,20 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         await view.move(interaction, 1)
         self.assertEqual(view.step, 0)
         self.assertEqual(interaction.response.edit_message.call_args.kwargs["view"].step, 1)
+
+    async def test_clarify_button_gives_step_specific_private_help_without_ai(self):
+        view = ExerciseView(100, "T19", 0)
+        interaction = AsyncMock()
+        await view.clarify.callback(interaction)
+        interaction.response.send_message.assert_awaited_once_with(
+            clarification_text("T19", 0), ephemeral=True,
+        )
+        self.assertNotEqual(clarification_text("T19", 0), clarification_text("T19", 1))
+
+    async def test_new_default_daily_allowances_are_100_shared_and_50_per_person(self):
+        settings = Settings(discord_token="fake")
+        self.assertEqual(settings.daily_limit, 100)
+        self.assertEqual(settings.user_daily_limit, 50)
 
     async def test_emergency_routing_does_not_depend_on_paid_requests(self):
         bot = AsyncMock()

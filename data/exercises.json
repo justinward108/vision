@@ -1,381 +1,1405 @@
 {
   "T01": [
-    "What benefits of continuing would you like to record?",
-    "What costs of continuing would you like to record?",
-    "What benefits of changing would you like to record?",
-    "What costs of changing would you like to record?",
-    "What do you notice when you review your own entries?"
+    {
+      "question": "What benefits of continuing would you like to record?",
+      "explanation": "Continuing means keeping the behavior you chose to examine.",
+      "clarification": "Record benefits as you understand them, including different time frames."
+    },
+    {
+      "question": "What costs of continuing would you like to record?",
+      "explanation": "Costs are the drawbacks you associate with continuing that behavior.",
+      "clarification": "Consider both immediate effects and effects that develop over time."
+    },
+    {
+      "question": "What benefits of changing would you like to record?",
+      "explanation": "Changing means the alternative direction you are considering.",
+      "clarification": "Describe benefits of that change using your own expectations."
+    },
+    {
+      "question": "What costs of changing would you like to record?",
+      "explanation": "Change can also involve drawbacks, effort or losses.",
+      "clarification": "Giving both sides space helps keep the comparison balanced."
+    },
+    {
+      "question": "What do you notice when you review your own entries?",
+      "explanation": "This step reviews your entries without requiring a decision.",
+      "clarification": "Notice what matters to you, including anything still uncertain."
+    }
   ],
   "T02": [
-    "Which values would you like to record?",
-    "How would you order those values for yourself?",
-    "What, if anything, do you want to note about your actions and those values?"
+    {
+      "question": "Which values would you like to record?",
+      "explanation": "Values are personally chosen qualities or principles that matter to you.",
+      "clarification": "Use your own wording rather than trying to find approved values."
+    },
+    {
+      "question": "How would you order those values for yourself?",
+      "explanation": "Ranking means deciding relative importance for yourself.",
+      "clarification": "Equal rankings and uncertainty are both acceptable."
+    },
+    {
+      "question": "What, if anything, do you want to note about your actions and those values?",
+      "explanation": "This step connects chosen values with your own observations.",
+      "clarification": "You decide whether any connection suggests something to revisit."
+    }
   ],
   "T03": [
-    "Read question 1 in the original Five Questions resource. What is your own response?",
-    "Read question 2 in the original Five Questions resource. What is your own response?",
-    "Read question 3 in the original Five Questions resource. What is your own response?",
-    "Read question 4 in the original Five Questions resource. What is your own response?",
-    "Read question 5 in the original Five Questions resource. What is your own response?"
+    {
+      "question": "What future would you like for yourself?",
+      "explanation": "Start by describing your own desired direction.",
+      "clarification": "Your answer can be tentative and in your own terms."
+    },
+    {
+      "question": "What are you currently doing in relation to that future?",
+      "explanation": "Review what you currently do in relation to that direction.",
+      "clarification": "This asks about current actions rather than intended future actions."
+    },
+    {
+      "question": "How do you feel about what you are doing now?",
+      "explanation": "Notice your feelings about those current actions.",
+      "clarification": "You can name more than one feeling or leave uncertainty."
+    },
+    {
+      "question": "What would you choose to do differently toward that future?",
+      "explanation": "Identify changes you would personally consider.",
+      "clarification": "The bot supplies no actions; you generate and choose your own."
+    },
+    {
+      "question": "How do you imagine feeling if your actions or circumstances changed?",
+      "explanation": "Consider your anticipated emotional response to change.",
+      "clarification": "This is a prediction, not a promise about future feelings."
+    },
+    {
+      "question": "What do you notice when comparing your present feelings and anticipated feelings?",
+      "explanation": "Review the difference between current and anticipated feelings.",
+      "clarification": "You decide what significance, if any, that comparison has."
+    }
   ],
   "T04": [
-    "What change do you want to record?",
-    "What are your own reasons for that change?",
-    "What steps have you chosen?",
-    "What support and possible obstacles do you want to record?",
-    "How will you decide when to review your plan?"
+    {
+      "question": "What change do you want to record?",
+      "explanation": "Name the change this plan concerns.",
+      "clarification": "Keep the subject specific enough that you can recognize it."
+    },
+    {
+      "question": "What are your own reasons for that change?",
+      "explanation": "Reasons explain why this change matters to you.",
+      "clarification": "These are your reasons, not reasons other people require."
+    },
+    {
+      "question": "What steps have you chosen?",
+      "explanation": "Steps describe actions you have chosen toward the change.",
+      "clarification": "Use a level of detail that makes sense to you."
+    },
+    {
+      "question": "What support and possible obstacles do you want to record?",
+      "explanation": "Support and obstacles are separate parts of planning.",
+      "clarification": "Record only what you want to consider in your own notes."
+    },
+    {
+      "question": "How will you decide when to review your plan?",
+      "explanation": "Review means checking whether the plan still fits.",
+      "clarification": "You can revise a plan as circumstances or preferences change."
+    }
   ],
   "T05": [
-    "What would you like to say in your own words?",
-    "What feels important to you about that?",
-    "What would you like a listener to understand?"
+    {
+      "question": "What would you like to say in your own words?",
+      "explanation": "Listening begins with the speaker's own account.",
+      "clarification": "Write or reflect in the amount of detail you choose."
+    },
+    {
+      "question": "What feels important to you about that?",
+      "explanation": "Importance concerns the meaning you give your experience.",
+      "clarification": "There is no required conclusion or motivation to demonstrate."
+    },
+    {
+      "question": "What would you like a listener to understand?",
+      "explanation": "Understanding means accurately hearing the person's intended meaning.",
+      "clarification": "You can identify what you would want checked rather than assumed."
+    }
   ],
   "T06": [
-    "What personally chosen value do you want to record?",
-    "What action, if any, would express that value?",
-    "When would you like to review your choice?"
+    {
+      "question": "What personally chosen value do you want to record?",
+      "explanation": "A value describes a chosen direction or quality of living.",
+      "clarification": "You choose the value rather than receiving one from the bot."
+    },
+    {
+      "question": "What action, if any, would express that value?",
+      "explanation": "Committed action connects a chosen value with a chosen behavior.",
+      "clarification": "The action and its size remain your decision."
+    },
+    {
+      "question": "When would you like to review your choice?",
+      "explanation": "A review checks the relationship between intention and experience.",
+      "clarification": "You can record uncertainty or revise your chosen action."
+    }
   ],
   "T07": [
-    "What would you like to be different?",
-    "When, if ever, has some part of that already happened?",
-    "What do you notice about those occasions?"
+    {
+      "question": "What would you like to be different?",
+      "explanation": "A preferred future describes a change you would recognize.",
+      "clarification": "You define what better would mean in your circumstances."
+    },
+    {
+      "question": "When, if ever, has some part of that already happened?",
+      "explanation": "Exceptions are occasions when part of the difficulty differed.",
+      "clarification": "You do not need to claim there has been an exception."
+    },
+    {
+      "question": "What do you notice about those occasions?",
+      "explanation": "Review what was present during any occasions you identified.",
+      "clarification": "You decide whether anything about those occasions matters now."
+    }
   ],
   "T08": [
-    "What would zero mean on your own scale?",
-    "What would ten mean?",
-    "Where would you place yourself now?",
-    "What supports that rating?",
-    "What would a change of one point mean to you?"
+    {
+      "question": "What would zero mean on your own scale?",
+      "explanation": "A scale needs a meaning for its lower endpoint.",
+      "clarification": "Define the number in your own terms before rating yourself."
+    },
+    {
+      "question": "What would ten mean?",
+      "explanation": "Define the upper endpoint using the same subject.",
+      "clarification": "The endpoints should concern the same personally chosen question."
+    },
+    {
+      "question": "Where would you place yourself now?",
+      "explanation": "A rating records your current view on that scale.",
+      "clarification": "It is a description, not a grade or diagnosis."
+    },
+    {
+      "question": "What supports that rating?",
+      "explanation": "Reasons explain how you arrived at your rating.",
+      "clarification": "Use your own observations rather than trying to justify yourself."
+    },
+    {
+      "question": "What would a change of one point mean to you?",
+      "explanation": "A one-point difference describes a personally meaningful change.",
+      "clarification": "You decide what that difference would look like."
+    }
   ],
   "T09": [
-    "Which triggers have you noticed?",
-    "How would you rank them for yourself?",
-    "What do you want to record about their context?"
+    {
+      "question": "Which triggers have you noticed?",
+      "explanation": "A trigger is a cue associated with an urge or response.",
+      "clarification": "Identify cues you have actually noticed, without unnecessary private detail."
+    },
+    {
+      "question": "How would you rank them for yourself?",
+      "explanation": "Ranking compares how strongly or reliably cues affect you.",
+      "clarification": "Use your own criteria and allow uncertainty or equal rankings."
+    },
+    {
+      "question": "What do you want to record about their context?",
+      "explanation": "Context describes what surrounds the cue.",
+      "clarification": "Record only details useful for your own later review."
+    }
   ],
   "T10": [
-    "When did the urge occur?",
-    "What was happening around that time?",
-    "How would you describe the urge?",
-    "What happened next?",
-    "What patterns, if any, do you notice in your entries?"
+    {
+      "question": "When did the urge occur?",
+      "explanation": "Timing helps distinguish separate urge episodes.",
+      "clarification": "Use whatever degree of time precision is useful to you."
+    },
+    {
+      "question": "What was happening around that time?",
+      "explanation": "Context concerns what was happening around the episode.",
+      "clarification": "Describe observations without needing to explain their cause."
+    },
+    {
+      "question": "How would you describe the urge?",
+      "explanation": "Describe the experience of the urge in your own terms.",
+      "clarification": "Intensity or duration can remain uncertain if you do not know."
+    },
+    {
+      "question": "What happened next?",
+      "explanation": "Response means what followed the urge.",
+      "clarification": "Record what happened rather than what you think should have happened."
+    },
+    {
+      "question": "What patterns, if any, do you notice in your entries?",
+      "explanation": "Patterns require comparing entries across occasions.",
+      "clarification": "One entry may leave you with questions rather than a pattern."
+    }
   ],
   "T11": [
-    "Which DENTS option would you like to examine?",
-    "What would that option look like in your own words?",
-    "What do you want to note about its feasibility?"
+    {
+      "question": "Which DENTS option would you like to examine?",
+      "explanation": "DENTS names Deny or Delay, Escape, Neutralize, Tasks and Swap.",
+      "clarification": "These are a menu of approaches, not five compulsory actions."
+    },
+    {
+      "question": "What would that option look like in your own words?",
+      "explanation": "Define the selected approach before recording your own application.",
+      "clarification": "The original resource explains the terms; your response remains your own."
+    },
+    {
+      "question": "What do you want to note about its feasibility?",
+      "explanation": "Feasibility concerns whether your chosen response fits your circumstances.",
+      "clarification": "You can decide an option does not fit or leave it undecided."
+    }
   ],
   "T12": [
-    "How would you describe the urge as separate from yourself?",
-    "What message does it seem to give?",
-    "What reply would you choose to record?"
+    {
+      "question": "How would you describe the urge as separate from yourself?",
+      "explanation": "Personification is an optional way of separating an urge from identity.",
+      "clarification": "You can stop if this way of thinking does not suit you."
+    },
+    {
+      "question": "What message does it seem to give?",
+      "explanation": "Identify the message you associate with the urge.",
+      "clarification": "This describes your experience without treating the message as a command."
+    },
+    {
+      "question": "What reply would you choose to record?",
+      "explanation": "A reply is wording you choose in response.",
+      "clarification": "The bot will not compose or suggest that wording."
+    }
   ],
   "T13": [
-    "What choice do you want to examine?",
-    "What do you expect in the first hour?",
-    "What do you expect the next day and later?",
-    "What other choice do you want to compare?",
-    "What differences do you notice in your own predictions?"
+    {
+      "question": "What choice do you want to examine?",
+      "explanation": "Choose one possible course of action to examine.",
+      "clarification": "You control the amount of detail and can avoid graphic content."
+    },
+    {
+      "question": "What do you expect in the first hour?",
+      "explanation": "Consider your expectations about the immediate period afterward.",
+      "clarification": "These are your predictions, with uncertainty allowed."
+    },
+    {
+      "question": "What do you expect the next day and later?",
+      "explanation": "Extend the same prediction into later periods.",
+      "clarification": "Consider the whole sequence rather than only its first moment."
+    },
+    {
+      "question": "What other choice do you want to compare?",
+      "explanation": "Choose another course of action for comparison.",
+      "clarification": "The alternative comes from you rather than the bot."
+    },
+    {
+      "question": "What differences do you notice in your own predictions?",
+      "explanation": "Compare your own predictions across the same time periods.",
+      "clarification": "You decide what the comparison means for your choice."
+    }
   ],
   "T14": [
-    "What do you notice about hunger, anger, loneliness and tiredness?",
-    "Which of these, if any, feels relevant?",
-    "What would you like to record about it?"
+    {
+      "question": "What do you notice about hunger, anger, loneliness and tiredness?",
+      "explanation": "HALT names four areas to check in with yourself.",
+      "clarification": "Hunger, anger, loneliness and tiredness are prompts, not a diagnosis."
+    },
+    {
+      "question": "Which of these, if any, feels relevant?",
+      "explanation": "Relevance means which areas connect with your present experience.",
+      "clarification": "You can identify several, none, or uncertainty."
+    },
+    {
+      "question": "What would you like to record about it?",
+      "explanation": "Record what you want to remember about your check-in.",
+      "clarification": "The tool does not determine the cause of an urge."
+    }
   ],
   "T15": [
-    "Would observing an urge feel manageable right now? You may stop or skip.",
-    "What do you notice about it without changing it?",
-    "What, if anything, changed during your observation?"
+    {
+      "question": "Would observing an urge feel manageable right now? You may stop or skip.",
+      "explanation": "This is an optional observation, with permission to stop.",
+      "clarification": "You do not need to continue if observation feels overwhelming."
+    },
+    {
+      "question": "What do you notice about it without changing it?",
+      "explanation": "Observe the urge without requiring it to disappear.",
+      "clarification": "Describe only what you notice, without judging your response."
+    },
+    {
+      "question": "What, if anything, changed during your observation?",
+      "explanation": "Compare the experience before and after observing.",
+      "clarification": "No change, increased discomfort and uncertainty are valid observations."
+    }
   ],
   "T16": [
-    "Would you like to pause here?",
-    "What do you observe?",
-    "Would you prefer comfortable breathing or noticing your surroundings?",
-    "What else do you notice?",
-    "What response do you choose?"
+    {
+      "question": "Would you like to pause here?",
+      "explanation": "SOBER begins with stopping automatic action for a moment.",
+      "clarification": "A pause is an opportunity to notice, not a required outcome."
+    },
+    {
+      "question": "What do you observe?",
+      "explanation": "Observe your current experience without needing to explain it.",
+      "clarification": "You choose which details to notice and which to leave private."
+    },
+    {
+      "question": "Would you prefer comfortable breathing or noticing your surroundings?",
+      "explanation": "The breathing part can be replaced by noticing surroundings.",
+      "clarification": "Comfort and personal choice determine whether you continue."
+    },
+    {
+      "question": "What else do you notice?",
+      "explanation": "Expand awareness beyond the first thing you noticed.",
+      "clarification": "This asks what else is present, without supplying content."
+    },
+    {
+      "question": "What response do you choose?",
+      "explanation": "Respond means choosing what happens next.",
+      "clarification": "The choice remains yours, including whether more support is needed."
+    }
   ],
   "T17": [
-    "What interval would you choose for a pause?",
-    "What change of setting, if any, do you choose?",
-    "What would you like to record for that interval?"
+    {
+      "question": "What interval would you choose for a pause?",
+      "explanation": "A delay creates an interval before a choice.",
+      "clarification": "You choose the interval and whether it is workable."
+    },
+    {
+      "question": "What change of setting, if any, do you choose?",
+      "explanation": "Environment change concerns your setting during that interval.",
+      "clarification": "Consider only changes you identify as feasible and safe."
+    },
+    {
+      "question": "What would you like to record for that interval?",
+      "explanation": "Record your own plan for the interval.",
+      "clarification": "A pause does not guarantee an urge or risk will disappear."
+    }
   ],
   "T18": [
-    "What personal reasons do you want on your reminder card?",
-    "What actions have you chosen to include?",
-    "Which support contacts do you want to keep in your private notes?",
-    "Where will you keep your card?"
+    {
+      "question": "What personal reasons do you want on your reminder card?",
+      "explanation": "A reminder card keeps your own reasons accessible.",
+      "clarification": "Choose wording you want available later, without needing to share it."
+    },
+    {
+      "question": "What actions have you chosen to include?",
+      "explanation": "Actions on the card are ones you have personally selected.",
+      "clarification": "The bot does not choose responses for your situation."
+    },
+    {
+      "question": "Which support contacts do you want to keep in your private notes?",
+      "explanation": "Contacts are people or services you choose to record privately.",
+      "clarification": "Keep names and contact details in your own notes."
+    },
+    {
+      "question": "Where will you keep your card?",
+      "explanation": "Accessibility concerns where you can find the card later.",
+      "clarification": "You choose its format and location."
+    }
   ],
   "T19": [
-    "What activating event would you like to record?",
-    "What belief or interpretation did you notice?",
-    "What emotional or behavioral consequences did you notice?",
-    "What, if anything, would you like to examine about that belief?"
+    {
+      "question": "What activating event would you like to record?",
+      "explanation": "The activating event is the situation you are examining.",
+      "clarification": "Describe what occurred before separating it from your interpretation."
+    },
+    {
+      "question": "What belief or interpretation did you notice?",
+      "explanation": "A belief is the meaning or interpretation you gave the event.",
+      "clarification": "An interpretation may contain uncertainty rather than being an established fact."
+    },
+    {
+      "question": "What emotional or behavioral consequences did you notice?",
+      "explanation": "Consequences are the emotions and behaviors you noticed afterward.",
+      "clarification": "The tool does not claim beliefs explain everything that happened."
+    },
+    {
+      "question": "What, if anything, would you like to examine about that belief?",
+      "explanation": "Reviewing a belief means examining it in your own words.",
+      "clarification": "The bot will not dispute it for you or supply a replacement."
+    }
   ],
   "T20": [
-    "What belief would you like to examine?",
-    "What reasons support it?",
-    "What reasons do not support it?",
-    "What wording, if any, would you choose after reviewing your own reasons?"
+    {
+      "question": "What belief would you like to examine?",
+      "explanation": "Select the belief you personally want to examine.",
+      "clarification": "You can focus on one statement without defining yourself by it."
+    },
+    {
+      "question": "What reasons support it?",
+      "explanation": "Supporting reasons are information you see as consistent with the belief.",
+      "clarification": "Distinguish observations from assumptions where you can."
+    },
+    {
+      "question": "What reasons do not support it?",
+      "explanation": "Other reasons may challenge the belief or limit certainty.",
+      "clarification": "You do not need to manufacture opposing evidence."
+    },
+    {
+      "question": "What wording, if any, would you choose after reviewing your own reasons?",
+      "explanation": "Any revised wording should reflect your own review.",
+      "clarification": "A balanced conclusion can retain uncertainty and does not require positivity."
+    }
   ],
   "T21": [
-    "What situation do you want to record?",
-    "What thought went through your mind?",
-    "What emotions did you notice, and how intense were they?",
-    "What evidence supports the thought?",
-    "What evidence does not support the thought?",
-    "What balanced alternative, if any, can you write in your own words?",
-    "How would you rate your emotions now?"
+    {
+      "question": "What situation do you want to record?",
+      "explanation": "Begin with a description of the situation.",
+      "clarification": "Separate observations from the meaning you later gave them."
+    },
+    {
+      "question": "What emotions, physical sensations and actions did you notice? How intense was the main emotion?",
+      "explanation": "Record your response and a baseline rating of the main emotion.",
+      "clarification": "Use a consistent scale so you can compare it later."
+    },
+    {
+      "question": "What thoughts did you notice? Which thought connects most closely with that emotion, and how strongly do you believe it?",
+      "explanation": "Identify your thoughts and the one most connected with the emotion.",
+      "clarification": "The most emotionally charged thought is often called the hot thought."
+    },
+    {
+      "question": "What evidence supports the thought?",
+      "explanation": "Supporting evidence concerns information consistent with that thought.",
+      "clarification": "Check what you observed rather than relying only on how strongly it feels."
+    },
+    {
+      "question": "What evidence does not support the thought?",
+      "explanation": "Consider information that challenges or limits the thought.",
+      "clarification": "You can leave this open if you do not identify such information."
+    },
+    {
+      "question": "What balanced alternative, if any, can you write in your own words?",
+      "explanation": "Balanced wording takes account of both sides of your evidence.",
+      "clarification": "It can acknowledge difficulty and uncertainty without becoming a positive slogan."
+    },
+    {
+      "question": "How would you rate the emotion and your belief in the original thought now?",
+      "explanation": "Repeat your earlier ratings after reviewing your own entries.",
+      "clarification": "A rating can stay the same; improvement is not a required answer."
+    }
   ],
   "T22": [
-    "What prediction do you want to understand?",
-    "What would count as an observation about it?",
-    "What questions or safety considerations would you want to review with a qualified professional?",
-    "What do you want to record for that conversation?"
+    {
+      "question": "What prediction do you want to understand?",
+      "explanation": "A prediction is something you expect would happen.",
+      "clarification": "Keep this as a planning discussion rather than carrying out an exercise."
+    },
+    {
+      "question": "What would count as an observation about it?",
+      "explanation": "An observation would provide information about that prediction.",
+      "clarification": "Identifying information is different from planning risky action or exposure."
+    },
+    {
+      "question": "What questions or safety considerations would you want to review with a qualified professional?",
+      "explanation": "Safety and suitability need individual professional consideration.",
+      "clarification": "This walkthrough does not direct a behavioral experiment."
+    },
+    {
+      "question": "What do you want to record for that conversation?",
+      "explanation": "Keep the questions you would want clarified.",
+      "clarification": "You choose what to discuss and how much to disclose."
+    }
   ],
   "T23": [
-    "What thought would you like to notice?",
-    "How would it read after the words I am having the thought that?",
-    "What feeling do you notice alongside it?",
-    "What value and chosen action, if any, do you want to record?"
+    {
+      "question": "What thought would you like to notice?",
+      "explanation": "Defusion begins by noticing a thought as a mental event.",
+      "clarification": "You do not need to decide whether it is true first."
+    },
+    {
+      "question": "How would it read after the words I am having the thought that?",
+      "explanation": "The added phrase marks a thought as something you are noticing.",
+      "clarification": "Keep your original content rather than replacing it with a suggested answer."
+    },
+    {
+      "question": "What feeling do you notice alongside it?",
+      "explanation": "Notice feelings alongside the thought.",
+      "clarification": "Acceptance here means noticing experience without requiring it to disappear."
+    },
+    {
+      "question": "What value and chosen action, if any, do you want to record?",
+      "explanation": "Values and actions are chosen by you.",
+      "clarification": "Willingness does not require staying in an unsafe situation."
+    }
   ],
   "T24": [
-    "What happened that you could observe?",
-    "What interpretations did you add?",
-    "What emotion did you notice?",
-    "How do you understand the relationship between the facts and your emotion?"
+    {
+      "question": "What happened that you could observe?",
+      "explanation": "Facts are what you can observe or verify.",
+      "clarification": "Separate the event itself from conclusions about its meaning."
+    },
+    {
+      "question": "What interpretations did you add?",
+      "explanation": "Interpretations are the meanings or assumptions added to the event.",
+      "clarification": "An interpretation can be understandable while still containing uncertainty."
+    },
+    {
+      "question": "What emotion did you notice?",
+      "explanation": "Name the emotion you noticed.",
+      "clarification": "You can acknowledge distress without deciding immediately what caused it."
+    },
+    {
+      "question": "What do the observable facts support, what remains uncertain, and how does the emotion fit that information?",
+      "explanation": "Compare the emotion with what the observations actually support.",
+      "clarification": "Some threats are real; this step does not require dismissing danger."
+    }
   ],
   "T25": [
-    "What problem do you want to define?",
-    "Which part is within your control?",
-    "What options can you generate?",
-    "Which option, if any, do you choose to examine?",
-    "How would you review the outcome?"
+    {
+      "question": "What problem do you want to define?",
+      "explanation": "Define one practical problem in terms you can examine.",
+      "clarification": "A clear description is different from a global judgment of yourself."
+    },
+    {
+      "question": "Which part is within your control?",
+      "explanation": "Identify which part is within your influence.",
+      "clarification": "Circumstances outside your control do not become your responsibility."
+    },
+    {
+      "question": "What options can you generate?",
+      "explanation": "Generate your own possible approaches before selecting one.",
+      "clarification": "The bot does not provide options for you to adopt."
+    },
+    {
+      "question": "Which option, if any, do you choose to examine?",
+      "explanation": "Choose whether any generated option warrants further examination.",
+      "clarification": "You may leave the decision open or seek qualified help."
+    },
+    {
+      "question": "How would you review the outcome?",
+      "explanation": "Review means deciding how to assess what happens.",
+      "clarification": "Outcomes provide information rather than a pass-or-fail judgment."
+    }
   ],
   "T26": [
-    "Would you like to pause before proceeding?",
-    "What do you observe about the situation and your response?",
-    "What do you want to consider before acting?",
-    "How do you choose to proceed?"
+    {
+      "question": "Would you like to pause before proceeding?",
+      "explanation": "STOP starts with interrupting an immediate automatic response.",
+      "clarification": "You can pause without deciding the whole situation now."
+    },
+    {
+      "question": "What do you observe about the situation and your response?",
+      "explanation": "Observe the situation and your internal response.",
+      "clarification": "Observation does not require approval of what is happening."
+    },
+    {
+      "question": "What do you want to consider before acting?",
+      "explanation": "A step back creates room to consider your next response.",
+      "clarification": "You choose what matters before acting."
+    },
+    {
+      "question": "How do you choose to proceed?",
+      "explanation": "Proceeding deliberately means selecting your own next action.",
+      "clarification": "Immediate danger calls for human safety support rather than a tool exercise."
+    }
   ],
   "T27": [
-    "Which part of the TIPP explanation do you want to understand?",
-    "What physical or medical concerns would you want to discuss with a qualified professional?",
-    "What questions would you like to keep for that discussion?"
+    {
+      "question": "Which part of the TIPP explanation do you want to understand?",
+      "explanation": "TIPP includes temperature, intense exercise, paced breathing and paired relaxation.",
+      "clarification": "This walkthrough explains and reviews the source rather than directing physical techniques."
+    },
+    {
+      "question": "What physical or medical concerns would you want to discuss with a qualified professional?",
+      "explanation": "Physical suitability varies with health and circumstances.",
+      "clarification": "Do not use these prompts to decide medical suitability yourself."
+    },
+    {
+      "question": "What questions would you like to keep for that discussion?",
+      "explanation": "Record questions for an appropriately qualified professional.",
+      "clarification": "The bot does not prescribe cold exposure, exertion or breathing procedures."
+    }
   ],
   "T28": [
-    "What do you notice in your present surroundings?",
-    "Would you like to continue, change your focus, or stop?",
-    "What, if anything, do you notice afterward?"
+    {
+      "question": "What do you notice in your present surroundings?",
+      "explanation": "Grounding means orienting your attention to the present setting.",
+      "clarification": "Describe what you personally notice without needing a particular sensation."
+    },
+    {
+      "question": "Would you like to continue, change your focus, or stop?",
+      "explanation": "You control whether the focus remains comfortable.",
+      "clarification": "Changing focus or stopping is part of the choice available to you."
+    },
+    {
+      "question": "What, if anything, do you notice afterward?",
+      "explanation": "Review what you noticed during the observation.",
+      "clarification": "There is no required calming effect or correct response."
+    }
   ],
   "T29": [
-    "Would you like to review the source guidance before considering a practice?",
-    "What comfort, pain or medical considerations do you want to record?",
-    "What questions would you want clarified before proceeding?"
+    {
+      "question": "Would you like to review the source guidance before considering a practice?",
+      "explanation": "The source describes physical practices requiring attention to suitability.",
+      "clarification": "This walkthrough provides a source review rather than physical instructions."
+    },
+    {
+      "question": "What comfort, pain or medical considerations do you want to record?",
+      "explanation": "Pain, discomfort and medical considerations affect suitability.",
+      "clarification": "You do not need to test a practice to answer this question."
+    },
+    {
+      "question": "What questions would you want clarified before proceeding?",
+      "explanation": "Record anything you want clarified before considering the practice.",
+      "clarification": "A qualified professional can address individual health questions."
+    }
   ],
   "T30": [
-    "What happened, described without a global judgment of yourself?",
-    "What responsibility do you recognize?",
-    "What would a supportive and honest response sound like in your own words?",
-    "What, if anything, do you want to record about repair?"
+    {
+      "question": "What happened, described without a global judgment of yourself?",
+      "explanation": "Describe the event separately from a judgment of your whole self.",
+      "clarification": "Keep responsibility specific to what you understand occurred."
+    },
+    {
+      "question": "What responsibility do you recognize?",
+      "explanation": "Responsibility concerns your actions and their effects.",
+      "clarification": "It does not require taking responsibility for another person's behavior."
+    },
+    {
+      "question": "What would a supportive and honest response sound like in your own words?",
+      "explanation": "A compassionate response can remain accurate and accountable.",
+      "clarification": "Write your own wording without needing to excuse or condemn yourself."
+    },
+    {
+      "question": "What, if anything, do you want to record about repair?",
+      "explanation": "Repair concerns what you personally want to consider afterward.",
+      "clarification": "Forgiveness, reconciliation or a particular action is not required."
+    }
   ],
   "T31": [
-    "What event do you want to examine at a level of detail you choose?",
-    "What context and earlier vulnerabilities did you notice?",
-    "What thoughts, feelings and actions followed in sequence?",
-    "What consequences did you notice?",
-    "Where, if anywhere, do you see a possible point of change?"
+    {
+      "question": "What event do you want to examine at a level of detail you choose?",
+      "explanation": "Choose an event only when reflection feels manageable.",
+      "clarification": "You decide the level of detail and can stop at any point."
+    },
+    {
+      "question": "What context and earlier vulnerabilities did you notice?",
+      "explanation": "Vulnerabilities and context are conditions present before the sequence.",
+      "clarification": "Noticing a condition does not establish that it caused the outcome."
+    },
+    {
+      "question": "What thoughts, feelings and actions followed in sequence?",
+      "explanation": "A chain records the order of thoughts, feelings and actions.",
+      "clarification": "Describe the sequence without interrogating or blaming yourself."
+    },
+    {
+      "question": "What consequences did you notice?",
+      "explanation": "Consequences are what followed the sequence.",
+      "clarification": "You can distinguish observed effects from uncertain interpretations."
+    },
+    {
+      "question": "Where, if anywhere, do you see a possible point of change?",
+      "explanation": "Review where a different response might have been possible.",
+      "clarification": "You identify any point of change and any response yourself."
+    }
   ],
   "T32": [
-    "What recurring cue do you want to record?",
-    "What response have you chosen?",
-    "What backup and support options have you chosen?",
-    "When would you like to review this plan?"
+    {
+      "question": "What recurring cue do you want to record?",
+      "explanation": "A cue is a situation you expect might recur.",
+      "clarification": "Define it in your own words without needing detailed disclosure."
+    },
+    {
+      "question": "What response have you chosen?",
+      "explanation": "A response is what you personally choose if that cue occurs.",
+      "clarification": "The plan should contain your choice rather than the bot's advice."
+    },
+    {
+      "question": "What backup and support options have you chosen?",
+      "explanation": "Backups account for a first plan being unavailable.",
+      "clarification": "You choose any alternatives and support contacts privately."
+    },
+    {
+      "question": "When would you like to review this plan?",
+      "explanation": "Reviewing allows the plan to change with experience.",
+      "clarification": "A lapse can prompt revision without becoming a judgment of compliance."
+    }
   ],
   "T33": [
-    "What commitments do you want to place in your week?",
-    "What time periods do you want to examine?",
-    "What activities or support have you chosen for those periods?",
-    "What flexibility do you want to leave?"
+    {
+      "question": "What commitments do you want to place in your week?",
+      "explanation": "Begin by identifying what already occupies your week.",
+      "clarification": "Use your own priorities rather than filling every available hour."
+    },
+    {
+      "question": "What time periods do you want to examine?",
+      "explanation": "Review the time periods you want to understand better.",
+      "clarification": "A period can remain open if that suits your needs."
+    },
+    {
+      "question": "What activities or support have you chosen for those periods?",
+      "explanation": "Add only activities and support you have selected.",
+      "clarification": "The schedule records your decisions rather than prescribing a routine."
+    },
+    {
+      "question": "What flexibility do you want to leave?",
+      "explanation": "Flexibility means allowing for rest, uncertainty and changing circumstances.",
+      "clarification": "You decide how much structure is useful."
+    }
   ],
   "T34": [
-    "Which life areas do you want to review?",
-    "How would you privately describe your satisfaction in each?",
-    "Which area, if any, do you want to consider further?",
-    "What action, if any, do you choose?"
+    {
+      "question": "Which life areas do you want to review?",
+      "explanation": "A life area is a part of life you choose to review.",
+      "clarification": "You define the areas rather than adopting a required ideal."
+    },
+    {
+      "question": "How would you privately describe your satisfaction in each?",
+      "explanation": "Describe or rate your own satisfaction within each area.",
+      "clarification": "Keep the meaning of any rating personal and private."
+    },
+    {
+      "question": "Which area, if any, do you want to consider further?",
+      "explanation": "Select whether one area deserves further reflection.",
+      "clarification": "The wheel does not rank your life or determine your priorities."
+    },
+    {
+      "question": "What action, if any, do you choose?",
+      "explanation": "Any action should come from your own review.",
+      "clarification": "You can decide to keep observing instead of choosing an action."
+    }
   ],
   "T35": [
-    "What needs did the behavior meet for you?",
-    "What possible pursuits can you generate yourself?",
-    "Which, if any, do you want to explore?",
-    "What would a small trial mean to you?"
+    {
+      "question": "What needs did the behavior meet for you?",
+      "explanation": "Start by noticing what the behavior provided for you.",
+      "clarification": "Understanding a need does not require approving harmful consequences."
+    },
+    {
+      "question": "What possible pursuits can you generate yourself?",
+      "explanation": "Generate possible pursuits in your own words.",
+      "clarification": "The bot does not suggest hobbies or substitute goals."
+    },
+    {
+      "question": "Which, if any, do you want to explore?",
+      "explanation": "Choose whether any pursuit is worth exploring.",
+      "clarification": "An interest is optional and does not replace needed treatment."
+    },
+    {
+      "question": "What would a small trial mean to you?",
+      "explanation": "A trial is a limited opportunity to learn about fit.",
+      "clarification": "You choose its size and what you want to notice."
+    }
   ],
   "T36": [
-    "What outcome would you like from the conversation?",
-    "What statement would you choose in your own words?",
-    "What boundary concerns your own actions?",
-    "What do you want to consider about safety before contact?"
+    {
+      "question": "What outcome would you like from the conversation?",
+      "explanation": "Identify what you hope the conversation will accomplish.",
+      "clarification": "A goal does not guarantee the other person's response."
+    },
+    {
+      "question": "What statement would you choose in your own words?",
+      "explanation": "Draft your own statement about that goal.",
+      "clarification": "The bot explains structure without writing a script for you."
+    },
+    {
+      "question": "What boundary concerns your own actions?",
+      "explanation": "A boundary concerns what you will do or allow.",
+      "clarification": "It does not control another person's choices."
+    },
+    {
+      "question": "What do you want to consider about safety before contact?",
+      "explanation": "Consider whether contact is safe in your circumstances.",
+      "clarification": "A communication tool does not make coercion or abuse safe."
+    }
   ],
   "T37": [
-    "What is your objective?",
-    "How would you describe the facts?",
-    "How would you express your feelings?",
-    "What would you assert or request?",
-    "What reinforcement, focus, confidence and negotiation points do you choose to record?"
+    {
+      "question": "What is your objective for this conversation?",
+      "explanation": "An objective is what you want the conversation to achieve.",
+      "clarification": "Choose your own objective before drafting the request."
+    },
+    {
+      "question": "How would you describe the relevant facts?",
+      "explanation": "Describe means stating relevant observations.",
+      "clarification": "Separate observations from accusations or assumptions."
+    },
+    {
+      "question": "How would you express your own feelings?",
+      "explanation": "Express means communicating your own feelings.",
+      "clarification": "Use wording that describes your experience."
+    },
+    {
+      "question": "What would you clearly request or decline?",
+      "explanation": "Assert means clearly requesting or declining something.",
+      "clarification": "The wording and decision remain yours."
+    },
+    {
+      "question": "How would you explain why your request matters?",
+      "explanation": "Reinforce means explaining the significance of the request.",
+      "clarification": "Keep the explanation honest and in your words."
+    },
+    {
+      "question": "How would you keep the conversation focused on your objective?",
+      "explanation": "Mindful means maintaining attention to the objective.",
+      "clarification": "Decide how you would recognize distraction."
+    },
+    {
+      "question": "What would communicating with confidence mean for you?",
+      "explanation": "Appearing confident concerns your delivery.",
+      "clarification": "Confidence does not require hiding uncertainty."
+    },
+    {
+      "question": "What flexibility, if any, would you consider while respecting your limits?",
+      "explanation": "Negotiate means considering acceptable flexibility.",
+      "clarification": "Your limits remain yours to define."
+    }
   ],
   "T38": [
-    "What relationship goal do you want to record?",
-    "What would gentle and interested communication mean in your words?",
-    "What can you validate without agreeing?",
-    "What would an easy manner mean for this conversation?"
+    {
+      "question": "What relationship goal do you want to record?",
+      "explanation": "GIVE concerns relationship effectiveness during a conversation.",
+      "clarification": "Name the relationship goal only if contact is safe."
+    },
+    {
+      "question": "What would gentle and interested communication mean in your words?",
+      "explanation": "Gentle and interested describe how you communicate and listen.",
+      "clarification": "You define what those qualities would mean in your own words."
+    },
+    {
+      "question": "What can you validate without agreeing?",
+      "explanation": "Validation means acknowledging another person's experience.",
+      "clarification": "Acknowledgment does not require agreement with harmful behavior."
+    },
+    {
+      "question": "What would an easy manner mean for this conversation?",
+      "explanation": "An easy manner concerns a suitable, approachable tone.",
+      "clarification": "It does not require performing cheerfulness or ignoring your own limits."
+    }
   ],
   "T39": [
-    "What would fairness mean here?",
-    "What do you want to record about apologies?",
-    "Which of your own values matter here?",
-    "What would truthful communication sound like in your words?"
+    {
+      "question": "What would fairness mean here?",
+      "explanation": "FAST includes fairness toward yourself and the other person.",
+      "clarification": "Consider both perspectives without abandoning your own needs."
+    },
+    {
+      "question": "What do you want to record about apologies?",
+      "explanation": "The apology element concerns unnecessary apologies.",
+      "clarification": "It does not remove responsibility or prevent a warranted apology."
+    },
+    {
+      "question": "Which of your own values matter here?",
+      "explanation": "Sticking to values means retaining principles you personally choose.",
+      "clarification": "The bot does not decide which values you should hold."
+    },
+    {
+      "question": "What would truthful communication sound like in your words?",
+      "explanation": "Truthfulness concerns honest communication.",
+      "clarification": "You choose the wording and can retain boundaries around private information."
+    }
   ],
   "T40": [
-    "What do you feel or experience?",
-    "What do you need or request?",
-    "What limit or refusal do you choose to state?",
-    "How would you word it yourself?"
+    {
+      "question": "What do you feel or experience?",
+      "explanation": "An I-statement begins with your own experience.",
+      "clarification": "Describe it without needing to decide another person's motives."
+    },
+    {
+      "question": "What do you need or request?",
+      "explanation": "A request names what you want to communicate.",
+      "clarification": "It can be specific without guaranteeing agreement."
+    },
+    {
+      "question": "What limit or refusal do you choose to state?",
+      "explanation": "A limit identifies what you choose to do or decline.",
+      "clarification": "You do not need to defend the limit through repeated explanation."
+    },
+    {
+      "question": "How would you word it yourself?",
+      "explanation": "Draft the statement using your own words.",
+      "clarification": "The bot does not supply a sentence to copy."
+    }
   ],
   "T41": [
-    "What did you hear the other person say?",
-    "How would you check whether you understood?",
-    "What responsibility, if any, do you recognize?",
-    "What specific request do you want to make?"
+    {
+      "question": "What did you hear the other person say?",
+      "explanation": "Reflection checks what you understand someone to mean.",
+      "clarification": "Understanding their account does not require agreeing with it."
+    },
+    {
+      "question": "How would you check whether you understood?",
+      "explanation": "Checking gives the person room to correct your understanding.",
+      "clarification": "You choose how to ask for that confirmation."
+    },
+    {
+      "question": "What responsibility, if any, do you recognize?",
+      "explanation": "Accountability concerns the part you recognize as your own.",
+      "clarification": "It does not require accepting blame beyond your actions."
+    },
+    {
+      "question": "What specific request do you want to make?",
+      "explanation": "A repair request identifies a specific change you want to discuss.",
+      "clarification": "It cannot guarantee reconciliation or another person's consent."
+    }
   ],
   "T42": [
-    "Which people or groups do you consider safe and reachable? Keep names in your private notes.",
-    "How would you contact them?",
-    "Which backup contacts have you chosen?",
-    "What do you want to note about availability?"
+    {
+      "question": "Which people or groups do you consider safe and reachable? Keep names in your private notes.",
+      "explanation": "A support map records connections you consider safe.",
+      "clarification": "Keep names and identifying details in your private notes."
+    },
+    {
+      "question": "How would you contact them?",
+      "explanation": "Reachability concerns how you would make contact.",
+      "clarification": "You choose the contact method and what information to retain."
+    },
+    {
+      "question": "Which backup contacts have you chosen?",
+      "explanation": "A backup accounts for a contact being unavailable.",
+      "clarification": "You choose which additional connections belong on your map."
+    },
+    {
+      "question": "What do you want to note about availability?",
+      "explanation": "Availability concerns hours, access and any limits you know.",
+      "clarification": "Mark uncertainty rather than assuming a contact is always reachable."
+    }
   ],
   "T43": [
-    "What useful or enjoyable activities would you like to consider?",
-    "Which action, if any, do you choose?",
-    "When would you like to try it?",
-    "What would you like to observe afterward?"
+    {
+      "question": "What useful or enjoyable activities would you like to consider?",
+      "explanation": "Behavioral activation examines activity alongside low motivation or mood.",
+      "clarification": "Identify your own activities rather than waiting for suggested answers."
+    },
+    {
+      "question": "Which action, if any, do you choose?",
+      "explanation": "Choose an action only if it feels workable to you.",
+      "clarification": "The bot does not decide which activity is appropriate."
+    },
+    {
+      "question": "When would you like to try it?",
+      "explanation": "Scheduling means attaching your chosen action to a time.",
+      "clarification": "You control the size of the commitment."
+    },
+    {
+      "question": "What would you like to observe afterward?",
+      "explanation": "Review feasibility and experience after the planned action.",
+      "clarification": "An immediate mood improvement is not a required outcome."
+    }
   ],
   "T44": [
-    "What task do you want to break down?",
-    "What smaller steps can you identify?",
-    "Which first step do you choose?",
-    "When would you like to review it?"
+    {
+      "question": "What task do you want to break down?",
+      "explanation": "Grading a task means dividing it into manageable parts.",
+      "clarification": "You decide what manageable means in your circumstances."
+    },
+    {
+      "question": "What smaller steps can you identify?",
+      "explanation": "Identify parts that can be considered separately.",
+      "clarification": "There is no required number or size of steps."
+    },
+    {
+      "question": "Which first step do you choose?",
+      "explanation": "Choose a first part rather than the whole task at once.",
+      "clarification": "The choice remains yours, including whether to pause."
+    },
+    {
+      "question": "When would you like to review it?",
+      "explanation": "A review checks whether the chosen step was workable.",
+      "clarification": "Difficulty can inform revision without becoming a character judgment."
+    }
   ],
   "T45": [
-    "What cue do you want to record?",
-    "What response do you choose for that cue?",
-    "How would you write your own if-then statement?",
-    "What backup, if any, do you choose?"
+    {
+      "question": "What cue do you want to record?",
+      "explanation": "An implementation intention connects a cue with a response.",
+      "clarification": "Start with the cue as you understand it."
+    },
+    {
+      "question": "What response do you choose for that cue?",
+      "explanation": "The response is the action you have personally selected.",
+      "clarification": "It should reflect your choice rather than a suggested answer."
+    },
+    {
+      "question": "How would you write your own if-then statement?",
+      "explanation": "An if-then statement connects those two entries.",
+      "clarification": "Use your own cue and response in your own wording."
+    },
+    {
+      "question": "What backup, if any, do you choose?",
+      "explanation": "A backup accounts for the original response being unavailable.",
+      "clarification": "You choose whether an alternative belongs in the plan."
+    }
   ],
   "T46": [
-    "What has changed since your last review?",
-    "What seemed helpful or unhelpful to you?",
-    "What would you like to keep or revise?",
-    "When would you like to review again?"
+    {
+      "question": "What has changed since your last review?",
+      "explanation": "Review begins with observations about what has changed.",
+      "clarification": "Change can be helpful, difficult, mixed or uncertain."
+    },
+    {
+      "question": "What seemed helpful or unhelpful to you?",
+      "explanation": "Identify what seemed connected with your experience.",
+      "clarification": "A connection does not automatically prove cause and effect."
+    },
+    {
+      "question": "What would you like to keep or revise?",
+      "explanation": "Choose what you want to keep examining or revise.",
+      "clarification": "You need not commit to a change to complete the review."
+    },
+    {
+      "question": "When would you like to review again?",
+      "explanation": "Select a personally useful time to revisit your notes.",
+      "clarification": "The review schedule remains your choice."
+    }
   ],
   "T47": [
-    "What goal do you choose?",
-    "How would you describe it so you could recognize progress?",
-    "What makes it realistic and personally agreeable to you?",
-    "What time frame and first step do you choose?"
+    {
+      "question": "What goal do you choose?",
+      "explanation": "A goal describes a direction you personally choose.",
+      "clarification": "It does not need to satisfy someone else's priorities."
+    },
+    {
+      "question": "How would you describe it so you could recognize progress?",
+      "explanation": "Recognizable progress means something you could observe.",
+      "clarification": "You define what would count as progress for this goal."
+    },
+    {
+      "question": "What makes it realistic and personally agreeable to you?",
+      "explanation": "Realistic and agreeable concern feasibility and personal willingness.",
+      "clarification": "You can revise the goal if either part does not fit."
+    },
+    {
+      "question": "What time frame and first step do you choose?",
+      "explanation": "A time frame gives your chosen first step a review point.",
+      "clarification": "The date and step are yours to determine."
+    }
   ],
   "T48": [
-    "What needs or interests do you want to explore?",
-    "What possible activities can you name?",
-    "Which, if any, would you like to try?",
-    "What would you want to learn from trying it?"
+    {
+      "question": "What needs or interests do you want to explore?",
+      "explanation": "Begin with needs and interests you personally notice.",
+      "clarification": "There is no required passion or correct interest to discover."
+    },
+    {
+      "question": "What possible activities can you name?",
+      "explanation": "Generate possible pursuits without needing to commit to them.",
+      "clarification": "The bot leaves the content of this list to you."
+    },
+    {
+      "question": "Which, if any, would you like to try?",
+      "explanation": "Choose whether one possibility warrants a trial.",
+      "clarification": "You can decide none of the current ideas fits."
+    },
+    {
+      "question": "What would you want to learn from trying it?",
+      "explanation": "A trial provides information about your own experience.",
+      "clarification": "Enjoyment or a lasting new identity is not guaranteed or required."
+    }
   ],
   "T49": [
-    "What is your objective for the conversation?",
-    "What factual description would you use?",
-    "What acknowledgment and request would you write in your own words?",
-    "What do you want to consider about safety before contact?"
+    {
+      "question": "What is your objective for the conversation?",
+      "explanation": "Choose the outcome you want to discuss.",
+      "clarification": "The conversation may not produce the response you hope for."
+    },
+    {
+      "question": "What factual description would you use?",
+      "explanation": "A factual description separates events from judgments.",
+      "clarification": "Use observations you can describe without inventing motives."
+    },
+    {
+      "question": "What acknowledgment and request would you write in your own words?",
+      "explanation": "Acknowledgment and a request serve different parts of the conversation.",
+      "clarification": "Draft both in your own words without a supplied script."
+    },
+    {
+      "question": "What do you want to consider about safety before contact?",
+      "explanation": "Review whether initiating contact is safe.",
+      "clarification": "A planned conversation should not override concerns about coercion or abuse."
+    }
   ],
   "T50": [
-    "What limit do you want to define?",
-    "Which actions are under your own control?",
-    "How would you state the boundary in your own words?",
-    "What would you choose to do if the limit is crossed?"
+    {
+      "question": "What limit do you want to define?",
+      "explanation": "A boundary states a limit relevant to you.",
+      "clarification": "Define it from your perspective rather than as a judgment of another person."
+    },
+    {
+      "question": "Which actions are under your own control?",
+      "explanation": "Control concerns actions you can actually take.",
+      "clarification": "Separate your choices from decisions that belong to someone else."
+    },
+    {
+      "question": "How would you state the boundary in your own words?",
+      "explanation": "State the boundary using your own wording.",
+      "clarification": "You decide how much explanation to include."
+    },
+    {
+      "question": "What would you choose to do if the limit is crossed?",
+      "explanation": "Consider what you would choose if the limit is crossed.",
+      "clarification": "The response is your own decision, with safety considered first."
+    }
   ],
   "T51": [
-    "What emotion and action urge do you notice?",
-    "How do you understand whether the emotion fits the facts?",
-    "What consequences do you expect from acting on the urge?",
-    "What alternative action, if any, can you identify yourself?"
+    {
+      "question": "What emotion and action urge do you notice?",
+      "explanation": "An action urge is what an emotion inclines you to do.",
+      "clarification": "Naming the urge does not require acting on it."
+    },
+    {
+      "question": "How do you understand whether the emotion fits the facts?",
+      "explanation": "Check whether the emotion fits the available facts.",
+      "clarification": "Real danger can justify an emotion and should not be dismissed."
+    },
+    {
+      "question": "What consequences do you expect from acting on the urge?",
+      "explanation": "Effectiveness concerns the likely consequences of following the urge.",
+      "clarification": "Your assessment can include uncertainty or a need for support."
+    },
+    {
+      "question": "What opposite action, if any, would you choose for an urge that does not fit the facts or would be ineffective?",
+      "explanation": "Opposite action reverses an ineffective or fact-mismatched urge.",
+      "clarification": "You identify the action yourself; this tool does not override danger signals."
+    }
   ],
   "T52": [
-    "Which sensory experiences do you personally find comfortable?",
-    "Which, if any, would you choose to explore?",
-    "What do you notice, and would you like to stop or continue?"
+    {
+      "question": "Which sensory experiences do you personally find comfortable?",
+      "explanation": "Self-soothing uses sensory experience to make distress more tolerable.",
+      "clarification": "You identify which experiences feel comfortable rather than receiving a list."
+    },
+    {
+      "question": "Which, if any, would you choose to explore?",
+      "explanation": "Choose whether any identified experience feels suitable now.",
+      "clarification": "You can skip the practice without needing to justify that choice."
+    },
+    {
+      "question": "What do you notice, and would you like to stop or continue?",
+      "explanation": "Observe your response and retain control over continuing.",
+      "clarification": "A sensory focus can be changed or stopped if uncomfortable."
+    }
   ],
   "T53": [
-    "Which IMPROVE option do you want to understand from the source?",
-    "What would that option mean in your own words?",
-    "What do you notice about its fit for you?"
+    {
+      "question": "Which IMPROVE option do you want to understand from the source?",
+      "explanation": "IMPROVE includes Imagery, Meaning, Prayer, Relaxation, One thing, Vacation and Encouragement.",
+      "clarification": "The options are a menu; religious or imagery elements are optional."
+    },
+    {
+      "question": "What would that option mean in your own words?",
+      "explanation": "Choose what the selected option would mean to you.",
+      "clarification": "The bot explains the term without supplying personal content."
+    },
+    {
+      "question": "What do you notice about its fit for you?",
+      "explanation": "Review whether the option fits your present circumstances.",
+      "clarification": "Temporary coping does not require accepting or remaining in danger."
+    }
   ],
   "T54": [
-    "What present fact do you want to acknowledge?",
-    "What thoughts and feelings arise about it?",
-    "What response remains within your control?",
-    "What would you like to record about that response?"
+    {
+      "question": "What present fact do you want to acknowledge?",
+      "explanation": "Radical acceptance begins with acknowledging present reality.",
+      "clarification": "Acknowledging a fact does not approve harm or make it acceptable."
+    },
+    {
+      "question": "What thoughts and feelings arise about it?",
+      "explanation": "Notice the response that arises when considering that fact.",
+      "clarification": "You do not have to force a particular feeling or level of acceptance."
+    },
+    {
+      "question": "What response remains within your control?",
+      "explanation": "Identify what remains within your influence.",
+      "clarification": "Acceptance can coexist with taking action about what can change."
+    },
+    {
+      "question": "What would you like to record about that response?",
+      "explanation": "Record your own understanding of the response available to you.",
+      "clarification": "The tool does not decide that response for you."
+    }
   ],
   "T55": [
-    "What urge do you want to examine?",
-    "What pros and cons do you see in acting on it?",
-    "What pros and cons do you see in not acting on it?",
-    "What do you notice when you compare your own entries?"
+    {
+      "question": "What urge do you want to examine?",
+      "explanation": "Choose an urge only when you can reflect safely.",
+      "clarification": "An immediate emergency takes priority over completing this comparison."
+    },
+    {
+      "question": "What pros and cons do you see in acting on it?",
+      "explanation": "Record your own perceived pros and cons of acting.",
+      "clarification": "Include different time frames without loading the comparison toward a verdict."
+    },
+    {
+      "question": "What pros and cons do you see in not acting on it?",
+      "explanation": "Record your own pros and cons of tolerating the urge.",
+      "clarification": "Use the same time frames so the comparison remains meaningful."
+    },
+    {
+      "question": "What do you notice when you compare your own entries?",
+      "explanation": "Review both sets of entries together.",
+      "clarification": "You decide what the comparison means without a required conclusion."
+    }
   ],
   "T56": [
-    "Does this worry involve something requiring action now?",
-    "What worry do you want to note privately?",
-    "What later review time, if any, do you choose?",
-    "What did you notice when you reviewed it?"
+    {
+      "question": "Does this worry involve something requiring action now?",
+      "explanation": "First distinguish repetitive worry from a problem needing action.",
+      "clarification": "Urgent safety or medical issues should not be postponed through this tool."
+    },
+    {
+      "question": "What worry do you want to note privately?",
+      "explanation": "A private note captures the worry for later review.",
+      "clarification": "Record only enough to recognize the topic later."
+    },
+    {
+      "question": "What later review time, if any, do you choose?",
+      "explanation": "A review time is one you deliberately choose.",
+      "clarification": "Postponement is not a promise that worry will disappear."
+    },
+    {
+      "question": "What did you notice when you reviewed it?",
+      "explanation": "Review what happened when you returned to the note.",
+      "clarification": "You can record uncertainty or decide the approach did not fit."
+    }
   ],
   "T57": [
-    "What do you notice about your current sleep and wind-down routine?",
-    "What routine change, if any, do you choose to consider?",
-    "What questions about persistent sleep difficulty would you like to bring to a clinician?"
+    {
+      "question": "What do you notice about your current sleep and wind-down routine?",
+      "explanation": "Observe your existing routine before deciding whether to change it.",
+      "clarification": "Describe what happens rather than judging the routine."
+    },
+    {
+      "question": "What routine change, if any, do you choose to consider?",
+      "explanation": "Any routine change should be one you personally select.",
+      "clarification": "The bot does not prescribe sleep treatment or a schedule."
+    },
+    {
+      "question": "What questions about persistent sleep difficulty would you like to bring to a clinician?",
+      "explanation": "Persistent sleep difficulties can raise individual clinical questions.",
+      "clarification": "Record questions you want to bring to an appropriate clinician."
+    }
   ],
   "T58": [
-    "What uncomfortable feeling do you notice?",
-    "What personally chosen value matters here?",
-    "What action, if any, do you choose alongside that feeling?",
-    "What do you want to record about willingness?"
+    {
+      "question": "What uncomfortable feeling do you notice?",
+      "explanation": "Willingness concerns making room for an uncomfortable internal experience.",
+      "clarification": "It does not mean consenting to harm, abuse or danger."
+    },
+    {
+      "question": "What personally chosen value matters here?",
+      "explanation": "Name a personally chosen value relevant to you.",
+      "clarification": "The value comes from your own priorities."
+    },
+    {
+      "question": "What action, if any, do you choose alongside that feeling?",
+      "explanation": "Choose whether an action remains possible alongside the feeling.",
+      "clarification": "Discomfort does not have to disappear to describe your choice."
+    },
+    {
+      "question": "What do you want to record about willingness?",
+      "explanation": "Record your understanding of willingness in this situation.",
+      "clarification": "There is no required feeling of acceptance or achievement."
+    }
   ],
   "T59": [
-    "What does your importance scale mean to you?",
-    "Where would you place yourself, and what are your reasons?",
-    "What does your confidence scale mean to you?",
-    "What would a one-point change mean in your own words?"
+    {
+      "question": "What does your importance scale mean to you?",
+      "explanation": "Define what importance means before assigning a number.",
+      "clarification": "A personal scale is descriptive rather than a compliance score."
+    },
+    {
+      "question": "Where would you place yourself, and what are your reasons?",
+      "explanation": "Record your rating and your own reasons for it.",
+      "clarification": "You can express uncertainty rather than defend a number."
+    },
+    {
+      "question": "What does your confidence scale mean to you?",
+      "explanation": "Confidence concerns your own sense of ability to proceed.",
+      "clarification": "It is a different question from how important the change feels."
+    },
+    {
+      "question": "What would a one-point change mean in your own words?",
+      "explanation": "Define what a one-point difference would mean to you.",
+      "clarification": "The bot does not choose the next step represented by that difference."
+    }
   ],
   "T60": [
-    "How have you managed to get through the hardest parts so far?",
-    "What do you notice about your own efforts and supports?",
-    "What, if anything, do you want to carry forward?"
+    {
+      "question": "How have you managed to get through the hardest parts so far?",
+      "explanation": "A coping question notices how you have endured difficulty.",
+      "clarification": "You can describe effort without claiming things have been easy."
+    },
+    {
+      "question": "What do you notice about your own efforts and supports?",
+      "explanation": "Review the efforts or supports you identified.",
+      "clarification": "The question does not assign responsibility for circumstances outside your control."
+    },
+    {
+      "question": "What, if anything, do you want to carry forward?",
+      "explanation": "Choose whether anything from that review matters going forward.",
+      "clarification": "You can leave the question open without a required positive conclusion."
+    }
   ],
   "T61": [
-    "Would you like to review the source before an optional awareness practice?",
-    "What focus would you personally choose?",
-    "Would you prefer to continue, change focus, or stop?",
-    "What do you notice afterward?"
+    {
+      "question": "Would you like to review the source before an optional awareness practice?",
+      "explanation": "Review the source before choosing an awareness practice.",
+      "clarification": "Participation is voluntary and can be stopped at any time."
+    },
+    {
+      "question": "What focus would you personally choose?",
+      "explanation": "Choose the focus of attention yourself.",
+      "clarification": "You can retain an eyes-open or non-breath focus if that is your preference."
+    },
+    {
+      "question": "Would you prefer to continue, change focus, or stop?",
+      "explanation": "Check your comfort with continuing the chosen focus.",
+      "clarification": "Changing focus or stopping is a valid part of participation."
+    },
+    {
+      "question": "What do you notice afterward?",
+      "explanation": "Review what you noticed rather than aiming for a particular state.",
+      "clarification": "Calm is not a required result or measure of success."
+    }
   ],
   "T62": [
-    "Would imagery feel comfortable to you right now?",
-    "What personally chosen place or image, if any, would you like to consider?",
-    "What details do you notice?",
-    "Would you like to continue or stop?"
+    {
+      "question": "Would imagery feel comfortable to you right now?",
+      "explanation": "Imagery is optional and does not feel comfortable for everyone.",
+      "clarification": "You can stop or skip before choosing any image."
+    },
+    {
+      "question": "What personally chosen place or image, if any, would you like to consider?",
+      "explanation": "Any imagined or remembered setting must come from you.",
+      "clarification": "The bot does not suggest places or sensory content."
+    },
+    {
+      "question": "What details do you notice?",
+      "explanation": "Notice only details you personally choose to attend to.",
+      "clarification": "There is no need to make the image vivid or complete."
+    },
+    {
+      "question": "Would you like to continue or stop?",
+      "explanation": "Review whether continuing feels comfortable.",
+      "clarification": "You retain control over stopping or returning attention to your surroundings."
+    }
   ],
   "T63": [
-    "Would you like to review the official guidance before considering this practice?",
-    "What pain, injury or medical considerations do you want to record?",
-    "What questions would you like to clarify with a qualified professional?"
+    {
+      "question": "Would you like to review the official guidance before considering this practice?",
+      "explanation": "Progressive muscle relaxation is a physical practice with suitability considerations.",
+      "clarification": "This walkthrough reviews guidance rather than directing muscle tension or release."
+    },
+    {
+      "question": "What pain, injury or medical considerations do you want to record?",
+      "explanation": "Pain, injury and health circumstances can affect suitability.",
+      "clarification": "Do not use the walkthrough to decide individual medical safety."
+    },
+    {
+      "question": "What questions would you like to clarify with a qualified professional?",
+      "explanation": "Record questions for a suitably qualified professional.",
+      "clarification": "You can review the source without attempting the practice."
+    }
   ],
   "T64": [
-    "What period would you like to observe?",
-    "What activities occurred?",
-    "What did you notice about your mood or energy alongside them?",
-    "What patterns, if any, do you see in your own entries?"
+    {
+      "question": "What period would you like to observe?",
+      "explanation": "Activity monitoring begins with a period you choose to observe.",
+      "clarification": "The observation period can be limited to what you find workable."
+    },
+    {
+      "question": "What activities occurred?",
+      "explanation": "Record what activities occurred during that period.",
+      "clarification": "This is observation rather than a prescribed schedule."
+    },
+    {
+      "question": "What did you notice about your mood or energy alongside them?",
+      "explanation": "Notice mood or energy alongside the activities.",
+      "clarification": "Co-occurrence does not prove an activity caused a feeling."
+    },
+    {
+      "question": "What patterns, if any, do you see in your own entries?",
+      "explanation": "Review entries for patterns or remaining questions.",
+      "clarification": "A mood score is information rather than a grade."
+    }
   ]
 }

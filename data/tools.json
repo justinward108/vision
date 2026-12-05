@@ -20,8 +20,8 @@
     "name": "SMART Five Questions",
     "description": "A set of questions that helps examine the behavior and imagine change.",
     "caution": "Do not turn the questions into an interrogation.",
-    "source_name": "SMART 4 Point Tool Guides",
-    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts"
+    "source_name": "SMART Five Questions",
+    "source_url": "https://smartrecovery.org/five-questions"
   },
   {
     "id": "T04",
@@ -82,10 +82,10 @@
   {
     "id": "T11",
     "name": "SMART DENTS",
-    "description": "A memory aid for urge responses: delay, leave, neutralize, do a task or swap.",
+    "description": "A menu of urge-management options: Deny or Delay, Escape, Neutralize, Tasks and Swap.",
     "caution": "It is a menu, not a required sequence or guarantee.",
     "source_name": "SMART Recovery Toolbox",
-    "source_url": "https://smartrecovery.org/toolbox"
+    "source_url": "https://smartrecovery.org/dents"
   },
   {
     "id": "T12",

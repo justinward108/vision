@@ -17,7 +17,7 @@ The tool catalog contains the 64 teaching-card tools from `Recovery_Meeting_Mega
 | `/worksheet` | Search for the original worksheet or resource and check download/access requirements |
 | `/resources` | Search by city/region and country, prioritizing non-police crisis and peer services |
 
-Replies are ephemeral Discord messages. Exercises use the participant's own private notes. The application does not accept, interpret, complete or store worksheet answers. Controls expire after 15 minutes of inactivity. After a restart, users can start a new exercise.
+Replies are ephemeral Discord messages. Exercises use the participant's own private notes. All 255 steps provide a plain-language explanation followed by a neutral question. Clarify gives additional help for that specific step without making an AI call. The application does not accept, interpret, complete or store worksheet answers. Controls expire after 15 minutes of inactivity. After a restart, users can start a new exercise.
 
 Information commands call OpenAI Responses with web search. The default model is `gpt-6-luna`, with low reasoning effort. No paid fallback model is configured. The model can be changed through `OPENAI_MODEL`.
 
@@ -44,7 +44,7 @@ The 64-tool exercise catalog retains its existing scope. Recovery-program questi
 
 ## Usage and privacy
 
-- The default limits are 20 AI questions per UTC day for the bot and 20 per person. The shared bot limit takes precedence, so these defaults allow 20 total daily questions across all users. Each question reserves one slot atomically in SQLite before topic classification. Failures use a slot and do not trigger automatic retries. Increase the shared limit explicitly if you want a larger overall allowance.
+- The default limits are 100 AI questions per UTC day for the bot and 50 per person. The shared bot limit takes precedence, so these defaults allow 100 total daily questions across all users. Each question reserves one slot atomically in SQLite before topic classification. Failures use a slot and do not trigger automatic retries. Increase the shared limit explicitly if you want a larger overall allowance.
 - Each question first makes a short, search-free topic-classification call using Luna. Relevant questions then make a separate sourced-answer call. Off-topic or unclear questions do not perform a web search. Each sourced-answer call permits at most two web-search tool calls and 1,800 output tokens. Web search incurs its own API charges in addition to model tokens. Request caps are not a guaranteed dollar spending limit or an account-wide billing cap.
 - Setting either request limit to zero disables paid answers. The library and exercises continue to work.
 - The SQLite file stores dates, counts, off-topic event/cooldown timestamps and keyed hashes of Discord user IDs. It stores no questions, answers, names or exercise content. Records older than seven days are removed when the next request is reserved. Preserve this file when migrating to retain counters.
@@ -60,6 +60,8 @@ Clearly unrelated questions receive a fixed refusal. The default is three off-to
 The threshold, window and cooldown are configurable with `OFF_TOPIC_THRESHOLD`, `OFF_TOPIC_WINDOW_MINUTES` and `OFF_TOPIC_COOLDOWN_MINUTES`. Restarting the bot preserves the cooldown. Expired strikes stop counting, and uncertain classifications or classifier failures do not add strikes. The SQLite tables are added automatically to existing usage databases without resetting counts.
 
 Classification is model-based and can be wrong. These tests verify enforcement using mocked route decisions. Live relevance, adversarial and clinical-safety evaluation remains part of private acceptance testing.
+
+Existing installations retain limits explicitly set in their environment file. To adopt the increased defaults, set `AI_REQUESTS_PER_DAY=100` and `AI_REQUESTS_PER_USER_PER_DAY=50` in `/etc/vision.env`, then restart the service with `sudo systemctl restart vision`. Existing usage counts and off-topic cooldowns are preserved.
 
 ## Linux installation
 
@@ -94,11 +96,11 @@ The service creates `/var/lib/vision` and restricts filesystem writes to it. Con
 
 ## Validation and launch status
 
-Thirty-two local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
+Thirty-six local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
 
 Linux service startup, Discord server installation, model access and live clinical-answer quality still need acceptance testing. Before a public launch, review a sample of medication, off-label, resource, adversarial and crisis answers with a qualified reviewer and test in a private Discord server. Actual source content, clinical accuracy and local service availability cannot be established by mocked responses.
 
-Exercise prompts for behavioral experiments, TIPP, paced breathing and progressive muscle relaxation use source-review and safety questions instead of directing exposure or physical procedures. The remaining prompts ask users for their own entries. The original worksheet governs its own fields and instructions.
+Exercise prompts for behavioral experiments, TIPP, paced breathing and progressive muscle relaxation use source-review and safety questions instead of directing exposure or physical procedures. The remaining prompts ask users for their own entries. The original worksheet governs its own fields and instructions. SMART Five Questions now uses direct, independently paraphrased questions and a review step. DEAR MAN separates its components into eight steps. ABC and thought-record fields define the terms before asking for a personal entry. No filled-in example or replacement thought is supplied.
 
 ## Implementation references
 

@@ -11,17 +11,32 @@ def exercise_text(tool_id: str, step: int) -> str:
     if step < 0:
         return (
             f"{heading}\n{tool['description']}\n\n{tool['caution']}\n\n"
-            "These are independently written reflection prompts, not the official worksheet. "
-            "Write your answers in your own private notes. You can skip, pause or stop. "
-            "The bot will not supply answers or ask you to post them.\n\n"
+            "This independently written walkthrough explains one step at a time. "
+            "Write your own answers in your private notes. The Clarify button explains "
+            "the current step in more detail. You can skip, pause or stop. "
+            "The linked resource provides the original instructions.\n\n"
             f"[Original resource]({tool['source_url']})\nSelect Begin if you want to proceed."
         )
     if step >= len(prompts):
         return f"{heading}\nYou have reached the end. Your notes are yours to keep or discard."
+    current = prompts[step]
     return (
-        f"{heading}\n**Step {step + 1} of {len(prompts)}**\n\n{prompts[step]}\n\n"
+        f"{heading}\n**Step {step + 1} of {len(prompts)}**\n\n"
+        f"{current['explanation']}\n\n**{current['question']}**\n\n"
         "Keep your answer in your own notes. Continue when ready, or skip this question."
     )
+
+
+def clarification_text(tool_id: str, step: int) -> str:
+    tool = BY_ID[tool_id]
+    prompts = EXERCISES[tool_id]
+    if step < 0:
+        detail = "Begin opens the first step. Each step explains its purpose and asks a neutral question. Write privately, then continue when you choose."
+    elif step >= len(prompts):
+        detail = "You have completed the prompts. Back lets you revisit a step. You decide what to retain or revise in your own notes."
+    else:
+        detail = prompts[step]["clarification"]
+    return f"**{tool['name']}**\n\n{detail}\n\n[Original resource]({tool['source_url']})"
 
 
 class ExerciseView(discord.ui.View):
@@ -60,10 +75,7 @@ class ExerciseView(discord.ui.View):
     @discord.ui.button(label="Clarify", style=discord.ButtonStyle.secondary)
     async def clarify(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.send_message(
-            "This prompt asks for your own observations, words or choices. "
-            "You can leave it blank. For definitions, use `/tool` or the original "
-            "resource. For a specific field explanation, use `/ask` with the tool "
-            "name and field, without sharing your private answer.", ephemeral=True,
+            clarification_text(self.tool_id, self.step), ephemeral=True,
         )
 
     @discord.ui.button(label="Pause", style=discord.ButtonStyle.secondary)
