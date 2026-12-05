@@ -10,7 +10,7 @@ class Settings:
     model: str = "gpt-6-luna"
     guild_id: int | None = None
     daily_limit: int = 100
-    user_daily_limit: int = 50
+    user_daily_limit: int = 20
     off_topic_threshold: int = 3
     off_topic_window_minutes: int = 10
     off_topic_cooldown_minutes: int = 30
@@ -26,7 +26,7 @@ class Settings:
             model=os.getenv("OPENAI_MODEL", "gpt-6-luna").strip(),
             guild_id=int(guild) if guild else None,
             daily_limit=int(os.getenv("AI_REQUESTS_PER_DAY", "100")),
-            user_daily_limit=int(os.getenv("AI_REQUESTS_PER_USER_PER_DAY", "50")),
+            user_daily_limit=int(os.getenv("AI_REQUESTS_PER_USER_PER_DAY", "20")),
             off_topic_threshold=int(os.getenv("OFF_TOPIC_THRESHOLD", "3")),
             off_topic_window_minutes=int(os.getenv("OFF_TOPIC_WINDOW_MINUTES", "10")),
             off_topic_cooldown_minutes=int(os.getenv("OFF_TOPIC_COOLDOWN_MINUTES", "30")),

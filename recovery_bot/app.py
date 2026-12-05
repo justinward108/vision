@@ -1,6 +1,7 @@
 """Outbound Discord Gateway client. No HTTP listener or local TCP port."""
 import logging
 import math
+from datetime import datetime, timezone
 
 import aiohttp
 import discord
@@ -11,6 +12,7 @@ from .budget import Budget, BudgetExceeded
 from .catalog import find_tools, tool_card
 from .config import Settings
 from .exercises import ExerciseView, exercise_text
+from .faq import FAQS, current_entry, saved_answer
 from .policy import EMERGENCY_MESSAGE, possible_emergency
 
 
@@ -75,12 +77,13 @@ def register_commands(bot: RecoveryBot):
     async def help_command(interaction: discord.Interaction):
         await interaction.response.send_message(
             "**Vision**\n`/tools` browses 64 tools. `/tool` explains one. "
+            "`/faq` lists saved answers that use no paid AI lookup. "
             "`/exercise` offers neutral, optional steps. `/worksheet` finds a form. "
             "`/ask` explains recovery programs (12-step, secular and faith-based), "
             "treatments and mental-health information. `/medication` "
             "looks up uses, common off-label uses and side effects. `/resources` "
             "looks for non-police crisis and peer services.\n\n"
-            "Replies are visible only to you in Discord. Questions sent to `/ask`, "
+            "Replies are visible only to you in Discord. Saved answers stay local. Other `/ask` questions, "
             "`/medication`, `/worksheet` and `/resources` go to OpenAI and may lead "
             "to web searches. Omit identifying details. The bot stores usage counts, "
             "not question text or exercise answers. Discord and OpenAI have their "
@@ -92,6 +95,24 @@ def register_commands(bot: RecoveryBot):
             f"{bot.settings.off_topic_threshold} off-topic questions within {bot.settings.off_topic_window_minutes} minutes "
             f"pause AI questions for {bot.settings.off_topic_cooldown_minutes} minutes. "
             "Tools and exercises do not use AI.",
+            ephemeral=True,
+        )
+
+    @bot.tree.command(name="faq", description="Browse source-checked common answers without using paid AI")
+    async def faq_command(interaction: discord.Interaction, question: str = ""):
+        if question:
+            answer = saved_answer(question)
+            await interaction.response.send_message(
+                answer or "No current saved answer matches that question. Use `/faq` to browse or `/ask` for a researched answer.",
+                ephemeral=True,
+            )
+            return
+        today = datetime.now(timezone.utc).date()
+        questions = [entry["question"] for entry in FAQS if current_entry(entry, today)]
+        listing = "\n".join(f"• {question}" for question in questions)
+        await interaction.response.send_message(
+            "**Saved common answers**\n" + (listing or "No saved FAQ is currently within its review period.")
+            + "\n\nUse `/faq question:` or ask one of these through `/ask`. Saved answers and tool definitions use no OpenAI calls or daily AI allowance.",
             ephemeral=True,
         )
 

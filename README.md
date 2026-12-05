@@ -9,6 +9,7 @@ The tool catalog contains the 64 teaching-card tools from `Recovery_Meeting_Mega
 | Command | Behavior |
 | --- | --- |
 | `/vision-help` | Commands, privacy information and configured request limits |
+| `/faq` | Browse source-checked common answers without paid AI calls |
 | `/tools` | Browse by name or ID, with pagination |
 | `/tool` | Explain a selected tool and show its original resource |
 | `/exercise` | Optional neutral prompts with Begin, Next or skip, Back, Clarify, Pause, Resume and Stop |
@@ -19,7 +20,9 @@ The tool catalog contains the 64 teaching-card tools from `Recovery_Meeting_Mega
 
 Replies are ephemeral Discord messages. Exercises use the participant's own private notes. All 255 steps provide a plain-language explanation followed by a neutral question. Clarify gives additional help for that specific step without making an AI call. The application does not accept, interpret, complete or store worksheet answers. Controls expire after 15 minutes of inactivity. After a restart, users can start a new exercise.
 
-Information commands call OpenAI Responses with web search. The default model is `gpt-6-luna`, with low reasoning effort. No paid fallback model is configured. The model can be changed through `OPENAI_MODEL`.
+Common questions are answered directly from 14 source-checked FAQs and the 64 tool definitions, without OpenAI calls or daily AI allowance. `/faq` lists available questions; `/ask` also recognizes them. Matching uses complete questions and explicit aliases, so added personal context goes through the normal researched flow. FAQ entries include sources and review dates and expire after 90 days until reviewed again. These are source checks, not clinical approval. Personal questions and model-generated answers are never cached.
+
+Other information questions call OpenAI Responses with web search. The default model is `gpt-6-luna`, with low reasoning effort. No paid fallback model is configured. The model can be changed through `OPENAI_MODEL`.
 
 Medication instructions distinguish approved and off-label uses and require an appropriate source for the latter. The policy excludes personal diagnosis, medication selection, dosing, tapering and recommendations to change treatment. Emergency support covers possible suicide, self-harm, overdose, severe reactions, dangerous withdrawal and imminent harm. An early keyword check supplements the model's safety instructions. It is not a reliable clinical risk assessment or a monitoring service.
 
@@ -40,15 +43,15 @@ Use `/ask` for questions about 12-step fellowships and secular, spiritual or fai
 
 Women for Sobriety describes its meetings as secular. Vision attributes each program's stated beliefs and practices to its official sources and explains local variation when verified. Its instructions require neutral comparisons, respect for participant beliefs and sexual identities, and verification of meeting information. Fellowship literature is a source for program descriptions, not clinical claims about medication safety or effectiveness. Program pages are therefore excluded from the medication command's source filter and citation validation.
 
-The 64-tool exercise catalog retains its existing scope. Recovery-program questions use the sourced information flow and existing topic checks and limits.
+The 64-tool exercise catalog retains its existing scope. Basic program definitions can use the saved FAQs. Other recovery-program questions use the sourced information flow and existing topic checks and limits.
 
 ## Usage and privacy
 
-- The default limits are 100 AI questions per UTC day for the bot and 50 per person. The shared bot limit takes precedence, so these defaults allow 100 total daily questions across all users. Each question reserves one slot atomically in SQLite before topic classification. Failures use a slot and do not trigger automatic retries. Increase the shared limit explicitly if you want a larger overall allowance.
-- Each question first makes a short, search-free topic-classification call using Luna. Relevant questions then make a separate sourced-answer call. Off-topic or unclear questions do not perform a web search. Each sourced-answer call permits at most two web-search tool calls and 1,800 output tokens. Web search incurs its own API charges in addition to model tokens. Request caps are not a guaranteed dollar spending limit or an account-wide billing cap.
+- The default limits are 100 AI questions per UTC day for the bot and 20 per person. The shared bot limit takes precedence, so these defaults allow 100 total daily questions across all users. Each question reserves one slot atomically in SQLite before topic classification. Failures use a slot and do not trigger automatic retries. Increase the shared limit explicitly if you want a larger overall allowance.
+- Questions without a saved answer first make a short, search-free topic-classification call using Luna. Relevant questions then make a separate sourced-answer call. Off-topic or unclear questions do not perform a web search. Each sourced-answer call permits at most two web-search tool calls and 1,800 output tokens. Web search incurs its own API charges in addition to model tokens. Request caps are not a guaranteed dollar spending limit or an account-wide billing cap.
 - Setting either request limit to zero disables paid answers. The library and exercises continue to work.
 - The SQLite file stores dates, counts, off-topic event/cooldown timestamps and keyed hashes of Discord user IDs. It stores no questions, answers, names or exercise content. Records older than seven days are removed when the next request is reserved. Preserve this file when migrating to retain counters.
-- User questions are sent to OpenAI and may produce web-search queries. `store=false` is set, but this does not override the provider's abuse-monitoring or retention policies. Discord also processes interactions and private replies. Omit identifying details from questions.
+- Saved answers, tool browsing and exercises do not send questions to OpenAI. Paid lookup questions are sent to OpenAI and may produce web-search queries. `store=false` is set, but this does not override the provider's abuse-monitoring or retention policies. Discord also processes interactions and private replies. Omit identifying details from questions.
 - Only slash commands and their buttons are handled. The bot does not read ordinary server chat. It does not contact moderators, clinicians or emergency services on a user's behalf.
 
 ## Topic scope and repeated off-topic requests
@@ -61,7 +64,7 @@ The threshold, window and cooldown are configurable with `OFF_TOPIC_THRESHOLD`, 
 
 Classification is model-based and can be wrong. These tests verify enforcement using mocked route decisions. Live relevance, adversarial and clinical-safety evaluation remains part of private acceptance testing.
 
-Existing installations retain limits explicitly set in their environment file. To adopt the increased defaults, set `AI_REQUESTS_PER_DAY=100` and `AI_REQUESTS_PER_USER_PER_DAY=50` in `/etc/vision.env`, then restart the service with `sudo systemctl restart vision`. Existing usage counts and off-topic cooldowns are preserved.
+Existing installations retain limits explicitly set in their environment file. To use these limits, set `AI_REQUESTS_PER_DAY=100` and `AI_REQUESTS_PER_USER_PER_DAY=20` in `/etc/vision.env`, then restart the service with `sudo systemctl restart vision`. Existing usage counts and off-topic cooldowns are preserved.
 
 ## Linux installation
 
@@ -96,7 +99,7 @@ The service creates `/var/lib/vision` and restricts filesystem writes to it. Con
 
 ## Validation and launch status
 
-Thirty-six local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
+Forty-three local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, saved-answer matching and expiry, zero-call/quota behavior, private FAQ replies, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
 
 Linux service startup, Discord server installation, model access and live clinical-answer quality still need acceptance testing. Before a public launch, review a sample of medication, off-label, resource, adversarial and crisis answers with a qualified reviewer and test in a private Discord server. Actual source content, clinical accuracy and local service availability cannot be established by mocked responses.
 

@@ -11,6 +11,7 @@ import aiohttp
 from .budget import Budget
 from .catalog import PROGRAMS, TOOLS
 from .config import Settings
+from .faq import saved_answer
 from .policy import EMERGENCY_MESSAGE, HEALTH_DOMAINS, INFORMATION_DOMAINS, OFF_TOPIC_MESSAGE, SYSTEM_PROMPT, TOPIC_PROMPT, possible_emergency
 
 
@@ -160,12 +161,15 @@ class AnswerService:
     async def answer(self, user_id: int, question: str, kind: str = "information") -> str:
         if possible_emergency(question):
             return EMERGENCY_MESSAGE
-        if not self.settings.openai_key:
-            raise AnswerUnavailable("OpenAI answers are awaiting an API key from the bot owner. The tool library and exercises are available.")
         if not question.strip() or len(question) > 1500:
             raise AnswerUnavailable("Please use a question of 1–1500 characters.")
         if kind not in {"information", "medication", "worksheet", "resources"}:
             raise ValueError("Unknown information request type")
+        local = saved_answer(question, kind)
+        if local is not None:
+            return local
+        if not self.settings.openai_key:
+            raise AnswerUnavailable("Researched answers are awaiting an API key from the bot owner. Saved FAQs, the tool library and exercises are available.")
         resource_search = kind == "resources"
         program_sources = kind != "medication"
         tool = {"type": "web_search", "search_context_size": "low"}
