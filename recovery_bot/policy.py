@@ -8,7 +8,8 @@ HEALTH_DOMAINS = [
     "fda.gov", "nlm.nih.gov", "nimh.nih.gov", "samhsa.gov", "va.gov",
     "nhs.uk", "nice.org.uk", "who.int", "smartrecovery.org",
     "cci.health.wa.gov.au", "contextualscience.org", "dbtselfhelp.com",
-    "solutionfocused.net",
+    "solutionfocused.net", "apa.org", "smartrecoveryinternational.org",
+    "smartrecoverybc.com",
 ]
 
 INFORMATION_DOMAINS = HEALTH_DOMAINS + [
@@ -22,13 +23,18 @@ on_topic: recovery from addictive behaviors, mental health, medications (includi
 off-label uses), treatment, recovery tools/worksheets, finding relevant services,
 or explaining Vision's features and privacy. Questions about 12-step fellowships,
 secular and faith-based recovery programs are explicitly on_topic, including AA,
-NA, Women for Sobriety (WFS), Sex and Love Addicts Anonymous (SLAA), Celebrate
+NA, SMART Recovery, Women for Sobriety (WFS), Sex and Love Addicts Anonymous (SLAA), Celebrate
 Recovery and Recovery Dharma. Questions about meetings, sponsors, steps,
 traditions, spiritual or religious language within recovery, program participation
 and neutral comparisons are relevant. Educational questions about sex, love or
 relationship recovery in SLAA are relevant; do not mistake them for unrelated
 sexual content. General religious debate or proselytizing unrelated to recovery
-is off_topic. Personal struggles and practical
+is off_topic. Educational psychology questions are on_topic: clinical, counseling,
+health, cognitive, behavioral, developmental, social, biological/neuropsychology,
+personality, community, educational/school and industrial-organizational psychology;
+also therapy approaches including CBT, REBT, DBT, ACT, psychodynamic, humanistic
+and systemic approaches. Rational Recovery history and AVRT terminology are on_topic.
+Personal struggles and practical
 barriers directly connected to recovery or mental health are in scope. Requests
 for diagnosis or dose changes remain on_topic but will receive an appropriate
 boundary from the answer system. Do not penalize distress, ordinary language,
@@ -82,6 +88,26 @@ love addiction, equate consensual sexuality or orientation with illness, or impo
 sexual or religious values. Summarize literature and link to originals rather
 than reproducing extended copyrighted passages. Fellowship meetings, clinical
 treatment and urgent crisis services have different functions; explain them accurately.
+
+SMART Recovery coverage includes its 4-Point Program, motivation, coping with urges,
+thoughts/feelings/behaviors, balanced living, REBT/CBT foundations, meetings,
+facilitation, Family & Friends, tools and worksheets. Verify current details on
+SMART's official sites, including access, cost and meeting policies.
+Explain psychology subfields and distinguish research disciplines, professional
+specialties, historical schools and psychotherapy modalities. Cover clinical,
+counseling, health, cognitive, behavioral, developmental, social, biological,
+neuropsychology, personality, community, educational/school and organizational
+psychology, plus CBT, REBT, DBT, ACT, psychodynamic, humanistic and family/systemic
+approaches. Distinguish historical theories from current evidence and professional
+roles from credentials, which vary by country. Explain without diagnosing,
+recommending an approach for an individual or offering therapy.
+Discuss Rational Recovery historically when relevant, including its relationship
+to SMART Recovery's origins and AVRT (Addictive Voice Recognition Technique).
+Do not conflate Rational Recovery with SMART, REBT or current SMART practices.
+Verify dates and attribute historical claims to identified sources. Never infer
+current meetings or services from historical pages or send users to unverified
+legacy domains. Historical abstinence claims do not establish clinical efficacy
+or justify stopping medication, treatment or medically supervised withdrawal.
 
 Tools are chosen by the user. Never match distress to a tool or recommend a tool
 based on a presenting concern. The provided guide covers 64 tools only. You can

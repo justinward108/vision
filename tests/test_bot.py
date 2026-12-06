@@ -146,7 +146,7 @@ class BudgetTests(unittest.TestCase):
 
 
 class SavedAnswerTests(unittest.TestCase):
-    today = date(2026, 12, 5)
+    today = date(2026, 12, 6)
 
     def test_every_reviewed_entry_has_sources_unique_aliases_and_an_expiry(self):
         aliases = {}
@@ -475,7 +475,7 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         settings = Settings(discord_token="fake", state_path=self.settings.state_path)
         session = FakeSession()
         service = AnswerService(settings, budget, session)
-        with patch("recovery_bot.answers.saved_answer", side_effect=lambda question, kind: saved_answer(question, kind, date(2026, 12, 5))):
+        with patch("recovery_bot.answers.saved_answer", side_effect=lambda question, kind: saved_answer(question, kind, date(2026, 12, 6))):
             answer = await service.answer(100, "What is Women for Sobriety?")
         self.assertIn("secular", answer)
         self.assertIn("No AI lookup used", answer)
@@ -494,7 +494,7 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertLess(len(interaction.response.send_message.call_args.args[0]), 2000)
         session = FakeSession()
         bot.answers = AnswerService(self.settings, self.budget, session)
-        with patch("recovery_bot.answers.saved_answer", side_effect=lambda question, kind: saved_answer(question, kind, date(2026, 12, 5))):
+        with patch("recovery_bot.answers.saved_answer", side_effect=lambda question, kind: saved_answer(question, kind, date(2026, 12, 6))):
             await bot.tree.get_command("ask").callback(interaction, "What is SLAA?")
         self.assertEqual(session.calls, [])
         self.assertTrue(interaction.followup.send.call_args.kwargs["ephemeral"])

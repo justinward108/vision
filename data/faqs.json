@@ -2,127 +2,428 @@
   {
     "id": "smart-recovery",
     "question": "What is SMART Recovery?",
-    "aliases": ["what is smart recovery", "what is smart recovery's 4 point program", "what is the smart 4 point program"],
+    "aliases": [
+      "what is smart recovery",
+      "what is smart recovery's 4 point program",
+      "what is the smart 4 point program"
+    ],
     "answer": "SMART Recovery offers a secular recovery approach for addictive behaviors. Its 4-Point Program addresses motivation, urges, thoughts/feelings/behaviors, and balanced living. Its official site explains its tools and meetings.",
-    "sources": [{"title": "SMART Recovery programs", "url": "https://smartrecovery.org/smart-recovery-programs"}],
+    "sources": [
+      {
+        "title": "SMART Recovery programs",
+        "url": "https://smartrecovery.org/smart-recovery-programs"
+      }
+    ],
     "reviewed_on": "2026-12-05",
     "review_after_days": 90
   },
   {
     "id": "alcoholics-anonymous",
     "question": "What is Alcoholics Anonymous?",
-    "aliases": ["what is alcoholics anonymous", "what is aa", "what is a.a"],
+    "aliases": [
+      "what is alcoholics anonymous",
+      "what is aa",
+      "what is a.a"
+    ],
     "answer": "Alcoholics Anonymous is a mutual-support fellowship focused on recovery from problems with alcohol. Members share their experience, and its program uses Twelve Steps and Twelve Traditions. This describes the fellowship's approach, not a recommendation about which program a person should choose.",
-    "sources": [{"title": "What is A.A.?", "url": "https://www.aa.org/what-is-aa"}],
+    "sources": [
+      {
+        "title": "What is A.A.?",
+        "url": "https://www.aa.org/what-is-aa"
+      }
+    ],
     "reviewed_on": "2026-12-05",
     "review_after_days": 90
   },
   {
     "id": "narcotics-anonymous",
     "question": "What is Narcotics Anonymous?",
-    "aliases": ["what is narcotics anonymous", "what is na", "what is n.a"],
+    "aliases": [
+      "what is narcotics anonymous",
+      "what is na",
+      "what is n.a"
+    ],
     "answer": "Narcotics Anonymous is a peer fellowship for people seeking recovery from addiction. Its approach includes a Twelve-Step program and members supporting one another. Its official program information describes its principles and provides links to meeting resources.",
-    "sources": [{"title": "About the NA program", "url": "https://na.org/about-the-na-program/"}],
+    "sources": [
+      {
+        "title": "About the NA program",
+        "url": "https://na.org/about-the-na-program/"
+      }
+    ],
     "reviewed_on": "2026-12-05",
     "review_after_days": 90
   },
   {
     "id": "slaa",
     "question": "What is SLAA?",
-    "aliases": ["what is slaa", "what is s.l.a.a", "what is sex and love addicts anonymous"],
+    "aliases": [
+      "what is slaa",
+      "what is s.l.a.a",
+      "what is sex and love addicts anonymous"
+    ],
     "answer": "Sex and Love Addicts Anonymous, or SLAA, describes itself as a Twelve-Step fellowship addressing addictive patterns involving sex, love or emotional attachment. This describes the fellowship, rather than diagnosing a person or assigning a label to consensual sexuality or relationships.",
-    "sources": [{"title": "SLAA Fellowship-Wide Services", "url": "https://slaafws.org/"}],
+    "sources": [
+      {
+        "title": "SLAA Fellowship-Wide Services",
+        "url": "https://slaafws.org/"
+      }
+    ],
     "reviewed_on": "2026-12-05",
     "review_after_days": 90
   },
   {
     "id": "women-for-sobriety",
     "question": "What is Women for Sobriety?",
-    "aliases": ["what is women for sobriety", "what is wfs", "is women for sobriety religious", "is wfs religious", "is women for sobriety secular"],
+    "aliases": [
+      "what is women for sobriety",
+      "what is wfs",
+      "is women for sobriety religious",
+      "is wfs religious",
+      "is women for sobriety secular"
+    ],
     "answer": "Women for Sobriety describes its meetings as secular. Its New Life Program supports women seeking sobriety from alcohol and other substances and is organized around 13 Acceptance Statements. Its official site explains the approach and links to its meeting directory.",
-    "sources": [{"title": "Women for Sobriety", "url": "https://www.womenforsobriety.org/"}],
+    "sources": [
+      {
+        "title": "Women for Sobriety",
+        "url": "https://www.womenforsobriety.org/"
+      }
+    ],
     "reviewed_on": "2026-12-05",
     "review_after_days": 90
   },
   {
     "id": "celebrate-recovery",
     "question": "What is Celebrate Recovery?",
-    "aliases": ["what is celebrate recovery"],
+    "aliases": [
+      "what is celebrate recovery"
+    ],
     "answer": "Celebrate Recovery describes its approach as biblically based and Christ-centered. It offers recovery groups addressing a range of difficulties. Its official site describes the program and links to group information. This is a factual description of its stated beliefs, without endorsing them or selecting the program for someone.",
-    "sources": [{"title": "Celebrate Recovery", "url": "https://celebraterecovery.com/"}],
+    "sources": [
+      {
+        "title": "Celebrate Recovery",
+        "url": "https://celebraterecovery.com/"
+      }
+    ],
     "reviewed_on": "2026-12-05",
     "review_after_days": 90
   },
   {
     "id": "recovery-dharma",
     "question": "What is Recovery Dharma?",
-    "aliases": ["what is recovery dharma"],
+    "aliases": [
+      "what is recovery dharma"
+    ],
     "answer": "Recovery Dharma is a recovery community using Buddhist-inspired practices. Its official description includes meditation, meetings, inquiry, the Four Noble Truths and the Eightfold Path. These are descriptions of its approach, not a requirement that someone adopt particular beliefs.",
-    "sources": [{"title": "Recovery Dharma", "url": "https://recoverydharma.org/"}],
+    "sources": [
+      {
+        "title": "Recovery Dharma",
+        "url": "https://recoverydharma.org/"
+      }
+    ],
     "reviewed_on": "2026-12-05",
     "review_after_days": 90
   },
   {
     "id": "aa-spirituality",
     "question": "Is AA religious?",
-    "aliases": ["is aa religious", "is alcoholics anonymous religious", "do you have to be religious to attend aa"],
+    "aliases": [
+      "is aa religious",
+      "is alcoholics anonymous religious",
+      "do you have to be religious to attend aa"
+    ],
     "answer": "AA describes itself as spiritual and unaffiliated with a particular religion. Its Many Paths to Spirituality publication discusses a range of beliefs and non-belief among members. Individual meeting experiences can vary, so the fellowship's description does not establish the practices of every local group.",
-    "sources": [{"title": "AA Many Paths to Spirituality", "url": "https://www.aa.org/many-paths-spirituality"}],
+    "sources": [
+      {
+        "title": "AA Many Paths to Spirituality",
+        "url": "https://www.aa.org/many-paths-spirituality"
+      }
+    ],
     "reviewed_on": "2026-12-05",
     "review_after_days": 90
   },
   {
     "id": "psychotherapy",
     "question": "What is psychotherapy?",
-    "aliases": ["what is psychotherapy", "what is talk therapy"],
+    "aliases": [
+      "what is psychotherapy",
+      "what is talk therapy"
+    ],
     "answer": "Psychotherapy is a term for treatments involving work with a mental-health professional on troubling emotions, thoughts or behaviors. Different approaches use different methods. NIMH explains common features and questions people can ask about treatment. A standalone recovery worksheet is different from a complete course of psychotherapy.",
-    "sources": [{"title": "NIMH Psychotherapies", "url": "https://www.nimh.nih.gov/health/topics/psychotherapies"}],
+    "sources": [
+      {
+        "title": "NIMH Psychotherapies",
+        "url": "https://www.nimh.nih.gov/health/topics/psychotherapies"
+      }
+    ],
     "reviewed_on": "2026-12-05",
     "review_after_days": 90
   },
   {
     "id": "cbt",
     "question": "What is CBT?",
-    "aliases": ["what is cbt", "what is cognitive behavioral therapy", "what is cognitive behavioural therapy"],
+    "aliases": [
+      "what is cbt",
+      "what is cognitive behavioral therapy",
+      "what is cognitive behavioural therapy"
+    ],
     "answer": "Cognitive behavioral therapy, or CBT, examines connections among thoughts, emotions and behavior. CBT approaches can involve noticing thinking patterns and practicing changes in behavior. The exact treatment depends on its purpose and clinical context. Vision can explain a requested CBT tool, while treatment selection requires an individual clinical discussion.",
-    "sources": [{"title": "NIMH Psychotherapies", "url": "https://www.nimh.nih.gov/health/topics/psychotherapies"}],
+    "sources": [
+      {
+        "title": "NIMH Psychotherapies",
+        "url": "https://www.nimh.nih.gov/health/topics/psychotherapies"
+      }
+    ],
     "reviewed_on": "2026-12-05",
     "review_after_days": 90
   },
   {
     "id": "off-label",
     "question": "What does off-label mean?",
-    "aliases": ["what does off-label mean", "what does off label mean", "what is off-label use", "what is off label use"],
+    "aliases": [
+      "what does off-label mean",
+      "what does off label mean",
+      "what is off-label use",
+      "what is off label use"
+    ],
     "answer": "In the United States, off-label use means using an FDA-approved medication in a way that is not included in its approved labeling. The difference can concern the condition, dose or route of administration. FDA approval for one use does not establish safety or effectiveness for every other use. Evidence for a particular off-label use must be considered separately.",
-    "sources": [{"title": "FDA explanation of off-label use", "url": "https://www.fda.gov/patients/learn-about-expanded-access-and-other-treatment-options/understanding-unapproved-use-approved-drugs-label"}],
+    "sources": [
+      {
+        "title": "FDA explanation of off-label use",
+        "url": "https://www.fda.gov/patients/learn-about-expanded-access-and-other-treatment-options/understanding-unapproved-use-approved-drugs-label"
+      }
+    ],
     "reviewed_on": "2026-12-05",
     "review_after_days": 90
   },
   {
     "id": "vision-tools-cost",
     "question": "Do Vision's tool walkthroughs use paid AI?",
-    "aliases": ["do vision's tool walkthroughs use paid ai", "do the walkthroughs use ai", "does clarify use ai", "are vision's tool walkthroughs free"],
+    "aliases": [
+      "do vision's tool walkthroughs use paid ai",
+      "do the walkthroughs use ai",
+      "does clarify use ai",
+      "are vision's tool walkthroughs free"
+    ],
     "answer": "Vision's tool library, walkthrough steps and step-specific Clarify responses use text shipped with the application. They make no OpenAI or web-search calls and do not use the daily AI-question allowance. The server hosting Vision still has its ordinary operating costs.",
-    "sources": [{"title": "Vision documentation", "url": "https://github.com/justinward108/vision#readme"}],
+    "sources": [
+      {
+        "title": "Vision documentation",
+        "url": "https://github.com/justinward108/vision#readme"
+      }
+    ],
     "reviewed_on": "2026-12-05",
     "review_after_days": 90
   },
   {
     "id": "vision-privacy",
     "question": "Are Vision's replies private?",
-    "aliases": ["are vision's replies private", "are vision's replies ephemeral", "are my questions private", "are my answers ephemeral"],
+    "aliases": [
+      "are vision's replies private",
+      "are vision's replies ephemeral",
+      "are my questions private",
+      "are my answers ephemeral"
+    ],
     "answer": "Vision uses ephemeral Discord replies, visible to the person who invoked the slash command. Questions requiring researched answers are sent to OpenAI and can lead to web searches. Discord and OpenAI process those interactions under their own policies. Vision stores usage counters and cooldown information, not personal question text or worksheet answers.",
-    "sources": [{"title": "Vision privacy and usage documentation", "url": "https://github.com/justinward108/vision#usage-and-privacy"}],
+    "sources": [
+      {
+        "title": "Vision privacy and usage documentation",
+        "url": "https://github.com/justinward108/vision#usage-and-privacy"
+      }
+    ],
     "reviewed_on": "2026-12-05",
     "review_after_days": 90
   },
   {
     "id": "vision-purpose",
     "question": "What can Vision help with?",
-    "aliases": ["what can vision help with", "what does vision do", "what is vision", "can vision diagnose me"],
+    "aliases": [
+      "what can vision help with",
+      "what does vision do",
+      "what is vision",
+      "can vision diagnose me"
+    ],
     "answer": "Vision provides recovery and mental-health information, explains recovery programs and tools, finds sources and worksheets, and offers neutral tool walkthroughs. It can explain medication information but does not diagnose, prescribe or choose treatment for a person. It cannot monitor someone's safety or dispatch help.",
-    "sources": [{"title": "Vision documentation", "url": "https://github.com/justinward108/vision#readme"}],
+    "sources": [
+      {
+        "title": "Vision documentation",
+        "url": "https://github.com/justinward108/vision#readme"
+      }
+    ],
     "reviewed_on": "2026-12-05",
+    "review_after_days": 90
+  },
+  {
+    "id": "smart-foundations",
+    "question": "What ideas is SMART Recovery based on?",
+    "aliases": [],
+    "answer": "SMART describes its approach as secular and evidence-informed, drawing on cognitive behavioral therapy (CBT) and rational emotive behavior therapy (REBT). Its mutual-support program is distinct from individual psychotherapy. Its tools help participants examine their own choices; Vision does not choose those entries for them.",
+    "sources": [
+      {
+        "title": "SMART Recovery overview",
+        "url": "https://smartrecovery.org/what-is-smart-recovery"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "smart-four-points",
+    "question": "What are the four points of SMART Recovery?",
+    "aliases": [],
+    "answer": "The four areas are building and maintaining motivation; coping with urges; managing thoughts, feelings and behaviors; and living a balanced life. They are areas of work rather than a required sequence of steps.",
+    "sources": [
+      {
+        "title": "SMART Recovery overview",
+        "url": "https://smartrecovery.org/what-is-smart-recovery"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "smart-tools",
+    "question": "Where can I find SMART Recovery tools?",
+    "aliases": [],
+    "answer": "The official toolbox links to recovery exercises and resources. Vision also provides tool explanations and optional neutral walkthroughs through /tools and /exercise. /worksheet can research the original form and check its current access requirements; that researched lookup uses the paid allowance. Worksheet entries remain your own.",
+    "sources": [
+      {
+        "title": "SMART Recovery toolbox",
+        "url": "https://smartrecovery.org/toolbox"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "rational-history",
+    "question": "What was Rational Recovery?",
+    "aliases": [
+      "what is rational recovery",
+      "what is the history of rational recovery"
+    ],
+    "answer": "Rational Recovery is relevant to the history of secular recovery and SMART Recovery. SMART’s regional FAQ describes the nonprofit board ending its affiliation with Rational Recovery Systems in August 1994 and changing its name from the Rational Recovery Self-Help Network. The programs should not be treated as interchangeable. Historical accounts do not establish present-day services or clinical effectiveness. Ask a specific history question for a sourced lookup, including questions about AVRT terminology.",
+    "sources": [
+      {
+        "title": "SMART Recovery BC historical FAQ",
+        "url": "https://smartrecoverybc.com/index.php/action/smart-recovery-information/frequently-asked-questions.html"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "psychology-fields",
+    "question": "What are the different disciplines of psychology?",
+    "aliases": [
+      "what are the branches of psychology",
+      "what are the subfields of psychology"
+    ],
+    "answer": "Psychology includes clinical and counseling psychology; cognitive and brain science; developmental, social, health, educational/school, and industrial-organizational psychology, among other fields. These overlap. A research field is different from a professional license or a therapy approach such as CBT. Ask about a named field for more detail.",
+    "sources": [
+      {
+        "title": "APA psychology subfields",
+        "url": "https://www.apa.org/education-career/guide/subfields"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "clinical-psychology",
+    "question": "What is clinical psychology?",
+    "aliases": [],
+    "answer": "Clinical psychology combines psychological research with assessment and care for mental and behavioral health problems. Work can include research, psychotherapy, consultation and teaching. Training and licensing requirements depend on location.",
+    "sources": [
+      {
+        "title": "APA psychology subfields",
+        "url": "https://www.apa.org/education-career/guide/subfields"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "counseling-psychology",
+    "question": "What is counseling psychology?",
+    "aliases": [],
+    "answer": "Counseling psychology studies and supports personal and interpersonal functioning across life, including well-being, adjustment and development. Its work overlaps with clinical psychology; neither title alone identifies a particular therapy method.",
+    "sources": [
+      {
+        "title": "APA psychology subfields",
+        "url": "https://www.apa.org/education-career/guide/subfields"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "cognitive-psychology",
+    "question": "What is cognitive psychology?",
+    "aliases": [],
+    "answer": "Cognitive psychology studies mental processes such as attention, perception, learning, memory and thinking. It is a research discipline; cognitive behavioral therapy is a treatment approach, so the terms are not interchangeable.",
+    "sources": [
+      {
+        "title": "APA psychology subfields",
+        "url": "https://www.apa.org/education-career/guide/subfields"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "developmental-psychology",
+    "question": "What is developmental psychology?",
+    "aliases": [],
+    "answer": "Developmental psychology studies how people grow and change across the lifespan, including thinking, emotions and relationships. It is not limited to childhood.",
+    "sources": [
+      {
+        "title": "APA psychology subfields",
+        "url": "https://www.apa.org/education-career/guide/subfields"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "social-psychology",
+    "question": "What is social psychology?",
+    "aliases": [],
+    "answer": "Social psychology studies how people think about, influence and relate to one another, including how social situations affect behavior. It is distinct from social work and from a specific psychotherapy.",
+    "sources": [
+      {
+        "title": "APA psychology subfields",
+        "url": "https://www.apa.org/education-career/guide/subfields"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "health-psychology",
+    "question": "What is health psychology?",
+    "aliases": [],
+    "answer": "Health psychology examines relationships between psychological processes, behavior and physical health. Its applications include research, prevention and support within health care; it does not replace medical assessment.",
+    "sources": [
+      {
+        "title": "APA psychology subfields",
+        "url": "https://www.apa.org/education-career/guide/subfields"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "organizational-psychology",
+    "question": "What is industrial-organizational psychology?",
+    "aliases": [],
+    "answer": "Industrial-organizational psychology applies psychological research to work and organizations, including employee selection, training and workplace functioning. It is not itself a psychotherapy approach.",
+    "sources": [
+      {
+        "title": "APA psychology subfields",
+        "url": "https://www.apa.org/education-career/guide/subfields"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
     "review_after_days": 90
   }
 ]

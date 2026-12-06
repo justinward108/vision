@@ -20,7 +20,7 @@ The tool catalog contains the 64 teaching-card tools from `Recovery_Meeting_Mega
 
 Replies are ephemeral Discord messages. Exercises use the participant's own private notes. All 255 steps provide a plain-language explanation followed by a neutral question. Clarify gives additional help for that specific step without making an AI call. The application does not accept, interpret, complete or store worksheet answers. Controls expire after 15 minutes of inactivity. After a restart, users can start a new exercise.
 
-Common questions are answered directly from 14 source-checked FAQs and the 64 tool definitions, without OpenAI calls or daily AI allowance. `/faq` lists available questions; `/ask` also recognizes them. Matching uses complete questions and explicit aliases, so added personal context goes through the normal researched flow. FAQ entries include sources and review dates and expire after 90 days until reviewed again. These are source checks, not clinical approval. Personal questions and model-generated answers are never cached.
+Common questions are answered directly from 26 source-checked FAQs and the 64 tool definitions, without OpenAI calls or daily AI allowance. `/faq` lists available questions; `/ask` also recognizes them. Matching uses complete questions and explicit aliases, so added personal context goes through the normal researched flow. FAQ entries include sources and review dates and expire after 90 days until reviewed again. These are source checks, not clinical approval. Personal questions and model-generated answers are never cached.
 
 Other information questions call OpenAI Responses with web search. The default model is `gpt-6-luna`, with low reasoning effort. No paid fallback model is configured. The model can be changed through `OPENAI_MODEL`.
 
@@ -44,6 +44,12 @@ Use `/ask` for questions about 12-step fellowships and secular, spiritual or fai
 Women for Sobriety describes its meetings as secular. Vision attributes each program's stated beliefs and practices to its official sources and explains local variation when verified. Its instructions require neutral comparisons, respect for participant beliefs and sexual identities, and verification of meeting information. Fellowship literature is a source for program descriptions, not clinical claims about medication safety or effectiveness. Program pages are therefore excluded from the medication command's source filter and citation validation.
 
 The 64-tool exercise catalog retains its existing scope. Basic program definitions can use the saved FAQs. Other recovery-program questions use the sourced information flow and existing topic checks and limits.
+
+## SMART Recovery, psychology and recovery history
+
+SMART Recovery coverage includes the four points, CBT/REBT foundations, motivation, urges, balanced living, meetings, facilitation, Family & Friends, and official tools. Current operational details use fresh source checks. Psychology coverage includes research disciplines, professional specialties, historical schools and therapy modalities, with these categories kept distinct. APA sources supplement existing clinical sources.
+
+Rational Recovery is covered in historical context when asked or relevant, including SMART's origins and AVRT terminology. Historical claims must be sourced and attributed. Vision must not equate it with current SMART, infer active services from old pages, or treat historical claims as medical evidence. Saved introductory answers supplement the live sourced flow.
 
 ## Usage and privacy
 
@@ -72,16 +78,32 @@ Use Python 3.11 or newer and a Linux host with outbound HTTPS and WebSocket conn
 
 Set the Discord application and bot display name to Vision in the Developer Portal. Create a dedicated Discord application in the Discord Developer Portal. Add its bot to the intended server with the `bot` and `applications.commands` OAuth scopes and basic message/embed permissions. Administrator permission and privileged Message Content intent are unnecessary. This Gateway implementation does not use an Interactions Endpoint URL. Keep that setting empty for this application.
 
-Copy this directory to `/opt/vision` on the Linux host. Then install the environment and test it.
+For a fresh Debian/Ubuntu server, run the following commands on the Linux server. Git downloads the contents of the `justinward108/vision` repository and creates `/opt/vision`; that directory does not need to exist first. This means the Vision repository, not the Poor Camp workspace or your Downloads directory.
+
+```sh
+sudo apt update
+sudo apt install -y git python3 python3-venv
+sudo git clone https://github.com/justinward108/vision.git /opt/vision
+```
+
+Install the environment and run the mocked tests:
 
 ```sh
 cd /opt/vision
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
+sudo python3 -m venv .venv
+sudo .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Copy `.env.example` to `/etc/vision.env`, fill in the bot token and the API key approved for this bot, and restrict access to the file. `DISCORD_GUILD_ID` is optional. Setting it registers commands only in that development server for fast testing. Without it, commands register globally and may take time to appear. Use a dedicated bot application to avoid replacing another application's command set.
+Create the configuration file from the repository's example:
+
+```sh
+sudo cp /opt/vision/.env.example /etc/vision.env
+sudo chmod 600 /etc/vision.env
+sudo nano /etc/vision.env
+```
+
+In that file, fill in the bot token and the API key approved for this bot, and restrict access to the file. `DISCORD_GUILD_ID` is optional. Setting it registers commands only in that development server for fast testing. Without it, commands register globally and may take time to appear. Use a dedicated bot application to avoid replacing another application's command set.
 
 Install the service under a dedicated account using administrative access.
 
