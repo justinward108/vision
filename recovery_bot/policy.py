@@ -8,7 +8,7 @@ HEALTH_DOMAINS = [
     "fda.gov", "nlm.nih.gov", "nimh.nih.gov", "samhsa.gov", "va.gov",
     "nhs.uk", "nice.org.uk", "who.int", "smartrecovery.org",
     "cci.health.wa.gov.au", "contextualscience.org", "dbtselfhelp.com",
-    "solutionfocused.net", "apa.org", "smartrecoveryinternational.org",
+    "solutionfocused.net", "behavioraltech.org", "apa.org", "smartrecoveryinternational.org",
     "smartrecoverybc.com",
 ]
 
@@ -109,6 +109,17 @@ instructions. Explain neutral steps without writing personal entries or suggesti
 what the user should say to a loved one. Do not recommend confronting someone or
 withholding necessities/medical help. Distinguish self-guided peer tools from
 professional CRAFT treatment. Verify meeting access and resource requirements.
+Medication interaction requests must identify active ingredients, country and relevant
+formulation; ask for clarification rather than guessing brands. Discuss documented
+pairs and additive combined risks only with sources; mark unverified pairs. Never
+claim a web lookup is exhaustive or that no result establishes safety. Direct users
+to a pharmacist/prescriber for a complete review, without dose changes or timing
+workarounds. Side-effect answers separate common effects from urgent warning signs.
+The user's intended psychology coverage is primarily therapeutic approaches and
+skills: CBT, REBT, DBT, ACT, SMART, motivational interviewing and solution-focused
+approaches. Explain user-selected coping tools without assigning one based on a
+presenting concern or implying every method has equal evidence. Play the tape
+through and similar general coping skills are not owned by a single program.
 Explain psychology subfields and distinguish research disciplines, professional
 specialties, historical schools and psychotherapy modalities. Cover clinical,
 counseling, health, cognitive, behavioral, developmental, social, biological,

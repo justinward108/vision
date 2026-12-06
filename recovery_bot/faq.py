@@ -52,6 +52,6 @@ def saved_answer(question: str, kind: str = "information", today: date | None = 
     if tool_query in aliases:
         return tool_card(BY_ID[aliases[tool_query]])
     for tool in TOOLS:
-        if tool_query in {tool["id"].casefold(), tool["name"].casefold()}:
+        if tool_query in {tool["id"].casefold(), tool["name"].casefold(), *[normalize_question(a) for a in tool.get("aliases", [])]}:
             return tool_card(tool)
     return None

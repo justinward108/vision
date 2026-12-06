@@ -17,6 +17,10 @@ The tool catalog contains the 64 teaching-card tools from `Recovery_Meeting_Mega
 | `/tool` | Explain a selected tool and show its original resource |
 | `/exercise` | Optional neutral prompts with Begin, Next or skip, Back, Clarify, Pause, Resume and Stop |
 | `/ask` | Cited recovery-program, mental-health and treatment information |
+| `/side-effects medicine: country:` | Current sourced common effects and serious warning information |
+| `/interactions medicines: country:` | Limited sourced interaction lookup for entered medicines/products |
+| `/skills approach:` | Browse CBT, REBT, DBT, ACT, SMART, MI, SFBT or General coping tools |
+| `/skill name:` | Free saved explanation or researched lookup for an uncataloged skill |
 | `/medication` | Information about approved uses, common off-label uses, evidence, side effects and warnings, with country supplied |
 | `/worksheet` | Search for the original worksheet or resource and check download/access requirements |
 | `/resources` | Search by city/region and country, prioritizing non-police crisis and peer services |
@@ -124,7 +128,7 @@ The service creates `/var/lib/vision` and restricts filesystem writes to it. Con
 
 ## Validation and launch status
 
-Forty-seven local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, saved-answer matching and expiry, zero-call/quota behavior, private FAQ replies, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
+Fifty local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, saved-answer matching and expiry, zero-call/quota behavior, private FAQ replies, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
 
 Linux service startup, Discord server installation, model access and live clinical-answer quality still need acceptance testing. Before a public launch, review a sample of medication, off-label, resource, adversarial and crisis answers with a qualified reviewer and test in a private Discord server. Actual source content, clinical accuracy and local service availability cannot be established by mocked responses.
 
@@ -150,3 +154,9 @@ Program autocomplete now includes AA, NA, SLAA, Al-Anon/Alateen, ACA/ACoA, CoDA,
 ## SMART Recovery Family & Friends
 
 `/ask` explicitly covers SMART Family & Friends, its CRAFT foundations and its official participant tools. Five saved FAQs explain the program, CRAFT, tool examples, worksheets and walkthrough access without paid calls. The official Family & Friends worksheet index is a source reference for questions about communication, self-care, boundaries, change planning, ambivalence and trust. Current researched explanations must verify tool fields and avoid inventing acronym expansions, personal answers or conversation scripts. This adds informational coverage; the 64-tool `/exercise` menu is unchanged. Family & Friends is distinct from the main 4-Point program, Al-Anon and professional CRAFT treatment.
+
+## Therapeutic approaches and medication lookups
+
+The primary meaning of psychology approaches here is CBT, REBT, DBT, ACT and related therapeutic methods, rather than academic psychology subfields. The existing 64 skills now carry approach associations and search aliases. `/skills approach:REBT` includes ABC, disputing beliefs and self-acceptance associations; `/skills approach:General` includes Play the tape through and other nonexclusive coping practices. Associations are discovery aids, not claims that a program owns a technique. `/tool`, `/worksheet` and `/exercise` still accept the same IDs. A standalone skill is not a complete therapy program. A user-selected skill outside the saved library can be explained using `/skill` through the paid sourced lookup; it is not automatically added as a local guided exercise.
+
+`/side-effects` accepts a medicine, country and optional formulation. `/interactions` accepts the medicine/product list and country, asks the answer system to identify active ingredients, clarify ambiguity and require at least two products. Both use the medication source filter, quota and emergency routing. Interactions are a limited web-researched information lookup, not a validated exhaustive interaction database. The response must distinguish documented risks and unverified pairs and must not call a combination safe because no interaction was found. It directs complete-list review to a pharmacist/prescriber without recommending drug/dose changes or timing workarounds. OTC products, supplements and alcohol can be included. Live clinical-answer acceptance testing remains pending.

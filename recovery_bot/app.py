@@ -80,6 +80,8 @@ def register_commands(bot: RecoveryBot):
             "`/faq` lists saved answers that use no paid AI lookup. "
             "`/steps` and `/traditions` link to program literature; `/just-for-today` finds daily readings. "
             "`/exercise` offers neutral, optional steps. `/worksheet` finds a form. "
+            "`/skills approach:REBT` browses coping skills; `/skill` explains a named skill. "
+            "`/side-effects` and `/interactions` research medicines. "
             "`/ask` explains recovery programs (12-step, secular and faith-based), "
             "treatments and mental-health information. `/medication` "
             "looks up uses, common off-label uses and side effects. `/resources` "
@@ -199,6 +201,39 @@ def register_commands(bot: RecoveryBot):
     @bot.tree.command(name="ask", description="Get cited recovery or mental-health information")
     async def ask_command(interaction: discord.Interaction, question: str):
         await send_answer(bot, interaction, question, "information")
+
+    @bot.tree.command(name="side-effects", description="Research a medicine's common and serious side effects")
+    async def side_effects_command(interaction: discord.Interaction, medicine: str, country: str, formulation: str = "Unspecified"):
+        await send_answer(bot, interaction, f"Side effects lookup. Medicine: {medicine}. Country: {country}. Formulation: {formulation}. Identify the active ingredient and clarify ambiguity before answering. Separate common effects from serious warning signs, cite current labeling, and do not diagnose a symptom or suggest a medication change.", "medication")
+
+    @bot.tree.command(name="interactions", description="Research possible interactions; not an exhaustive safety check")
+    async def interactions_command(interaction: discord.Interaction, medicines: str, country: str):
+        await send_answer(bot, interaction, f"Interaction lookup. Medicines and other products entered: {medicines}. Country: {country}. Require at least two clearly identified active ingredients/products; otherwise ask for clarification. Include OTC products, supplements and alcohol if supplied. Identify ambiguous brands/formulations rather than guessing. Examine each pair and any documented combined risks; identify which pairs could not be verified. Explain documented interaction, evidence and uncertainty with citations. This is a limited information lookup, not a comprehensive interaction database or a declaration of safety. No verified interaction found does not mean safe. Ask a pharmacist or prescriber to review the full list. Do not recommend starting/stopping drugs, changing doses, or timing workarounds.", "medication")
+
+    @bot.tree.command(name="skills", description="Browse coping skills by CBT, REBT, DBT, ACT, SMART, MI, SFBT or General")
+    async def skills_command(interaction: discord.Interaction, approach: str = "", page: int = 1):
+        aliases = {"smart recovery": "SMART", "general coping": "General", "solution focused": "SFBT", "motivational interviewing": "MI"}
+        approach = aliases.get(approach.strip().casefold(), approach.strip())
+        tools = [t for t in find_tools("") if not approach or approach.casefold() in [a.casefold() for a in t["approaches"]]]
+        pages = max(1, math.ceil(len(tools) / 10))
+        if not 1 <= page <= pages:
+            await interaction.response.send_message(f"Choose a page from 1 to {pages}.", ephemeral=True)
+            return
+        rows = "\n".join(f"**{t['id']}** {t['name']}" for t in tools[(page - 1) * 10:page * 10])
+        await interaction.response.send_message(f"**Skills · {approach or 'All'} · {page}/{pages}**\n{rows or 'No matching approach. Try CBT, REBT, DBT, ACT, SMART, MI, SFBT or General.'}\n\nUse `/skill` for an explanation or `/exercise` with an ID. Categories overlap; they do not imply exclusive ownership or equal evidence for every use.", ephemeral=True)
+
+    @bot.tree.command(name="skill", description="Explain a named coping skill; research skills outside the saved catalog")
+    @app_commands.autocomplete(name=autocomplete)
+    async def skill_command(interaction: discord.Interaction, name: str):
+        matches = find_tools(name) if name.strip() else []
+        if len(matches) == 1:
+            await interaction.response.send_message(tool_card(matches[0]), ephemeral=True)
+        elif matches:
+            await interaction.response.send_message("Several skills match. Choose an ID from `/skills` or `/tools`.", ephemeral=True)
+        elif not name.strip():
+            await interaction.response.send_message("Enter a skill name or ID.", ephemeral=True)
+        else:
+            await send_answer(bot, interaction, f"Explain the user-selected coping skill: {name}. Verify its source and method, describe its purpose and neutral steps without filling personal entries or suggesting what to write. Distinguish a skill from full treatment and explain limitations. Do not attribute general coping methods exclusively to one program.", "information")
 
     @bot.tree.command(name="medication", description="Look up approved and common off-label uses, side effects and warnings")
     async def medication_command(interaction: discord.Interaction, name: str, country: str, question: str = "Uses, side effects and warnings"):

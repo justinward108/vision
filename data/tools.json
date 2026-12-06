@@ -5,7 +5,11 @@
     "description": "A balanced look at gains and costs of continuing and changing, including short and long term.",
     "caution": "Do not load one side of the balance or insist on a decision.",
     "source_name": "SMART Cost Benefit Analysis",
-    "source_url": "https://smartrecovery.org/cost-benefit-analysis"
+    "source_url": "https://smartrecovery.org/cost-benefit-analysis",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T02",
@@ -13,7 +17,11 @@
     "description": "A way to name what matters and connect recovery choices to it.",
     "caution": "Never use values to shame someone after a lapse.",
     "source_name": "SMART 4 Point Tool Guides",
-    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts"
+    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T03",
@@ -21,7 +29,11 @@
     "description": "A set of questions that helps examine the behavior and imagine change.",
     "caution": "Do not turn the questions into an interrogation.",
     "source_name": "SMART Five Questions",
-    "source_url": "https://smartrecovery.org/five-questions"
+    "source_url": "https://smartrecovery.org/five-questions",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T04",
@@ -29,7 +41,11 @@
     "description": "A private, revisable plan for a change, reasons, steps, support, obstacles and review.",
     "caution": "Do not complete or collect the worksheet in the meeting.",
     "source_name": "SMART Create a Change Plan",
-    "source_url": "https://smartrecovery.org/create-a-change-plan"
+    "source_url": "https://smartrecovery.org/create-a-change-plan",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T05",
@@ -37,7 +53,13 @@
     "description": "Open questions, reflections, affirmations and summaries that protect autonomy.",
     "caution": "Volunteers use listening skills, not clinical MI treatment or strategic persuasion.",
     "source_name": "SAMHSA TIP 35",
-    "source_url": "https://www.samhsa.gov/resource/ebp/tip-35-enhancing-motivation-change-substance-use-disorder-treatment"
+    "source_url": "https://www.samhsa.gov/resource/ebp/tip-35-enhancing-motivation-change-substance-use-disorder-treatment",
+    "approaches": [
+      "MI"
+    ],
+    "aliases": [
+      "motivational interviewing"
+    ]
   },
   {
     "id": "T06",
@@ -45,7 +67,11 @@
     "description": "Choose a personally meaningful direction and take a small step toward it.",
     "caution": "Values belong to the participant; do not define the correct goal.",
     "source_name": "ACBS Six Core Processes of ACT",
-    "source_url": "https://contextualscience.org/six_core_processes_act"
+    "source_url": "https://contextualscience.org/six_core_processes_act",
+    "approaches": [
+      "ACT"
+    ],
+    "aliases": []
   },
   {
     "id": "T07",
@@ -53,7 +79,13 @@
     "description": "Look for a desired change and moments when the problem was less severe.",
     "caution": "Do not imply a person is responsible for circumstances beyond their control.",
     "source_name": "Solution Focused Therapy Institute",
-    "source_url": "https://solutionfocused.net/solution-focused-therapy/"
+    "source_url": "https://solutionfocused.net/solution-focused-therapy/",
+    "approaches": [
+      "SFBT"
+    ],
+    "aliases": [
+      "solution focused therapy"
+    ]
   },
   {
     "id": "T08",
@@ -61,7 +93,11 @@
     "description": "A brief rating of progress or confidence followed by a small-step question.",
     "caution": "Do not demand a number from someone in acute distress.",
     "source_name": "Solution Focused Therapy Institute",
-    "source_url": "https://solutionfocused.net/solution-focused-therapy/"
+    "source_url": "https://solutionfocused.net/solution-focused-therapy/",
+    "approaches": [
+      "SFBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T09",
@@ -69,7 +105,11 @@
     "description": "Notice situations, feelings and cues; prioritize those that carry more risk.",
     "caution": "Avoid asking for graphic or identifying details.",
     "source_name": "SMART 4 Point Tool Guides",
-    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts"
+    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T10",
@@ -77,7 +117,11 @@
     "description": "Record when an urge arose, its context and what happened next.",
     "caution": "Do not ask volunteers to track or collect logs.",
     "source_name": "SMART Recovery Toolbox",
-    "source_url": "https://smartrecovery.org/toolbox"
+    "source_url": "https://smartrecovery.org/toolbox",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T11",
@@ -85,7 +129,11 @@
     "description": "A menu of urge-management options: Deny or Delay, Escape, Neutralize, Tasks and Swap.",
     "caution": "It is a menu, not a required sequence or guarantee.",
     "source_name": "SMART Recovery Toolbox",
-    "source_url": "https://smartrecovery.org/dents"
+    "source_url": "https://smartrecovery.org/dents",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T12",
@@ -93,7 +141,11 @@
     "description": "Separate an urge from the person and answer the urge voice.",
     "caution": "Some dislike personification; offer thought defusion instead.",
     "source_name": "SMART Recovery Toolbox",
-    "source_url": "https://smartrecovery.org/toolbox"
+    "source_url": "https://smartrecovery.org/toolbox",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T13",
@@ -101,7 +153,15 @@
     "description": "Mentally follow a tempting choice beyond its first reward to likely later effects and compare an alternative.",
     "caution": "Avoid graphic scare tactics or pretending to know the outcome.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf"
+    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "approaches": [
+      "General"
+    ],
+    "aliases": [
+      "play the tape",
+      "play it forward",
+      "play the tape forward"
+    ]
   },
   {
     "id": "T14",
@@ -109,7 +169,11 @@
     "description": "Check whether hunger, anger, loneliness or tiredness is adding to an urge.",
     "caution": "HALT is a prompt, not a diagnosis or full explanation.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf"
+    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T15",
@@ -117,7 +181,11 @@
     "description": "Notice an urge rising and changing without immediately acting on it.",
     "caution": "Stop if attention to the urge increases distress.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf"
+    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T16",
@@ -125,7 +193,11 @@
     "description": "Stop, observe, breathe, expand awareness and respond intentionally.",
     "caution": "Do not use it as a substitute for emergency support.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf"
+    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T17",
@@ -133,7 +205,11 @@
     "description": "Create time and distance before a choice.",
     "caution": "A delay is not a promise that risk disappears.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf"
+    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T18",
@@ -141,7 +217,11 @@
     "description": "Keep personal reasons, coping actions and support options readily available.",
     "caution": "Never request phone numbers or personal details in Discord.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf"
+    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T19",
@@ -149,7 +229,15 @@
     "description": "Notice the activating event, belief and emotional or behavioral consequence; examine a more helpful belief.",
     "caution": "Do not argue away real events or force public detail.",
     "source_name": "SMART 4 Point Tool Guides",
-    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts"
+    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts",
+    "approaches": [
+      "SMART",
+      "REBT"
+    ],
+    "aliases": [
+      "REBT ABC",
+      "ABC model"
+    ]
   },
   {
     "id": "T20",
@@ -157,7 +245,14 @@
     "description": "Test a rigid or inaccurate belief with reasons and alternatives.",
     "caution": "Avoid debating a distressed participant.",
     "source_name": "SMART Recovery Toolbox",
-    "source_url": "https://smartrecovery.org/toolbox"
+    "source_url": "https://smartrecovery.org/toolbox",
+    "approaches": [
+      "SMART",
+      "REBT"
+    ],
+    "aliases": [
+      "REBT disputing beliefs"
+    ]
   },
   {
     "id": "T21",
@@ -165,7 +260,11 @@
     "description": "Write a situation, hot thought, feeling, evidence and balanced alternative; notice patterns such as catastrophizing.",
     "caution": "Do not demand a positive replacement or use during acute crisis.",
     "source_name": "CCI CBT Thought Record",
-    "source_url": "https://www.cci.health.wa.gov.au/~/media/CCI/Treatment-worksheets/Mood-Management-Course/MMC---Thought-Diary.pdf"
+    "source_url": "https://www.cci.health.wa.gov.au/~/media/CCI/Treatment-worksheets/Mood-Management-Course/MMC---Thought-Diary.pdf",
+    "approaches": [
+      "CBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T22",
@@ -173,7 +272,11 @@
     "description": "Test a prediction with a small, safe observation.",
     "caution": "Volunteers should not run exposure therapy or risky tests.",
     "source_name": "CCI Anxiety",
-    "source_url": "https://www.cci.health.wa.gov.au/Resources/Looking-after-yourself/anxiety"
+    "source_url": "https://www.cci.health.wa.gov.au/Resources/Looking-after-yourself/anxiety",
+    "approaches": [
+      "CBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T23",
@@ -181,7 +284,13 @@
     "description": "Notice thoughts as mental events and make room for feelings while choosing action.",
     "caution": "Acceptance does not mean approving harm or staying unsafe.",
     "source_name": "ACBS Six Core Processes of ACT",
-    "source_url": "https://contextualscience.org/six_core_processes_act"
+    "source_url": "https://contextualscience.org/six_core_processes_act",
+    "approaches": [
+      "ACT"
+    ],
+    "aliases": [
+      "cognitive defusion"
+    ]
   },
   {
     "id": "T24",
@@ -189,7 +298,11 @@
     "description": "Separate an event, interpretation and emotion to guide a response.",
     "caution": "Validate distress and acknowledge that some threats are real.",
     "source_name": "DBT Check the Facts",
-    "source_url": "https://dbtselfhelp.com/check-the-facts/"
+    "source_url": "https://dbtselfhelp.com/check-the-facts/",
+    "approaches": [
+      "DBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T25",
@@ -197,7 +310,11 @@
     "description": "Define one solvable problem, generate options, choose a step and review.",
     "caution": "Do not take over decisions or overpromise a solution.",
     "source_name": "SMART 4 Point Tool Guides",
-    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts"
+    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts",
+    "approaches": [
+      "CBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T26",
@@ -205,7 +322,11 @@
     "description": "Stop, take a step back, observe and proceed deliberately.",
     "caution": "Use safety escalation for immediate danger.",
     "source_name": "DBT Self Help Skills List",
-    "source_url": "https://dbtselfhelp.com/dbt-skills-list/"
+    "source_url": "https://dbtselfhelp.com/dbt-skills-list/",
+    "approaches": [
+      "DBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T27",
@@ -213,7 +334,11 @@
     "description": "Body-based options for intense emotion: temperature, intense exercise, paced breathing and paired muscle relaxation.",
     "caution": "Cold exposure and exertion can be medically unsafe; avoid breath holding and strenuous group instructions.",
     "source_name": "DBT TIPP",
-    "source_url": "https://dbtselfhelp.com/tipp-changing-your-body-chemistry/"
+    "source_url": "https://dbtselfhelp.com/tipp-changing-your-body-chemistry/",
+    "approaches": [
+      "DBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T28",
@@ -221,7 +346,11 @@
     "description": "Orient to the present through senses or a neutral calming cue.",
     "caution": "Do not force closed eyes or meditation.",
     "source_name": "DBT Self Help Skills List",
-    "source_url": "https://dbtselfhelp.com/dbt-skills-list/"
+    "source_url": "https://dbtselfhelp.com/dbt-skills-list/",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T29",
@@ -229,7 +358,11 @@
     "description": "Slow comfortable breathing or gentle tension-release to reduce arousal.",
     "caution": "Breath focus and muscle tensing do not suit everyone; medical needs come first.",
     "source_name": "DBT Self Help Skills List",
-    "source_url": "https://dbtselfhelp.com/dbt-skills-list/"
+    "source_url": "https://dbtselfhelp.com/dbt-skills-list/",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T30",
@@ -237,7 +370,11 @@
     "description": "Respond to a setback with accurate responsibility and less global self-attack.",
     "caution": "Do not minimize harm or demand forgiveness.",
     "source_name": "CCI Self Compassion via resource index",
-    "source_url": "https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself"
+    "source_url": "https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself",
+    "approaches": [
+      "REBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T31",
@@ -245,7 +382,11 @@
     "description": "Trace a lapse backward through context, cues, thoughts, feelings and actions.",
     "caution": "Never interrogate a fresh lapse or use graphic details.",
     "source_name": "DBT Self Help Skills List",
-    "source_url": "https://dbtselfhelp.com/dbt-skills-list/"
+    "source_url": "https://dbtselfhelp.com/dbt-skills-list/",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T32",
@@ -253,7 +394,11 @@
     "description": "Link a predictable cue to a feasible response and support.",
     "caution": "Plans are revisable; do not treat a lapse as noncompliance.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf"
+    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T33",
@@ -261,7 +406,11 @@
     "description": "Use a weekly schedule to anticipate risky gaps and make room for support and rewarding activities.",
     "caution": "Do not demand a packed schedule.",
     "source_name": "SMART 4 Point Tool Guides",
-    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts"
+    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T34",
@@ -269,7 +418,11 @@
     "description": "Review satisfaction across life areas such as health, relationships, work, rest and interests, then notice a domain needing attention.",
     "caution": "Do not prescribe an ideal life or ask for private ratings.",
     "source_name": "SMART Lifestyle Balance Wheel",
-    "source_url": "https://smartrecovery.org/lifestyle-balance-wheel"
+    "source_url": "https://smartrecovery.org/lifestyle-balance-wheel",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T35",
@@ -277,7 +430,11 @@
     "description": "Connect a realistic goal and rewarding activities to life beyond addictive behavior.",
     "caution": "Do not imply hobbies alone treat addiction or demand instant enjoyment.",
     "source_name": "SMART Explore New Pursuits and Passions",
-    "source_url": "https://smartrecovery.org/explore-new-pursuits-and-passions"
+    "source_url": "https://smartrecovery.org/explore-new-pursuits-and-passions",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T36",
@@ -285,7 +442,11 @@
     "description": "Plan a respectful request and decide what one will or will not do.",
     "caution": "Assess safety before suggesting contact in abuse or coercion.",
     "source_name": "SMART 4 Point Tool Guides",
-    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts"
+    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T37",
@@ -293,7 +454,11 @@
     "description": "A structure for making a request or saying no with clarity.",
     "caution": "No script guarantees agreement or safety.",
     "source_name": "DBT DEAR MAN",
-    "source_url": "https://dbtselfhelp.com/objectives-effectiveness-dear-man/"
+    "source_url": "https://dbtselfhelp.com/objectives-effectiveness-dear-man/",
+    "approaches": [
+      "DBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T38",
@@ -301,7 +466,11 @@
     "description": "A way to protect a relationship while discussing something difficult.",
     "caution": "Validation is not agreement with harmful behavior.",
     "source_name": "DBT GIVE",
-    "source_url": "https://dbtselfhelp.com/relationship-effectiveness-give/"
+    "source_url": "https://dbtselfhelp.com/relationship-effectiveness-give/",
+    "approaches": [
+      "DBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T39",
@@ -309,7 +478,11 @@
     "description": "A reminder to stay fair, avoid unnecessary apologies, stick to values and be truthful.",
     "caution": "Do not use a mnemonic to push contact with an unsafe person.",
     "source_name": "DBT FAST",
-    "source_url": "https://dbtselfhelp.com/self-respect-effectiveness-fast/"
+    "source_url": "https://dbtselfhelp.com/self-respect-effectiveness-fast/",
+    "approaches": [
+      "DBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T40",
@@ -317,7 +490,11 @@
     "description": "Speak clearly about one’s experience and request; say no without overexplaining.",
     "caution": "Avoid coaching negotiation with an unsafe person.",
     "source_name": "CCI Assertiveness",
-    "source_url": "https://cci.health.wa.gov.au/Resources/Looking-After-Yourself/Assertiveness"
+    "source_url": "https://cci.health.wa.gov.au/Resources/Looking-After-Yourself/Assertiveness",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T41",
@@ -325,7 +502,11 @@
     "description": "Show understanding before asking for a specific change or repair.",
     "caution": "Do not promise forgiveness or rush reconciliation.",
     "source_name": "SAMHSA advice on supportive conversations",
-    "source_url": "https://www.samhsa.gov/find-support/helping-someone/how-to-talk-to-someone-about-help"
+    "source_url": "https://www.samhsa.gov/find-support/helping-someone/how-to-talk-to-someone-about-help",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T42",
@@ -333,7 +514,11 @@
     "description": "Identify safe, reachable people, groups and ways to contact them.",
     "caution": "A Discord meeting is one support, not an entire network.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf"
+    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T43",
@@ -341,7 +526,11 @@
     "description": "Schedule small useful or enjoyable actions before motivation arrives.",
     "caution": "Severe depression or safety concerns need professional support.",
     "source_name": "CCI depression resources",
-    "source_url": "https://www.cci.health.wa.gov.au/Resources/Looking-after-yourself/Depression"
+    "source_url": "https://www.cci.health.wa.gov.au/Resources/Looking-after-yourself/Depression",
+    "approaches": [
+      "CBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T44",
@@ -349,7 +538,11 @@
     "description": "Break an avoided task into visible, manageable actions and place them in time.",
     "caution": "Do not label difficulty as laziness.",
     "source_name": "CCI Procrastination",
-    "source_url": "https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself/Procrastination"
+    "source_url": "https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself/Procrastination",
+    "approaches": [
+      "CBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T45",
@@ -357,7 +550,11 @@
     "description": "Pre-decide a response to a specific cue.",
     "caution": "Keep a backup option; revise after misses.",
     "source_name": "SMART Create a Change Plan",
-    "source_url": "https://smartrecovery.org/create-a-change-plan"
+    "source_url": "https://smartrecovery.org/create-a-change-plan",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T46",
@@ -365,7 +562,11 @@
     "description": "Notice what worked, what changed and what next step is realistic.",
     "caution": "Do not reduce recovery to a score.",
     "source_name": "Solution Focused Therapy Institute",
-    "source_url": "https://solutionfocused.net/solution-focused-therapy/"
+    "source_url": "https://solutionfocused.net/solution-focused-therapy/",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T47",
@@ -373,7 +574,11 @@
     "description": "A specific, agreeable and realistic goal with a time frame.",
     "caution": "Keep it participant-chosen; a goal is revisable.",
     "source_name": "SMART Set an Effective Goal",
-    "source_url": "https://smartrecovery.org/set-an-effective-goal"
+    "source_url": "https://smartrecovery.org/set-an-effective-goal",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T48",
@@ -381,7 +586,11 @@
     "description": "A way to find rewarding activities that meet needs once served by the addictive behavior.",
     "caution": "A hobby alone is not treatment; beware costly or compulsive substitution.",
     "source_name": "SMART Explore New Pursuits and Passions",
-    "source_url": "https://smartrecovery.org/explore-new-pursuits-and-passions"
+    "source_url": "https://smartrecovery.org/explore-new-pursuits-and-passions",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T49",
@@ -389,7 +598,11 @@
     "description": "A plan for a clear, respectful request using positive language, validation and an ask.",
     "caution": "Do not pressure contact where there is coercion or abuse.",
     "source_name": "SMART 4 Point Tool Guides",
-    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts"
+    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T50",
@@ -397,7 +610,11 @@
     "description": "Clarify a limit and the action the person will take to protect it.",
     "caution": "A boundary cannot control another person; safety may require leaving.",
     "source_name": "SMART Setting Healthy Boundaries",
-    "source_url": "https://smartrecovery.org/setting-healthy-boundaries"
+    "source_url": "https://smartrecovery.org/setting-healthy-boundaries",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T51",
@@ -405,7 +622,11 @@
     "description": "Choose an action opposite to an unhelpful emotion-driven urge when the emotion does not fit the facts or its action would worsen things.",
     "caution": "Do not use to override a valid signal of danger.",
     "source_name": "DBT Opposite to Emotion Action",
-    "source_url": "https://dbtselfhelp.com/opposite-to-emotion-action/"
+    "source_url": "https://dbtselfhelp.com/opposite-to-emotion-action/",
+    "approaches": [
+      "DBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T52",
@@ -413,7 +634,11 @@
     "description": "Use a safe sensory cue to make a hard moment more bearable.",
     "caution": "Avoid triggers, forced sensory exercises and medical claims.",
     "source_name": "DBT Skills List",
-    "source_url": "https://dbtselfhelp.com/dbt-skills-list/"
+    "source_url": "https://dbtselfhelp.com/dbt-skills-list/",
+    "approaches": [
+      "DBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T53",
@@ -421,7 +646,11 @@
     "description": "A menu of brief distress-tolerance options to make a difficult moment more manageable.",
     "caution": "This is temporary coping, not a reason to stay in danger.",
     "source_name": "DBT IMPROVE the Moment",
-    "source_url": "https://dbtselfhelp.com/improve-the-moment/"
+    "source_url": "https://dbtselfhelp.com/improve-the-moment/",
+    "approaches": [
+      "DBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T54",
@@ -429,7 +658,11 @@
     "description": "Acknowledge present reality so energy can go toward the next effective action.",
     "caution": "Acceptance is not approval of harm or passivity.",
     "source_name": "DBT Skills List",
-    "source_url": "https://dbtselfhelp.com/dbt-skills-list/"
+    "source_url": "https://dbtselfhelp.com/dbt-skills-list/",
+    "approaches": [
+      "DBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T55",
@@ -437,7 +670,11 @@
     "description": "Compare the effects of acting on an intense urge with tolerating it.",
     "caution": "Do not use when someone is too distressed to think or needs emergency help.",
     "source_name": "DBT Skills List",
-    "source_url": "https://dbtselfhelp.com/dbt-skills-list/"
+    "source_url": "https://dbtselfhelp.com/dbt-skills-list/",
+    "approaches": [
+      "DBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T56",
@@ -445,7 +682,11 @@
     "description": "Set aside a later time to revisit repetitive worries instead of following each one immediately.",
     "caution": "Do not postpone a real safety or medical issue.",
     "source_name": "CCI Worry and Rumination",
-    "source_url": "https://www.cci.health.wa.gov.au/resources/looking-after-yourself/worry-and-rumination"
+    "source_url": "https://www.cci.health.wa.gov.au/resources/looking-after-yourself/worry-and-rumination",
+    "approaches": [
+      "CBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T57",
@@ -453,7 +694,11 @@
     "description": "A repeatable evening pattern and sleep environment to support functioning.",
     "caution": "Do not give medical sleep advice or dismiss insomnia.",
     "source_name": "CCI Sleep",
-    "source_url": "https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself/Sleep"
+    "source_url": "https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself/Sleep",
+    "approaches": [
+      "General"
+    ],
+    "aliases": []
   },
   {
     "id": "T58",
@@ -461,7 +706,11 @@
     "description": "Make room for an uncomfortable feeling while choosing a valued action.",
     "caution": "Willingness is not consent to danger or abuse.",
     "source_name": "ACBS Six Core Processes of ACT",
-    "source_url": "https://contextualscience.org/six_core_processes_act"
+    "source_url": "https://contextualscience.org/six_core_processes_act",
+    "approaches": [
+      "ACT"
+    ],
+    "aliases": []
   },
   {
     "id": "T59",
@@ -469,7 +718,11 @@
     "description": "Use participant-defined ratings to explore reasons and a feasible next step.",
     "caution": "Do not turn the number into a compliance score.",
     "source_name": "SAMHSA TIP 35",
-    "source_url": "https://www.samhsa.gov/resource/ebp/tip-35-enhancing-motivation-change-substance-use-disorder-treatment"
+    "source_url": "https://www.samhsa.gov/resource/ebp/tip-35-enhancing-motivation-change-substance-use-disorder-treatment",
+    "approaches": [
+      "MI"
+    ],
+    "aliases": []
   },
   {
     "id": "T60",
@@ -477,7 +730,11 @@
     "description": "Notice how a person has endured a hard situation and what supports that effort.",
     "caution": "Do not imply suffering is easy or their responsibility.",
     "source_name": "Solution Focused Therapy Institute",
-    "source_url": "https://solutionfocused.net/solution-focused-therapy/"
+    "source_url": "https://solutionfocused.net/solution-focused-therapy/",
+    "approaches": [
+      "SFBT"
+    ],
+    "aliases": []
   },
   {
     "id": "T61",
@@ -485,7 +742,11 @@
     "description": "A brief, optional awareness practice for attention and stress.",
     "caution": "Do not force breath focus or meditation during acute distress.",
     "source_name": "SMART 4 Point Tool Guides",
-    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts"
+    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T62",
@@ -493,7 +754,11 @@
     "description": "Use imagined or remembered sensory details of a safe place for temporary calm.",
     "caution": "Imagery may be uncomfortable for some; offer grounding instead.",
     "source_name": "SMART 4 Point Tool Guides",
-    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts"
+    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T63",
@@ -501,7 +766,11 @@
     "description": "Gently tense and release muscles to notice and ease tension.",
     "caution": "Avoid group instruction when pain, injury or medical concerns make it unsuitable.",
     "source_name": "SMART 4 Point Tool Guides",
-    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts"
+    "source_url": "https://support.smartrecovery.org/4-point-facilitator-guides-and-handouts",
+    "approaches": [
+      "SMART"
+    ],
+    "aliases": []
   },
   {
     "id": "T64",
@@ -509,6 +778,10 @@
     "description": "Notice how time, activities and mood relate before changing a routine.",
     "caution": "Do not require detailed tracking or make mood scores a grade.",
     "source_name": "CCI Depression",
-    "source_url": "https://www.cci.health.wa.gov.au/Resources/Looking-after-yourself/Depression"
+    "source_url": "https://www.cci.health.wa.gov.au/Resources/Looking-after-yourself/Depression",
+    "approaches": [
+      "CBT"
+    ],
+    "aliases": []
   }
 ]
