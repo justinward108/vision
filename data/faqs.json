@@ -519,5 +519,88 @@
     ],
     "reviewed_on": "2026-12-06",
     "review_after_days": 90
+  },
+  {
+    "id": "smart-family",
+    "question": "What is SMART Recovery Family & Friends?",
+    "aliases": [
+      "what is smart friends and family",
+      "what is smart recovery friends and family",
+      "what is smart family and friends"
+    ],
+    "answer": "A secular peer-support program for people affected by another person’s addictive behavior. It combines SMART tools with CRAFT ideas, focusing on participants’ own coping and communication. It is separate from the main 4-Point meetings.",
+    "sources": [
+      {
+        "title": "Official SMART Family & Friends resource",
+        "url": "https://smartrecovery.org/family"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "family-craft",
+    "question": "What is CRAFT?",
+    "aliases": [
+      "what does craft mean"
+    ],
+    "answer": "CRAFT means Community Reinforcement and Family Training. SMART Family & Friends draws on its ideas. A peer meeting is different from receiving professional CRAFT treatment; participation does not guarantee that another person enters treatment.",
+    "sources": [
+      {
+        "title": "Official SMART Family & Friends resource",
+        "url": "https://smartrecovery.org/smart-recovery-programs"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "family-tools",
+    "question": "What tools does SMART Family & Friends use?",
+    "aliases": [
+      "smart family and friends tools",
+      "smart friends and family tools"
+    ],
+    "answer": "The official resource includes change planning, emotional check-ins, self-compassion, ABC, I-statements, PIVA conversations, listening, support networks, boundaries, ambivalence and trust exercises. These concern your own choices. Ask about a named tool for a sourced explanation.",
+    "sources": [
+      {
+        "title": "Official SMART Family & Friends resource",
+        "url": "https://support.smartrecovery.org/family-and-friends-participant-worksheets"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "family-worksheets",
+    "question": "Where are SMART Family & Friends worksheets?",
+    "aliases": [
+      "where can i find smart family and friends worksheets"
+    ],
+    "answer": "The official page below lists the participant worksheets and provides a ZIP download for facilitators. It identifies the handbook edition and explains their optional use. This is a resource page, not an individual PDF.",
+    "sources": [
+      {
+        "title": "Official SMART Family & Friends resource",
+        "url": "https://support.smartrecovery.org/family-and-friends-participant-worksheets"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "family-walkthrough",
+    "question": "Can Vision walk me through a Family & Friends tool?",
+    "aliases": [
+      "can you explain smart family and friends tools"
+    ],
+    "answer": "Yes: ask /ask about the specific tool. Vision can research its fields and explain them neutrally, but will not fill in your answers or supply a conversation script. These tools are not yet part of the 64-tool /exercise menu.",
+    "sources": [
+      {
+        "title": "Official SMART Family & Friends resource",
+        "url": "https://support.smartrecovery.org/family-and-friends-participant-worksheets"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
   }
 ]
