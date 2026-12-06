@@ -425,5 +425,99 @@
     ],
     "reviewed_on": "2026-12-06",
     "review_after_days": 90
+  },
+  {
+    "id": "steps-v-traditions",
+    "question": "What is the difference between steps and traditions?",
+    "aliases": [],
+    "answer": "Steps describe a fellowship’s personal recovery framework; traditions concern group unity and how the fellowship operates. Wording differs between programs. Use /steps or /traditions with the fellowship name for its official source.",
+    "sources": [
+      {
+        "title": "AA steps and traditions",
+        "url": "https://www.aa.org/twelve-steps-twelve-traditions"
+      },
+      {
+        "title": "AA frequently asked questions",
+        "url": "https://www.aa.org/sites/default/files/literature/p-2_0824_0.pdf"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "sponsor-role",
+    "question": "What is a sponsor in a 12-step program?",
+    "aliases": [],
+    "answer": "A sponsor is generally a fellow member who shares experience with the program and supports step work. Sponsorship is distinct from professional treatment. Its practices vary by fellowship; ask about a specific program for its own guidance.",
+    "sources": [
+      {
+        "title": "AA steps and traditions",
+        "url": "https://www.aa.org/twelve-steps-twelve-traditions"
+      },
+      {
+        "title": "AA frequently asked questions",
+        "url": "https://www.aa.org/sites/default/files/literature/p-2_0824_0.pdf"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "step-work-time",
+    "question": "Is there a fixed deadline for completing the steps?",
+    "aliases": [],
+    "answer": "Do not assume a universal schedule across fellowships or groups. Step work and sponsorship practices vary. Ask about the named fellowship or a specific published requirement for a sourced explanation.",
+    "sources": [
+      {
+        "title": "AA steps and traditions",
+        "url": "https://www.aa.org/twelve-steps-twelve-traditions"
+      },
+      {
+        "title": "AA frequently asked questions",
+        "url": "https://www.aa.org/sites/default/files/literature/p-2_0824_0.pdf"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "daily-readings",
+    "question": "Does every program have Just for Today?",
+    "aliases": [],
+    "answer": "No single title applies to every fellowship. NA publishes Just for Today; AA offers Daily Reflections, and ACA offers a daily meditation associated with Strengthening My Recovery. /just-for-today selects the named program and links to its reading or researches availability.",
+    "sources": [
+      {
+        "title": "NA daily meditations",
+        "url": "https://na.org/daily-meditations/"
+      },
+      {
+        "title": "AA Daily Reflections",
+        "url": "https://www.aa.org/daily-reflections"
+      },
+      {
+        "title": "ACA daily meditation",
+        "url": "https://adultchildren.org/literature/meditation/"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "program-differences",
+    "question": "Are all 12-step programs the same?",
+    "aliases": [],
+    "answer": "Fellowships adapt their literature, membership focus and practices. Shared origins do not make their wording or meeting policies identical. Use the named fellowship’s official literature and ask for a factual comparison rather than assuming one program speaks for another.",
+    "sources": [
+      {
+        "title": "AA steps and traditions",
+        "url": "https://www.aa.org/twelve-steps-twelve-traditions"
+      },
+      {
+        "title": "AA frequently asked questions",
+        "url": "https://www.aa.org/sites/default/files/literature/p-2_0824_0.pdf"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
   }
 ]

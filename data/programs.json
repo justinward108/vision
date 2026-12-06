@@ -1,32 +1,130 @@
 [
   {
     "name": "Alcoholics Anonymous",
-    "aliases": ["AA", "A.A.", "12-step", "twelve-step"],
-    "url": "https://www.aa.org/"
+    "aliases": [
+      "AA",
+      "A.A.",
+      "12-step",
+      "twelve-step"
+    ],
+    "url": "https://www.aa.org/",
+    "twelve_step": true,
+    "steps_url": "https://www.aa.org/twelve-steps-twelve-traditions",
+    "traditions_url": "https://www.aa.org/twelve-steps-twelve-traditions",
+    "daily_url": "https://www.aa.org/daily-reflections",
+    "daily_title": "Daily Reflections"
   },
   {
     "name": "Narcotics Anonymous",
-    "aliases": ["NA", "N.A."],
-    "url": "https://na.org/"
+    "aliases": [
+      "NA",
+      "N.A."
+    ],
+    "url": "https://na.org/",
+    "twelve_step": true,
+    "steps_url": "https://na.org/wp-content/uploads/2025/02/EEANA-PR-Presentation-2024.pdf",
+    "traditions_url": "https://na.org/wp-content/uploads/2025/02/EEANA-PR-Presentation-2024.pdf",
+    "daily_url": "https://na.org/daily-meditations/",
+    "daily_title": "Just for Today / A Spiritual Principle A Day"
   },
   {
     "name": "Sex and Love Addicts Anonymous",
-    "aliases": ["SLAA", "S.L.A.A."],
-    "url": "https://slaafws.org/"
+    "aliases": [
+      "SLAA",
+      "S.L.A.A."
+    ],
+    "url": "https://slaafws.org/",
+    "twelve_step": true,
+    "steps_url": "https://slaafws.org/download/core-files/The_Twelve_Steps_of_SLAA.pdf",
+    "traditions_url": "https://slaafws.org/download/core-files/The_Twelve_Traditions_of_SLAA.pdf"
   },
   {
     "name": "Women for Sobriety",
-    "aliases": ["WFS", "New Life Program"],
-    "url": "https://www.womenforsobriety.org/"
+    "aliases": [
+      "WFS",
+      "New Life Program"
+    ],
+    "url": "https://www.womenforsobriety.org/",
+    "twelve_step": false
   },
   {
     "name": "Celebrate Recovery",
-    "aliases": ["Christian recovery", "Christ-centered recovery"],
-    "url": "https://celebraterecovery.com/"
+    "aliases": [
+      "Christian recovery",
+      "Christ-centered recovery"
+    ],
+    "url": "https://celebraterecovery.com/",
+    "twelve_step": false
   },
   {
     "name": "Recovery Dharma",
-    "aliases": ["Buddhist-inspired recovery"],
-    "url": "https://recoverydharma.org/"
+    "aliases": [
+      "Buddhist-inspired recovery"
+    ],
+    "url": "https://recoverydharma.org/",
+    "twelve_step": false
+  },
+  {
+    "name": "Al-Anon Family Groups",
+    "aliases": [
+      "Al-Anon",
+      "Alateen"
+    ],
+    "url": "https://al-anon.org/",
+    "steps_url": "https://al-anon.org/for-members/the-legacies/the-twelve-steps/",
+    "traditions_url": "https://al-anon.org/for-members/the-legacies/the-twelve-traditions/",
+    "twelve_step": true
+  },
+  {
+    "name": "Adult Children of Alcoholics & Dysfunctional Families",
+    "aliases": [
+      "ACA",
+      "ACoA"
+    ],
+    "url": "https://adultchildren.org/",
+    "steps_url": "https://adultchildren.org/step-by-step/",
+    "twelve_step": true,
+    "daily_url": "https://adultchildren.org/literature/meditation/",
+    "daily_title": "Strengthening My Recovery daily meditation"
+  },
+  {
+    "name": "Co-Dependents Anonymous",
+    "aliases": [
+      "CoDA"
+    ],
+    "url": "https://coda.org/",
+    "steps_url": "https://coda.org/meeting-materials/",
+    "traditions_url": "https://coda.org/meeting-materials/",
+    "twelve_step": true
+  },
+  {
+    "name": "Overeaters Anonymous",
+    "aliases": [
+      "OA"
+    ],
+    "url": "https://oa.org/",
+    "steps_url": "https://oa.org/recovery-resource-library/",
+    "traditions_url": "https://oa.org/recovery-resource-library/",
+    "twelve_step": true
+  },
+  {
+    "name": "Gamblers Anonymous",
+    "aliases": [
+      "GA"
+    ],
+    "url": "https://gamblersanonymous.org/",
+    "steps_url": "https://gamblersanonymous.org/wp-content/uploads/2026/03/Combo-Book-Large-Print-Final-edit-01-2025-1_watermark-5-1.pdf",
+    "traditions_url": "https://gamblersanonymous.org/wp-content/uploads/2026/03/Combo-Book-Large-Print-Final-edit-01-2025-1_watermark-5-1.pdf",
+    "twelve_step": true
+  },
+  {
+    "name": "Crystal Meth Anonymous",
+    "aliases": [
+      "CMA"
+    ],
+    "url": "https://www.crystalmeth.org/",
+    "steps_url": "https://www.crystalmeth.org/downloads/readings-english/",
+    "traditions_url": "https://www.crystalmeth.org/downloads/readings-english/",
+    "twelve_step": true
   }
 ]

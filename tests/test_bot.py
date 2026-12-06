@@ -385,7 +385,7 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         bot = RecoveryBot(self.settings)
         self.assertEqual(
             {command.name for command in bot.tree.get_commands()},
-            {"vision-help", "faq", "tools", "tool", "exercise", "ask", "medication", "worksheet", "resources"},
+            {"steps", "traditions", "just-for-today", "vision-help", "faq", "tools", "tool", "exercise", "ask", "medication", "worksheet", "resources"},
         )
         self.assertFalse(bot.intents.message_content)
         await bot.close()

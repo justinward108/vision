@@ -24,7 +24,8 @@ off-label uses), treatment, recovery tools/worksheets, finding relevant services
 or explaining Vision's features and privacy. Questions about 12-step fellowships,
 secular and faith-based recovery programs are explicitly on_topic, including AA,
 NA, SMART Recovery, Women for Sobriety (WFS), Sex and Love Addicts Anonymous (SLAA), Celebrate
-Recovery and Recovery Dharma. Questions about meetings, sponsors, steps,
+Recovery, Recovery Dharma, Al-Anon/Alateen, ACA/ACoA, CoDA, Overeaters Anonymous,
+Gamblers Anonymous and Crystal Meth Anonymous. Questions about meetings, sponsors, steps,
 traditions, spiritual or religious language within recovery, program participation
 and neutral comparisons are relevant. Educational questions about sex, love or
 relationship recovery in SLAA are relevant; do not mistake them for unrelated

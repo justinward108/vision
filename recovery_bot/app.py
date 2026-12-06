@@ -9,7 +9,7 @@ from discord import app_commands
 
 from .answers import AnswerService, AnswerUnavailable, split_answer
 from .budget import Budget, BudgetExceeded
-from .catalog import find_tools, tool_card
+from .catalog import PROGRAMS, find_tools, tool_card
 from .config import Settings
 from .exercises import ExerciseView, exercise_text
 from .faq import FAQS, current_entry, saved_answer
@@ -78,6 +78,7 @@ def register_commands(bot: RecoveryBot):
         await interaction.response.send_message(
             "**Vision**\n`/tools` browses 64 tools. `/tool` explains one. "
             "`/faq` lists saved answers that use no paid AI lookup. "
+            "`/steps` and `/traditions` link to program literature; `/just-for-today` finds daily readings. "
             "`/exercise` offers neutral, optional steps. `/worksheet` finds a form. "
             "`/ask` explains recovery programs (12-step, secular and faith-based), "
             "treatments and mental-health information. `/medication` "
@@ -99,7 +100,7 @@ def register_commands(bot: RecoveryBot):
         )
 
     @bot.tree.command(name="faq", description="Browse source-checked common answers without using paid AI")
-    async def faq_command(interaction: discord.Interaction, question: str = ""):
+    async def faq_command(interaction: discord.Interaction, question: str = "", page: int = 1):
         if question:
             answer = saved_answer(question)
             await interaction.response.send_message(
@@ -109,12 +110,57 @@ def register_commands(bot: RecoveryBot):
             return
         today = datetime.now(timezone.utc).date()
         questions = [entry["question"] for entry in FAQS if current_entry(entry, today)]
-        listing = "\n".join(f"• {question}" for question in questions)
+        pages = max(1, math.ceil(len(questions) / 12))
+        if not 1 <= page <= pages:
+            await interaction.response.send_message(f"Choose a page from 1 to {pages}.", ephemeral=True)
+            return
+        listing = "\n".join(f"• {question}" for question in questions[(page - 1) * 12:page * 12])
         await interaction.response.send_message(
-            "**Saved common answers**\n" + (listing or "No saved FAQ is currently within its review period.")
+            f"**Saved common answers · page {page}/{pages}**\n" + (listing or "No saved FAQ is currently within its review period.")
             + "\n\nUse `/faq question:` or ask one of these through `/ask`. Saved answers and tool definitions use no OpenAI calls or daily AI allowance.",
             ephemeral=True,
         )
+
+    async def program_autocomplete(interaction: discord.Interaction, current: str):
+        return [app_commands.Choice(name=p["name"][:100], value=p["name"])
+                for p in PROGRAMS if any(current.casefold() in v.casefold()
+                for v in [p["name"], *p["aliases"]])][:25]
+
+    async def program_resource(interaction, program, resource):
+        matches = [p for p in PROGRAMS if program.strip().casefold()
+                   in [v.casefold() for v in [p["name"], *p["aliases"]]]]
+        if len(matches) != 1:
+            await interaction.response.send_message("Choose a program from autocomplete. Use `/ask` for a fellowship not listed yet.", ephemeral=True)
+            return
+        chosen = matches[0]
+        if resource in {"steps", "traditions"} and not chosen["twelve_step"]:
+            await interaction.response.send_message(
+                f"**{chosen['name']}** is not cataloged as a Twelve-Step fellowship. Its own framework is available at {chosen['url']}. Use `/ask` to explain it.", ephemeral=True)
+            return
+        url = chosen.get(resource + "_url")
+        if url:
+            title = chosen.get("daily_title", "Official " + resource) if resource == "daily" else "Official " + resource
+            note = ("The publisher's page supplies the reading and controls its displayed date/time zone. This links to the reading; it does not copy it or claim it was fetched today."
+                    if resource == "daily" else "Open the official source for this fellowship's wording. Use `/ask` for a sourced explanation of a specific step or tradition.")
+            await interaction.response.send_message(f"**{chosen['name']} · {title}**\n{url}\n\n{note}\nNo paid AI lookup used.", ephemeral=True)
+        else:
+            await send_answer(bot, interaction,
+                f"For {chosen['name']} ({chosen['url']}), find the official {resource if resource != 'daily' else 'daily reading such as Just for Today'}. Link to its official source without reproducing full copyrighted text. Do not substitute another fellowship. Verify availability and access requirements; if none can be verified, say so. For daily readings verify the displayed date and timezone rather than assuming UTC means the publisher's today.", "information")
+
+    @bot.tree.command(name="steps", description="Get a program's official steps source")
+    @app_commands.autocomplete(program=program_autocomplete)
+    async def steps_command(interaction: discord.Interaction, program: str):
+        await program_resource(interaction, program, "steps")
+
+    @bot.tree.command(name="traditions", description="Get a program's official traditions source")
+    @app_commands.autocomplete(program=program_autocomplete)
+    async def traditions_command(interaction: discord.Interaction, program: str):
+        await program_resource(interaction, program, "traditions")
+
+    @bot.tree.command(name="just-for-today", description="Find a program's official daily reading")
+    @app_commands.autocomplete(program=program_autocomplete)
+    async def daily_command(interaction: discord.Interaction, program: str):
+        await program_resource(interaction, program, "daily")
 
     @bot.tree.command(name="tools", description="Browse or search the 64 tools by name")
     async def tools_command(interaction: discord.Interaction, search: str = "", page: int = 1):

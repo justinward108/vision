@@ -10,6 +10,9 @@ The tool catalog contains the 64 teaching-card tools from `Recovery_Meeting_Mega
 | --- | --- |
 | `/vision-help` | Commands, privacy information and configured request limits |
 | `/faq` | Browse source-checked common answers without paid AI calls |
+| `/steps program:` | Official program steps source; unsupported frameworks are explained |
+| `/traditions program:` | Official program traditions source |
+| `/just-for-today program:` | Official daily reading link, or researched availability lookup |
 | `/tools` | Browse by name or ID, with pagination |
 | `/tool` | Explain a selected tool and show its original resource |
 | `/exercise` | Optional neutral prompts with Begin, Next or skip, Back, Clarify, Pause, Resume and Stop |
@@ -20,7 +23,7 @@ The tool catalog contains the 64 teaching-card tools from `Recovery_Meeting_Mega
 
 Replies are ephemeral Discord messages. Exercises use the participant's own private notes. All 255 steps provide a plain-language explanation followed by a neutral question. Clarify gives additional help for that specific step without making an AI call. The application does not accept, interpret, complete or store worksheet answers. Controls expire after 15 minutes of inactivity. After a restart, users can start a new exercise.
 
-Common questions are answered directly from 26 source-checked FAQs and the 64 tool definitions, without OpenAI calls or daily AI allowance. `/faq` lists available questions; `/ask` also recognizes them. Matching uses complete questions and explicit aliases, so added personal context goes through the normal researched flow. FAQ entries include sources and review dates and expire after 90 days until reviewed again. These are source checks, not clinical approval. Personal questions and model-generated answers are never cached.
+Common questions are answered directly from 31 source-checked FAQs and the 64 tool definitions, without OpenAI calls or daily AI allowance. `/faq` lists available questions; `/ask` also recognizes them. Matching uses complete questions and explicit aliases, so added personal context goes through the normal researched flow. FAQ entries include sources and review dates and expire after 90 days until reviewed again. These are source checks, not clinical approval. Personal questions and model-generated answers are never cached.
 
 Other information questions call OpenAI Responses with web search. The default model is `gpt-6-luna`, with low reasoning effort. No paid fallback model is configured. The model can be changed through `OPENAI_MODEL`.
 
@@ -121,7 +124,7 @@ The service creates `/var/lib/vision` and restricts filesystem writes to it. Con
 
 ## Validation and launch status
 
-Forty-three local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, saved-answer matching and expiry, zero-call/quota behavior, private FAQ replies, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
+Forty-seven local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, saved-answer matching and expiry, zero-call/quota behavior, private FAQ replies, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
 
 Linux service startup, Discord server installation, model access and live clinical-answer quality still need acceptance testing. Before a public launch, review a sample of medication, off-label, resource, adversarial and crisis answers with a qualified reviewer and test in a private Discord server. Actual source content, clinical accuracy and local service availability cannot be established by mocked responses.
 
@@ -137,3 +140,9 @@ Exercise prompts for behavioral experiments, TIPP, paced breathing and progressi
 - [SMART Recovery toolbox](https://smartrecovery.org/toolbox)
 
 The guide's links are preserved in `data/tools.json`. Some are general resource pages. A complete live link audit has not been performed. `/worksheet` performs a fresh sourced lookup when called.
+
+## Fellowship literature commands
+
+Program autocomplete now includes AA, NA, SLAA, Al-Anon/Alateen, ACA/ACoA, CoDA, OA, Gamblers Anonymous and Crystal Meth Anonymous alongside the existing non-Twelve-Step programs. `/ask` handles specific fellowship questions. `/steps` and `/traditions` return verified official literature links, not a generic AA text substituted for every program. Where no direct resource is cataloged, the normal paid sourced lookup searches for it. Non-Twelve-Step entries explain that their own framework differs.
+
+`/just-for-today` links directly to AA Daily Reflections, NA daily meditations (Just for Today and A Spiritual Principle A Day), and ACA's daily meditation. Other selections use a sourced availability search and must report when no official reading can be verified. No full copyrighted readings are copied. Direct links do not fetch the reading or assert today's text/date. The publisher controls its page's date and timezone. Researched fallbacks use the existing AI allowance. Every reply remains ephemeral. `/faq page:` browses twelve saved questions at a time.
