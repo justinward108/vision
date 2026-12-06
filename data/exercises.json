@@ -94,7 +94,7 @@
     {
       "question": "What support and possible obstacles do you want to record?",
       "explanation": "Support and obstacles are separate parts of planning.",
-      "clarification": "Record only what you want to consider in your own notes."
+      "clarification": "Record only what you want to consider. You can leave out anything you prefer not to type."
     },
     {
       "question": "How will you decide when to review your plan?",
@@ -375,9 +375,9 @@
       "clarification": "The bot does not choose responses for your situation."
     },
     {
-      "question": "Which support contacts do you want to keep in your private notes?",
-      "explanation": "Contacts are people or services you choose to record privately.",
-      "clarification": "Keep names and contact details in your own notes."
+      "question": "Which support contacts do you want to list?",
+      "explanation": "Contacts are people or services you choose to list.",
+      "clarification": "You can use first names or initials. Phone numbers and other details are optional; Discord still processes what you type."
     },
     {
       "question": "Where will you keep your card?",
@@ -695,7 +695,7 @@
     {
       "question": "What backup and support options have you chosen?",
       "explanation": "Backups account for a first plan being unavailable.",
-      "clarification": "You choose any alternatives and support contacts privately."
+      "clarification": "You choose any alternatives and support contacts yourself."
     },
     {
       "question": "When would you like to review this plan?",
@@ -732,7 +732,7 @@
       "clarification": "You define the areas rather than adopting a required ideal."
     },
     {
-      "question": "How would you privately describe your satisfaction in each?",
+      "question": "How would you describe your satisfaction in each?",
       "explanation": "Describe or rate your own satisfaction within each area.",
       "clarification": "Keep the meaning of any rating personal and private."
     },
@@ -923,9 +923,9 @@
   ],
   "T42": [
     {
-      "question": "Which people or groups do you consider safe and reachable? Keep names in your private notes.",
+      "question": "Which people or groups do you consider safe and reachable?",
       "explanation": "A support map records connections you consider safe.",
-      "clarification": "Keep names and identifying details in your private notes."
+      "clarification": "You can use first names or initials. Identifying details are optional; Discord still processes what you type."
     },
     {
       "question": "How would you contact them?",
@@ -1027,7 +1027,7 @@
     },
     {
       "question": "When would you like to review again?",
-      "explanation": "Select a personally useful time to revisit your notes.",
+      "explanation": "Select a personally useful time to revisit your answers.",
       "clarification": "The review schedule remains your choice."
     }
   ],
@@ -1226,7 +1226,7 @@
       "clarification": "Urgent safety or medical issues should not be postponed through this tool."
     },
     {
-      "question": "What worry do you want to note privately?",
+      "question": "What worry do you want to note?",
       "explanation": "A private note captures the worry for later review.",
       "clarification": "Record only enough to recognize the topic later."
     },

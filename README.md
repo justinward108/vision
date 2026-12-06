@@ -15,7 +15,7 @@ The tool catalog contains the 64 teaching-card tools from `Recovery_Meeting_Mega
 | `/just-for-today program:` | Official daily reading link, or researched availability lookup |
 | `/tools` | Browse by name or ID, with pagination |
 | `/tool` | Explain a selected tool and show its original resource |
-| `/exercise` | Optional neutral prompts with Begin, Next or skip, Back, Clarify, Pause, Resume and Stop |
+| `/exercise` | Step-by-step walkthrough. Answer (type a response, shown back to you), Begin, Next/Skip, Back, Clarify (saved help or a typed question), My answers, Pause, Resume and Stop |
 | `/ask` | Cited recovery-program, mental-health and treatment information |
 | `/side-effects medicine: country:` | Current sourced common effects and serious warning information |
 | `/interactions medicines: country:` | Limited sourced interaction lookup for entered medicines/products |
@@ -25,9 +25,15 @@ The tool catalog contains the 64 teaching-card tools from `Recovery_Meeting_Mega
 | `/worksheet` | Search for the original worksheet or resource and check download/access requirements |
 | `/resources` | Search by city/region and country, prioritizing non-police crisis and peer services |
 
-Replies are ephemeral Discord messages. Exercises use the participant's own private notes. All 255 steps provide a plain-language explanation followed by a neutral question. Clarify gives additional help for that specific step without making an AI call. The application does not accept, interpret, complete or store worksheet answers. Controls expire after 15 minutes of inactivity. After a restart, users can start a new exercise.
+Replies are ephemeral Discord messages. All 255 steps provide a plain-language explanation followed by a neutral question.
 
-Common questions are answered directly from 36 source-checked FAQs and the 64 tool definitions, without OpenAI calls or daily AI allowance. `/faq` lists available questions; `/ask` also recognizes them. Matching uses complete questions and explicit aliases, so added personal context goes through the normal researched flow. FAQ entries include sources and review dates and expire after 90 days until reviewed again. These are source checks, not clinical approval. Personal questions and model-generated answers are never cached.
+**Typed answers.** The Answer button opens a Discord form (up to 1,000 characters per step). On the intro screen it asks, optionally, what the person wants to work on; that stays at the top of every step. Each answer is shown back in the exercise message, earlier answers appear underneath, and My answers, finishing, or Stop show everything written in full. This is so people can keep track of what they entered, including people who are tired, distressed or not sober. A blank submission clears that answer. Answers are held only in memory inside that one exercise's controls: never written to disk, logged, interpreted or sent to OpenAI. The bot drops them when the exercise stops, finishes, the controls expire or the bot restarts; the private message keeps showing the text until the person dismisses it or Discord clears it. Typed answers are checked locally with the same early crisis-language check as questions, and a match shows the safety message.
+
+**Clarify.** Clarify opens a form with an optional question box. Left blank, it shows the saved step-specific explanation with no AI call. With a question typed in, it shows the saved explanation and also sends the question, with the tool name and the step's own wording, through the normal sourced `/ask` flow (topic check, citations, daily limits). The participant's exercise answers are never included.
+
+Controls expire after 60 minutes of inactivity. After a restart, users can start a new exercise.
+
+Common questions are answered directly from 49 source-checked FAQs and the 64 tool definitions, without OpenAI calls or daily AI allowance. `/faq` lists available questions; `/ask` also recognizes them. Matching uses complete questions and explicit aliases, so added personal context goes through the normal researched flow. FAQ entries include sources and review dates and expire after 90 days until reviewed again. These are source checks, not clinical approval. Personal questions and model-generated answers are never cached.
 
 Other information questions call OpenAI Responses with web search. The default model is `gpt-6-luna`, with low reasoning effort. No paid fallback model is configured. The model can be changed through `OPENAI_MODEL`.
 
@@ -58,13 +64,17 @@ SMART Recovery coverage includes the four points, CBT/REBT foundations, motivati
 
 Rational Recovery is covered in historical context when asked or relevant, including SMART's origins and AVRT terminology. Historical claims must be sourced and attributed. Vision must not equate it with current SMART, infer active services from old pages, or treat historical claims as medical evidence. Saved introductory answers supplement the live sourced flow.
 
+## Schools of therapy in the FAQ
+
+`/faq` has a grouped block of saved, source-checked answers on schools of therapy: an overview of the main families (APA), CBT, REBT, DBT, ACT, a comparison of CBT/REBT/DBT/ACT, motivational interviewing, solution-focused brief therapy, behavior therapy, exposure therapy, psychodynamic therapy and psychoanalysis, humanistic therapy (person-centered, Gestalt, existential), family/systemic therapy and EMDR. Sources are the approach's own professional body where one was available (Albert Ellis Institute, Behavioral Tech, ACBS, MINT, BACP, AFT, EMDRIA) plus APA, NIMH and Cleveland Clinic. Answers describe approaches without ranking them or recommending one to a person. Where evidence ratings are disputed (EMDR), both the guideline and the published critique are cited. Other approaches, such as interpersonal therapy or schema therapy, still go through the researched `/ask` flow.
+
 ## Usage and privacy
 
 - The default limits are 100 AI questions per UTC day for the bot and 20 per person. The shared bot limit takes precedence, so these defaults allow 100 total daily questions across all users. Each question reserves one slot atomically in SQLite before topic classification. Failures use a slot and do not trigger automatic retries. Increase the shared limit explicitly if you want a larger overall allowance.
 - Questions without a saved answer first make a short, search-free topic-classification call using Luna. Relevant questions then make a separate sourced-answer call. Off-topic or unclear questions do not perform a web search. Each sourced-answer call permits at most two web-search tool calls and 1,800 output tokens. Web search incurs its own API charges in addition to model tokens. Request caps are not a guaranteed dollar spending limit or an account-wide billing cap.
-- Setting either request limit to zero disables paid answers. The library and exercises continue to work.
+- Setting either request limit to zero disables paid answers. The library, exercises and saved Clarify text continue to work.
 - The SQLite file stores dates, counts, off-topic event/cooldown timestamps and keyed hashes of Discord user IDs. It stores no questions, answers, names or exercise content. Records older than seven days are removed when the next request is reserved. Preserve this file when migrating to retain counters.
-- Saved answers, tool browsing and exercises do not send questions to OpenAI. Paid lookup questions are sent to OpenAI and may produce web-search queries. `store=false` is set, but this does not override the provider's abuse-monitoring or retention policies. Discord also processes interactions and private replies. Omit identifying details from questions.
+- Saved answers, tool browsing and exercise answers are not sent to OpenAI. A question typed into an exercise's Clarify box is sent, like `/ask`. Paid lookup questions are sent to OpenAI and may produce web-search queries. `store=false` is set, but this does not override the provider's abuse-monitoring or retention policies. Discord also processes interactions and private replies. Omit identifying details from questions.
 - Only slash commands and their buttons are handled. The bot does not read ordinary server chat. It does not contact moderators, clinicians or emergency services on a user's behalf.
 
 ## Topic scope and repeated off-topic requests

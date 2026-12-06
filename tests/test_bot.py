@@ -14,9 +14,9 @@ from recovery_bot.app import RecoveryBot, send_answer
 from recovery_bot.budget import Budget, BudgetExceeded, TopicCooldown
 from recovery_bot.catalog import BY_ID, EXERCISES, PROGRAMS, TOOLS, find_tools, tool_card
 from recovery_bot.config import Settings
-from recovery_bot.exercises import ExerciseView, clarification_text, exercise_text
+from recovery_bot.exercises import ANSWER_LIMIT, FOCUS, AnswerModal, ClarifyModal, ExerciseView, clarification_text, exercise_text, full_recap_chunks
 from recovery_bot.faq import FAQS, current_entry, normalize_question, saved_answer
-from recovery_bot.policy import SYSTEM_PROMPT, TOPIC_PROMPT, possible_emergency
+from recovery_bot.policy import EMERGENCY_MESSAGE, SYSTEM_PROMPT, TOPIC_PROMPT, possible_emergency
 
 
 def cited_fixture(url="https://www.fda.gov/drugs"):
@@ -165,6 +165,16 @@ class SavedAnswerTests(unittest.TestCase):
                 self.assertIn(aliases.get(normalized), {None, entry["id"]})
                 aliases[normalized] = entry["id"]
                 self.assertIn(entry["answer"], saved_answer(alias, today=self.today))
+
+    def test_therapy_schools_have_saved_answers(self):
+        for question in ["What is CBT?", "What is REBT?", "What is DBT?", "What is ACT?",
+                         "What is motivational interviewing?", "What is SFBT?", "What is psychodynamic therapy?",
+                         "What is person-centered therapy?", "What is gestalt therapy?", "What is family therapy?",
+                         "What is EMDR?", "What is exposure therapy?", "What is behavior therapy?",
+                         "What types of therapy are there?", "What is the difference between CBT and DBT?"]:
+            answer = saved_answer(question, today=self.today)
+            self.assertIsNotNone(answer, question)
+            self.assertLess(len(answer), 2000, question)
 
     def test_matching_requires_the_whole_question_and_never_uses_personal_context(self):
         self.assertIn("Women for Sobriety", saved_answer("  WHAT IS WFS???  ", today=self.today))
@@ -360,14 +370,137 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(view.step, 0)
         self.assertEqual(interaction.response.edit_message.call_args.kwargs["view"].step, 1)
 
-    async def test_clarify_button_gives_step_specific_private_help_without_ai(self):
+    async def test_clarify_opens_a_question_box_and_blank_gives_saved_help_without_ai(self):
         view = ExerciseView(100, "T19", 0)
         interaction = AsyncMock()
         await view.clarify.callback(interaction)
-        interaction.response.send_message.assert_awaited_once_with(
-            clarification_text("T19", 0), ephemeral=True,
-        )
+        modal = interaction.response.send_modal.call_args.args[0]
+        self.assertIsInstance(modal, ClarifyModal)
+        submit = AsyncMock()
+        submit.client.answers.answer = AsyncMock()
+        await modal.on_submit(submit)
+        submit.response.send_message.assert_awaited_once_with(clarification_text("T19", 0), ephemeral=True)
+        submit.client.answers.answer.assert_not_awaited()
         self.assertNotEqual(clarification_text("T19", 0), clarification_text("T19", 1))
+
+    async def test_typed_clarify_question_gets_a_sourced_answer_without_exercise_answers(self):
+        view = ExerciseView(100, "T21", 0, {0: "PRIVATE ANSWER TEXT", FOCUS: "PRIVATE FOCUS"})
+        modal = ClarifyModal(view)
+        modal.question._value = "What counts as a situation?"
+        submit = AsyncMock()
+        submit.client.answers.answer = AsyncMock(return_value="Sourced explanation [x](https://www.nimh.nih.gov/a)")
+        await modal.on_submit(submit)
+        preface = submit.response.send_message.call_args.args[0]
+        self.assertIn(clarification_text("T21", 0), preface)
+        sent = submit.client.answers.answer.call_args.args[1]
+        self.assertIn("What counts as a situation?", sent)
+        self.assertIn(EXERCISES["T21"][0]["question"], sent)
+        self.assertNotIn("PRIVATE", sent)
+        self.assertLessEqual(len(sent), 1500)
+        self.assertIn("Sourced explanation", submit.followup.send.call_args.kwargs["embed"].description)
+
+    async def test_typed_answers_are_shown_back_and_carried_between_steps(self):
+        view = ExerciseView(100, "T21", 0)
+        interaction = AsyncMock()
+        await view.answer.callback(interaction)
+        modal = interaction.response.send_modal.call_args.args[0]
+        self.assertIsInstance(modal, AnswerModal)
+        modal.answer._value = "Missed the bus and was late to group"
+        submit = AsyncMock()
+        await modal.on_submit(submit)
+        kwargs = submit.response.edit_message.call_args.kwargs
+        self.assertIn("Missed the bus and was late to group", kwargs["content"])
+        self.assertIn("Your answer", kwargs["content"])
+        shown = kwargs["view"]
+        self.assertEqual(shown.answers, {0: "Missed the bus and was late to group"})
+        self.assertEqual(shown.advance.label, "Next")
+        self.assertEqual(shown.answer.label, "Edit answer")
+        self.assertEqual(view.answers, {})  # The earlier view is not mutated.
+        step_two = AsyncMock()
+        await shown.advance.callback(step_two)
+        kwargs = step_two.response.edit_message.call_args.kwargs
+        self.assertEqual(kwargs["view"].step, 1)
+        self.assertEqual(kwargs["view"].answer.label, "Answer")
+        self.assertIn("Missed the bus", kwargs["embeds"][0].fields[0].value)
+        back = AsyncMock()
+        await kwargs["view"].back.callback(back)
+        self.assertIn("Missed the bus", back.response.edit_message.call_args.kwargs["content"])
+
+    async def test_blank_answer_clears_and_focus_is_shown_on_every_step(self):
+        view = ExerciseView(100, "T21", -1)
+        modal = AnswerModal(view)
+        modal.answer._value = "Arguments with my roommate"
+        submit = AsyncMock()
+        await modal.on_submit(submit)
+        intro = submit.response.edit_message.call_args.kwargs["view"]
+        self.assertIn("Arguments with my roommate", exercise_text("T21", 3, intro.answers))
+        modal = AnswerModal(ExerciseView(100, "T21", 0, {0: "old", FOCUS: "x"}))
+        modal.answer._value = "   "
+        submit = AsyncMock()
+        await modal.on_submit(submit)
+        self.assertEqual(submit.response.edit_message.call_args.kwargs["view"].answers, {FOCUS: "x"})
+
+    async def test_finishing_stopping_and_my_answers_show_everything_written(self):
+        long = "word " * 199
+        answers = {step: f"answer {step} " + long for step in range(len(EXERCISES["T37"]))}
+        answers[FOCUS] = "focus text"
+        view = ExerciseView(100, "T37", len(EXERCISES["T37"]) - 1, answers)
+        end = AsyncMock()
+        await view.advance.callback(end)
+        sent = end.response.edit_message.call_args.kwargs["content"] + "".join(
+            call.args[0] for call in end.followup.send.call_args_list)
+        for step in range(len(EXERCISES["T37"])):
+            self.assertIn(f"answer {step} " + long.strip(), sent.replace("> ", ""))
+        self.assertIn("focus text", sent)
+        for call in end.followup.send.call_args_list:
+            self.assertLessEqual(len(call.args[0]), 2000)
+            self.assertTrue(call.kwargs["ephemeral"])
+        stop = AsyncMock()
+        await ExerciseView(100, "T37", 2, answers).stop_exercise.callback(stop)
+        stopped = stop.response.edit_message.call_args.kwargs["content"] + "".join(
+            call.args[0] for call in stop.followup.send.call_args_list)
+        self.assertIn("answer 7", stopped)
+        self.assertIsNone(stop.response.edit_message.call_args.kwargs["view"])
+        mine = AsyncMock()
+        await ExerciseView(100, "T37", 2, answers).show_answers.callback(mine)
+        self.assertTrue(mine.response.send_message.call_args.kwargs["ephemeral"])
+
+    async def test_pause_and_resume_keep_answers(self):
+        view = ExerciseView(100, "T21", 2, {0: "first", 1: "second"})
+        pause = AsyncMock()
+        await view.pause.callback(pause)
+        resume_view = pause.response.edit_message.call_args.kwargs["view"]
+        self.assertIn("first", pause.response.edit_message.call_args.kwargs["embeds"][0].fields[0].value)
+        resume = AsyncMock()
+        await resume_view.resume.callback(resume)
+        resumed = resume.response.edit_message.call_args.kwargs["view"]
+        self.assertEqual((resumed.step, resumed.answers), (2, {0: "first", 1: "second"}))
+
+    async def test_maximum_length_answers_fit_discord_limits_for_every_tool(self):
+        for tool in TOOLS:
+            prompts = EXERCISES[tool["id"]]
+            answers = {step: "x" * ANSWER_LIMIT for step in range(len(prompts))}
+            answers[FOCUS] = "y" * ANSWER_LIMIT
+            view = ExerciseView(100, tool["id"], 0, answers)
+            for step in range(-1, len(prompts) + 1):
+                parts = view.message_parts(step, answers)
+                self.assertLessEqual(len(parts["content"]), 2000, (tool["id"], step))
+                embed_chars = sum(len(e.title or "") + sum(len(f.name) + len(f.value) for f in e.fields)
+                                  + len(e.footer.text or "") for e in parts["embeds"])
+                self.assertLessEqual(embed_chars, 6000, (tool["id"], step))
+                for embed in parts["embeds"]:
+                    for field in embed.fields:
+                        self.assertLessEqual(len(field.value), 1024)
+                        self.assertLessEqual(len(field.name), 256)
+            for chunk in full_recap_chunks(tool["id"], answers):
+                self.assertLessEqual(len(chunk), 2000)
+
+    async def test_crisis_language_typed_into_an_answer_shows_the_safety_message(self):
+        modal = AnswerModal(ExerciseView(100, "T21", 0))
+        modal.answer._value = "I want to kill myself"
+        submit = AsyncMock()
+        await modal.on_submit(submit)
+        submit.followup.send.assert_awaited_once_with(EMERGENCY_MESSAGE, ephemeral=True)
 
     async def test_new_default_daily_allowances_are_100_shared_and_20_per_person(self):
         settings = Settings(discord_token="fake")

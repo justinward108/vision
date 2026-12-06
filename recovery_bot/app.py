@@ -46,11 +46,16 @@ class RecoveryBot(discord.Client):
         await super().close()
 
 
-async def send_answer(bot: RecoveryBot, interaction: discord.Interaction, question: str, kind: str):
+async def send_answer(bot: RecoveryBot, interaction: discord.Interaction, question: str, kind: str, preface: str | None = None):
     if possible_emergency(question):
         await interaction.response.send_message(EMERGENCY_MESSAGE, ephemeral=True)
         return
-    await interaction.response.defer(ephemeral=True, thinking=True)
+    if preface:
+        # Show saved text immediately (for example, an exercise step's clarification),
+        # then follow with the sourced answer.
+        await interaction.response.send_message(preface, ephemeral=True, allowed_mentions=discord.AllowedMentions.none())
+    else:
+        await interaction.response.defer(ephemeral=True, thinking=True)
     try:
         answer = await bot.answers.answer(interaction.user.id, question, kind)
         chunks = split_answer(answer)
@@ -78,9 +83,9 @@ def register_commands(bot: RecoveryBot):
     async def help_command(interaction: discord.Interaction):
         await interaction.response.send_message(
             "**Vision**\n`/tools` browses 64 tools. `/tool` explains one. "
-            "`/faq` lists saved answers that use no paid AI lookup. "
+            "`/faq` lists saved answers that use no paid AI lookup, including CBT, REBT, DBT, ACT and other schools of therapy. "
             "`/steps` and `/traditions` link to program literature; `/just-for-today` finds daily readings. "
-            "`/exercise` offers neutral, optional steps. `/worksheet` finds a form. "
+            "`/exercise` walks through a tool step by step: type your answers and Vision shows them back to you. `/worksheet` finds a form. "
             "`/skills approach:REBT` browses coping skills; `/skill` explains a named skill. "
             "`/side-effects` and `/interactions` research medicines. "
             "`/ask` explains recovery programs (12-step, secular and faith-based), "
@@ -91,14 +96,16 @@ def register_commands(bot: RecoveryBot):
             "`/medication`, `/worksheet` and `/resources` go to OpenAI and may lead "
             "to web searches. Omit identifying details. The bot stores usage counts, "
             "not question text or exercise answers. Discord and OpenAI have their "
-            "own data policies. Exercises use your own private notes.\n\n"
+            "own data policies. Exercise answers are shown back to you in the private "
+            "exercise message and kept in memory only while it is open; they are never "
+            "saved or sent to OpenAI. A question typed into Clarify is sent to OpenAI.\n\n"
             "This is general information. It cannot monitor safety or dispatch help. "
             "In immediate medical danger, seek urgent medical care.\n\n"
             f"AI limits are {bot.settings.daily_limit} questions per UTC day for this bot "
             f"and {bot.settings.user_daily_limit} per person. "
             f"{bot.settings.off_topic_threshold} off-topic questions within {bot.settings.off_topic_window_minutes} minutes "
             f"pause AI questions for {bot.settings.off_topic_cooldown_minutes} minutes. "
-            "Tools and exercises do not use AI.",
+            "Tools and exercise steps do not use AI; only questions typed into Clarify do.",
             ephemeral=True,
         )
 
@@ -186,7 +193,7 @@ def register_commands(bot: RecoveryBot):
             return
         await interaction.response.send_message(tool_card(matches[0]), ephemeral=True)
 
-    @bot.tree.command(name="exercise", description="Walk through a chosen tool with your own private notes")
+    @bot.tree.command(name="exercise", description="Walk through a chosen tool step by step, with your answers shown back to you")
     @app_commands.autocomplete(tool=autocomplete)
     async def exercise_command(interaction: discord.Interaction, tool: str):
         matches = find_tools(tool)

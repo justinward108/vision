@@ -159,6 +159,53 @@
     "review_after_days": 90
   },
   {
+    "id": "therapy-types",
+    "question": "What types of therapy are there?",
+    "aliases": [
+      "what types of therapy are there",
+      "what are the different types of therapy",
+      "what kinds of therapy are there",
+      "what schools of therapy are there",
+      "what are the different schools of therapy",
+      "what are the schools of psychotherapy",
+      "what are the main approaches to psychotherapy",
+      "what types of psychotherapy are there"
+    ],
+    "answer": "The American Psychological Association groups psychotherapy into broad families: psychodynamic (including psychoanalysis), behavioral, cognitive (Albert Ellis's REBT and Aaron Beck's cognitive therapy), humanistic (client-centered, Gestalt and existential), and integrative or holistic therapy, which combines elements of several. CBT addresses both thoughts and behaviors. Later approaches such as DBT and ACT add acceptance strategies to behavior-change methods. Motivational interviewing is a collaborative conversation style for strengthening motivation, solution-focused brief therapy is a short-term, goal-focused approach, and family or systemic therapy looks at relationships within a group. EMDR is a structured therapy used for PTSD. Each has its own saved answer in `/faq`. This is a description of the approaches, not a ranking or a recommendation for any person.",
+    "sources": [
+      {
+        "title": "APA: Different approaches to psychotherapy",
+        "url": "https://www.apa.org/topics/psychotherapy/approaches"
+      },
+      {
+        "title": "Behavioral Tech: What is DBT?",
+        "url": "https://behavioraltech.org/dialectical-behavior-therapy-dbt/"
+      },
+      {
+        "title": "ACBS: The six core processes of ACT",
+        "url": "https://contextualscience.org/the_six_core_processes_of_act"
+      },
+      {
+        "title": "MINT: Understanding MI",
+        "url": "https://motivationalinterviewing.org/understanding-motivational-interviewing"
+      },
+      {
+        "title": "BACP: Solution-focused brief therapy",
+        "url": "https://bacp.co.uk/about-therapy/types-of-therapy/solution-focused-brief-therapy"
+      },
+      {
+        "title": "BACP: Systemic therapy",
+        "url": "https://bacp.co.uk/about-therapy/types-of-therapy/systemic-therapy"
+      },
+      {
+        "title": "APA: What is EMDR therapy?",
+        "url": "https://www.apa.org/topics/psychotherapy/emdr-therapy-ptsd"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
     "id": "cbt",
     "question": "What is CBT?",
     "aliases": [
@@ -174,6 +221,282 @@
       }
     ],
     "reviewed_on": "2026-12-05",
+    "review_after_days": 90
+  },
+  {
+    "id": "rebt",
+    "question": "What is REBT?",
+    "aliases": [
+      "what is rebt",
+      "what is rational emotive behavior therapy",
+      "what is rational emotive behaviour therapy",
+      "what is rational emotive therapy",
+      "what is ret"
+    ],
+    "answer": "Rational Emotive Behavior Therapy (REBT) was developed by psychologist Albert Ellis in 1955; the Albert Ellis Institute describes it as the pioneering form of cognitive behavior therapy. It holds that people's attitudes, expectations and personal rules about events, rather than the events alone, drive much emotional distress. A therapist helps identify those beliefs and uses \"disputing\" to examine them and reshape them into more realistic, helpful ones. REBT was the first CBT to emphasize the ABC model (activating event, belief, consequence), and SMART Recovery draws on REBT and CBT. Vision's ABC tool (T19) explains that model step by step.",
+    "sources": [
+      {
+        "title": "Albert Ellis Institute: Rational Emotive Behavior Therapy",
+        "url": "https://albertellis.org/rebt-cbt-therapy/"
+      },
+      {
+        "title": "Psychwire: Understanding REBT (interview with Albert Ellis Institute directors)",
+        "url": "https://psychwire.com/ask/topics/83lt4s/understanding-rational-emotive-behavior-therapy"
+      },
+      {
+        "title": "SMART Recovery: What is SMART Recovery?",
+        "url": "https://smartrecovery.org/what-is-smart-recovery"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "dbt",
+    "question": "What is DBT?",
+    "aliases": [
+      "what is dbt",
+      "what is dialectical behavior therapy",
+      "what is dialectical behaviour therapy",
+      "what is dbt therapy"
+    ],
+    "answer": "Dialectical Behavior Therapy (DBT), developed by psychologist Marsha Linehan, is a behavioral treatment that adds acceptance strategies such as validation to the change strategies of CBT. \"Dialectical\" refers to balancing opposites, especially acceptance and change. Standard outpatient DBT has four parts: individual therapy, skills training, between-session phone coaching, and a consultation team for the therapists. Skills training covers four modules: mindfulness, distress tolerance, interpersonal effectiveness and emotion regulation. Practicing a single DBT skill on your own, such as Vision's DEAR MAN walkthrough, is not the same as the full treatment.",
+    "sources": [
+      {
+        "title": "Behavioral Tech: What is DBT?",
+        "url": "https://behavioraltech.org/dialectical-behavior-therapy-dbt/"
+      },
+      {
+        "title": "Cleveland Clinic: Dialectical Behavior Therapy",
+        "url": "https://my.clevelandclinic.org/health/treatments/22838-dialectical-behavior-therapy-dbt"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "act",
+    "question": "What is ACT?",
+    "aliases": [
+      "what is act",
+      "what is acceptance and commitment therapy",
+      "what is act therapy"
+    ],
+    "answer": "Acceptance and Commitment Therapy (ACT) aims to increase psychological flexibility: being more fully in contact with the present moment, and changing or continuing a behavior when that serves what a person values. The Association for Contextual Behavioral Science describes six core processes: acceptance, cognitive defusion, contact with the present moment, self as context, values, and committed action. Instead of mainly trying to change how often a thought occurs, ACT works on how a person relates to thoughts and feelings, then links that to values-based action and goals.",
+    "sources": [
+      {
+        "title": "ACBS: The six core processes of ACT",
+        "url": "https://contextualscience.org/the_six_core_processes_of_act"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "therapy-differences",
+    "question": "What is the difference between CBT, REBT, DBT and ACT?",
+    "aliases": [
+      "what is the difference between cbt, rebt, dbt and act",
+      "how are cbt, rebt, dbt and act different",
+      "cbt vs rebt vs dbt vs act",
+      "what is the difference between cbt and dbt",
+      "what is the difference between cbt and rebt",
+      "what is the difference between cbt and act",
+      "what is the difference between rebt and cbt",
+      "cbt vs dbt"
+    ],
+    "answer": "All four come out of cognitive and behavioral psychology but emphasize different things. CBT focuses on noticing automatic thoughts, questioning them, and seeing how they affect feelings and behavior. REBT, Albert Ellis's earlier form of CBT, targets rigid attitudes and personal rules about events and uses \"disputing\" to reshape them. DBT keeps CBT's change strategies and adds acceptance and validation, taught through four skills modules. ACT puts less weight on changing what a thought says and more on changing how a person relates to it, in service of chosen values. These are differences in emphasis, not a ranking; which fits a person is a question for a clinician.",
+    "sources": [
+      {
+        "title": "NIMH Psychotherapies",
+        "url": "https://www.nimh.nih.gov/health/topics/psychotherapies"
+      },
+      {
+        "title": "Albert Ellis Institute: Rational Emotive Behavior Therapy",
+        "url": "https://albertellis.org/rebt-cbt-therapy/"
+      },
+      {
+        "title": "Behavioral Tech: What is DBT?",
+        "url": "https://behavioraltech.org/dialectical-behavior-therapy-dbt/"
+      },
+      {
+        "title": "ACBS: The six core processes of ACT",
+        "url": "https://contextualscience.org/the_six_core_processes_of_act"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "motivational-interviewing",
+    "question": "What is motivational interviewing?",
+    "aliases": [
+      "what is motivational interviewing",
+      "what is mi",
+      "what is motivational interviewing therapy"
+    ],
+    "answer": "Motivational interviewing (MI) is a collaborative, goal-oriented style of conversation that pays close attention to the language of change. Developed by William Miller and Stephen Rollnick, it aims to strengthen a person's own motivation for a change they are considering, especially when they feel ambivalent, rather than persuading them. Its core skills are known as OARS: open questions, affirmations, reflections and summarizing. MINT notes it has been applied in settings such as health, corrections, human services and education, including with substance use.",
+    "sources": [
+      {
+        "title": "Motivational Interviewing Network of Trainers: Understanding MI",
+        "url": "https://motivationalinterviewing.org/understanding-motivational-interviewing"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "sfbt",
+    "question": "What is solution-focused brief therapy?",
+    "aliases": [
+      "what is solution-focused brief therapy",
+      "what is solution focused brief therapy",
+      "what is sfbt",
+      "what is solution-focused therapy",
+      "what is solution focused therapy"
+    ],
+    "answer": "Solution-focused brief therapy (SFBT) is a short-term approach that looks toward the future and a person's strengths and goals, exploring the past only as far as needed. It grew out of family therapy in the 1980s through Steve de Shazer and Insoo Kim Berg. Common techniques include the \"miracle question\" (imagining life once the concern is resolved) and \"exception questions\" (times when things were different). The British Association for Counselling and Psychotherapy says it usually runs about five to eight sessions and can also be part of longer-term therapy.",
+    "sources": [
+      {
+        "title": "BACP: Solution-focused brief therapy",
+        "url": "https://bacp.co.uk/about-therapy/types-of-therapy/solution-focused-brief-therapy"
+      },
+      {
+        "title": "Hazelden Betty Ford: Solution-focused brief therapy",
+        "url": "https://hazeldenbettyford.org/articles/solution-focused-brief-therapy"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "behavior-therapy",
+    "question": "What is behavior therapy?",
+    "aliases": [
+      "what is behavior therapy",
+      "what is behaviour therapy",
+      "what is behavioral therapy",
+      "what is behavioural therapy"
+    ],
+    "answer": "Behavior therapy focuses on how learning shapes behavior. It draws on classical conditioning, in which responses become linked to cues, and operant conditioning, in which behavior is shaped by its consequences. Desensitization, which gradually and repeatedly exposes a person to something they fear, is one application. Cognitive behavioral therapy developed later from this tradition and addresses thoughts as well as behaviors.",
+    "sources": [
+      {
+        "title": "APA: Different approaches to psychotherapy",
+        "url": "https://www.apa.org/topics/psychotherapy/approaches"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "exposure-therapy",
+    "question": "What is exposure therapy?",
+    "aliases": [
+      "what is exposure therapy",
+      "what is exposure-based therapy"
+    ],
+    "answer": "Exposure therapy is a type of CBT used for anxiety disorders. A person gradually and safely faces the things they fear until the fear lessens over time. Vision can explain the idea but does not coach exposure exercises; a clinician can discuss whether and how it fits a person's situation.",
+    "sources": [
+      {
+        "title": "NIMH Psychotherapies",
+        "url": "https://www.nimh.nih.gov/health/topics/psychotherapies"
+      },
+      {
+        "title": "APA: Different approaches to psychotherapy",
+        "url": "https://www.apa.org/topics/psychotherapy/approaches"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "psychodynamic",
+    "question": "What is psychodynamic therapy?",
+    "aliases": [
+      "what is psychodynamic therapy",
+      "what is psychodynamic psychotherapy",
+      "what is psychoanalysis",
+      "what is psychoanalytic therapy",
+      "what is psychoanalytic psychotherapy"
+    ],
+    "answer": "Psychodynamic therapies, including psychoanalysis, aim to change problematic feelings, thoughts and behaviors by uncovering their unconscious meanings and motivations. Therapist and client work closely together, and the client learns about themselves partly by examining how they relate within the therapy relationship. The approach began with Sigmund Freud but has been extended and modified considerably since his early work.",
+    "sources": [
+      {
+        "title": "APA: Different approaches to psychotherapy",
+        "url": "https://www.apa.org/topics/psychotherapy/approaches"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "humanistic",
+    "question": "What is humanistic therapy?",
+    "aliases": [
+      "what is humanistic therapy",
+      "what is person-centered therapy",
+      "what is person centered therapy",
+      "what is person-centred therapy",
+      "what is client-centered therapy",
+      "what is client centered therapy",
+      "what is gestalt therapy",
+      "what is existential therapy"
+    ],
+    "answer": "Humanistic therapy emphasizes people's capacity for choice and personal growth, with concern and respect for others. The APA describes three influential types. Client-centered (person-centered) therapy treats the client, not the therapist, as the authority on their own inner experience; the therapist supports change through care and interest. Gestalt therapy stresses present-moment awareness, wholeness and taking responsibility for oneself. Existential therapy focuses on free will, self-determination and the search for meaning.",
+    "sources": [
+      {
+        "title": "APA: Different approaches to psychotherapy",
+        "url": "https://www.apa.org/topics/psychotherapy/approaches"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "systemic-therapy",
+    "question": "What is family or systemic therapy?",
+    "aliases": [
+      "what is family or systemic therapy",
+      "what is family therapy",
+      "what is systemic therapy",
+      "what is systemic family therapy",
+      "what is family systems therapy"
+    ],
+    "answer": "Family and systemic therapy focuses on relationships and interactions within a group, such as a family, couple, friends or colleagues, rather than only on one person's thoughts and feelings. A family and systemic psychotherapist may offer individual, couple, family or group sessions. It is a professional therapy, which is different from peer-support groups for families such as Al-Anon or SMART Recovery Family & Friends.",
+    "sources": [
+      {
+        "title": "BACP: Systemic therapy",
+        "url": "https://bacp.co.uk/about-therapy/types-of-therapy/systemic-therapy"
+      },
+      {
+        "title": "Association for Family Therapy and Systemic Practice: What is family therapy?",
+        "url": "https://www.aft.org.uk/page/whatisfamilytherapy"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "emdr",
+    "question": "What is EMDR?",
+    "aliases": [
+      "what is emdr",
+      "what is emdr therapy",
+      "what is eye movement desensitization and reprocessing",
+      "what is eye movement desensitisation and reprocessing"
+    ],
+    "answer": "Eye movement desensitization and reprocessing (EMDR) is a structured psychotherapy, developed by psychologist Francine Shapiro in the late 1980s, used to help people with PTSD resolve upsetting memories. How it works, and whether the eye movements are necessary, is still debated. The APA's 2025 PTSD guideline lists EMDR as a second-line treatment, behind cognitive processing therapy, prolonged exposure and trauma-focused CBT. The EMDR International Association has published a critique arguing that this rating underrates EMDR. The evidence is contested; a clinician can discuss it for an individual situation.",
+    "sources": [
+      {
+        "title": "APA: What is EMDR therapy?",
+        "url": "https://www.apa.org/topics/psychotherapy/emdr-therapy-ptsd"
+      },
+      {
+        "title": "EMDRIA: Critique of the 2025 APA PTSD guideline",
+        "url": "https://www.emdria.org/resource/a-critique-of-the-2025-american-psychological-association-clinical-practice-guideline-for-the-treatment-of-posttraumatic-stress-disorder-in-adults-underrating-emdr-effectiveness-journal-of-emdr-prac/"
+      }
+    ],
+    "reviewed_on": "2026-12-06",
     "review_after_days": 90
   },
   {
@@ -204,14 +527,14 @@
       "does clarify use ai",
       "are vision's tool walkthroughs free"
     ],
-    "answer": "Vision's tool library, walkthrough steps and step-specific Clarify responses use text shipped with the application. They make no OpenAI or web-search calls and do not use the daily AI-question allowance. The server hosting Vision still has its ordinary operating costs.",
+    "answer": "Vision's tool library, walkthrough steps, typed exercise answers and the saved Clarify explanation for each step use text shipped with the application. They make no OpenAI or web-search calls and do not use the daily AI-question allowance. If you type a question into Clarify, that question is sent for a sourced answer and counts toward the daily AI limit. The server hosting Vision still has its ordinary operating costs.",
     "sources": [
       {
         "title": "Vision documentation",
         "url": "https://github.com/justinward108/vision#readme"
       }
     ],
-    "reviewed_on": "2026-12-05",
+    "reviewed_on": "2026-12-06",
     "review_after_days": 90
   },
   {
@@ -223,14 +546,14 @@
       "are my questions private",
       "are my answers ephemeral"
     ],
-    "answer": "Vision uses ephemeral Discord replies, visible to the person who invoked the slash command. Questions requiring researched answers are sent to OpenAI and can lead to web searches. Discord and OpenAI process those interactions under their own policies. Vision stores usage counters and cooldown information, not personal question text or worksheet answers.",
+    "answer": "Vision uses ephemeral Discord replies, visible to the person who invoked the slash command. Questions requiring researched answers, including questions typed into an exercise's Clarify box, are sent to OpenAI and can lead to web searches. Discord and OpenAI process those interactions under their own policies. Exercise answers are shown back to you in the private exercise message and held in the bot's memory only while that exercise is open; they are never written to disk or sent to OpenAI. Vision stores usage counters and cooldown information, not personal question text or worksheet answers.",
     "sources": [
       {
         "title": "Vision privacy and usage documentation",
         "url": "https://github.com/justinward108/vision#usage-and-privacy"
       }
     ],
-    "reviewed_on": "2026-12-05",
+    "reviewed_on": "2026-12-06",
     "review_after_days": 90
   },
   {
