@@ -41,7 +41,7 @@ class ProgramCommands(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(self.temp.cleanup)
         self.bot = RecoveryBot(Settings(discord_token="test", state_path=Path(self.temp.name) / "usage.db"))
         self.addAsyncCleanup(self.bot.close)
-        self.interaction = SimpleNamespace(response=SimpleNamespace(send_message=AsyncMock()))
+        self.interaction = SimpleNamespace(user=SimpleNamespace(id=123), response=SimpleNamespace(send_message=AsyncMock()))
 
     async def test_direct_resources_are_private_and_do_not_research(self):
         for command, program, url in [

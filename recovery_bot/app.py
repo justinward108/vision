@@ -13,6 +13,7 @@ from .catalog import PROGRAMS, find_tools, tool_card
 from .config import Settings
 from .exercises import ExerciseView, exercise_text
 from .faq import FAQS, current_entry, saved_answer
+from .pagination import FAQPages, faq_page
 from .policy import EMERGENCY_MESSAGE, possible_emergency
 
 
@@ -116,10 +117,9 @@ def register_commands(bot: RecoveryBot):
         if not 1 <= page <= pages:
             await interaction.response.send_message(f"Choose a page from 1 to {pages}.", ephemeral=True)
             return
-        listing = "\n".join(f"• {question}" for question in questions[(page - 1) * 12:page * 12])
         await interaction.response.send_message(
-            f"**Saved common answers · page {page}/{pages}**\n" + (listing or "No saved FAQ is currently within its review period.")
-            + "\n\nUse `/faq question:` or ask one of these through `/ask`. Saved answers and tool definitions use no OpenAI calls or daily AI allowance.",
+            faq_page(questions, page),
+            view=FAQPages(interaction.user.id, questions, page),
             ephemeral=True,
         )
 
