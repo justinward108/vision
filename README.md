@@ -9,20 +9,22 @@ The tool catalog contains the 64 teaching-card tools from `Recovery_Meeting_Mega
 | Command | Behavior |
 | --- | --- |
 | `/vision-help` | Commands, privacy information and configured request limits |
-| `/faq` | Browse source-checked common answers without paid AI calls |
+| `/faq` | Browse saved answers in pages; choose a question to read its answer |
 | `/steps program:` | Official program steps source; unsupported frameworks are explained |
 | `/traditions program:` | Official program traditions source |
 | `/just-for-today program:` | Official daily reading link, or researched availability lookup |
-| `/tools` | Browse by name or ID, with pagination |
-| `/tool` | Explain a selected tool and show its original resource |
-| `/exercise` | Step-by-step walkthrough. Answer (type a response, shown back to you), Begin, Next/Skip, Back, Clarify (saved help or a typed question), My answers, Pause, Resume and Stop |
+| `/tools` | Browse the skills and tools library by name; choose an entry to read its explanation |
+| `/tool` | Explain a library entry, with its approach's description and qualities, and start its exercise |
+| `/exercise` | Step-by-step walkthrough of any skill or tool. Answer (type a response, shown back to you), Begin, Next/Skip, Back, Clarify (saved help or a typed question), My answers, Pause, Resume and Stop |
 | `/ask` | Cited recovery-program, mental-health and treatment information |
 | `/side-effects medicine: country:` | Current sourced common effects and serious warning information |
 | `/interactions medicines: country:` | Limited sourced interaction lookup for entered medicines/products |
-| `/skills approach:` | Browse CBT, REBT, DBT, ACT, SMART, MI, SFBT or General coping tools |
-| `/skill name:` | Free saved explanation or researched lookup for an uncataloged skill |
+| `/skills approach:` | Browse the library by approach, with a factual description of the approach |
+| `/skill name:` | Explain a library entry, with its approach's description and qualities; researched lookup for a skill outside the library |
+| `/find problem:` | Describe what you are struggling with and find matching skills and exercises |
 | `/medication` | Information about approved uses, common off-label uses, evidence, side effects and warnings, with country supplied |
-| `/worksheet` | Search for the original worksheet or resource and check download/access requirements |
+| `/worksheet` | Search the worksheet library by name, topic or discipline; choose one to read about it |
+| `/fill` | Fill out an interactive worksheet here in Discord, one question at a time |
 | `/resources` | Search by city/region and country, prioritizing non-police crisis and peer services |
 
 Replies are ephemeral Discord messages. All 255 steps provide a plain-language explanation followed by a neutral question.
@@ -40,6 +42,22 @@ Other information questions call OpenAI Responses with web search. The default m
 Medication instructions distinguish approved and off-label uses and require an appropriate source for the latter. The policy excludes personal diagnosis, medication selection, dosing, tapering and recommendations to change treatment. Emergency support covers possible suicide, self-harm, overdose, severe reactions, dangerous withdrawal and imminent harm. An early keyword check supplements the model's safety instructions. It is not a reliable clinical risk assessment or a monitoring service.
 
 Resource searches request current coverage, hours, eligibility and police-involvement policies from first-party sources. Unknown policies must be labeled unknown. Medication answers use the clinical/skills source domains listed in `recovery_bot/policy.py`. Other informational answers can also cite official recovery-program domains. Resource searches allow broader domains to find local community providers. Citation validation confirms that links were returned by the search tool. It does not prove that every claim is accurate or that a provider's policy is unchanged.
+
+## The skills and tools library
+
+Skills and tools are one library, not two concepts: the 64 entries in `data/tools.json` are browsable through both `/tools` (by name) and `/skills` (by approach). Either command shows a paged list with a dropdown; choosing an entry opens its explanation in a separate private reply and keeps the list available. Every explanation gives the entry's description, a factual description of each approach it belongs to with that approach's qualities, its cautions and its original resource. Approach facts live in `data/approaches.json` and are drawn from the source-checked saved FAQ answers on the schools of therapy. Every explanation also has a **Start exercise** button, so any skill or tool can be walked through step by step. `/tool` and `/skill` explain one entry directly with the same card and button. `/exercise` accepts any library entry; a name that matches several entries opens the same picker instead of an error. Approach links are discovery aids, not claims that a program owns a technique. A standalone skill is not a complete therapy program.
+
+## Finding help for a specific problem
+
+`/find` matches a description of what someone is struggling with — urges, anxiety, low mood, self-esteem, sleep, and eleven more — to library entries that can help. Matching is keyword-based and local, using the problem list in `data/problems.json` and the problem tags on each tool: no AI call, and no question text is stored. A description that matches a problem opens that problem's entries in the library browser, where any entry can be read and started as an exercise. For example, describing a craving leads to the urge tools, including urge surfing, and the guided walkthrough with practical next steps — not just a definition. If the description matches more than one problem, the others are named as related. If nothing matches, Vision offers a list of problems to choose from. Crisis language gets the safety message instead of a match.
+
+## Worksheet library
+
+`/worksheet` searches a saved library of 36 worksheets in `data/worksheets.json` — no AI call, no allowance used. Search by name or topic (triggers, cravings, relapse prevention, coping strategies, cognitive distortions, values, motivation, boundaries, recovery planning and more) and filter by discipline: SMART, CBT, DBT, ACT, SFBT, 12-step or General. Results open in the same clickable browser as the skills library: choosing a worksheet shows what it is for, its discipline and topics, its access requirements, its source link and the library tools it relates to. Every source link was checked to return successfully when the library was built. When a worksheet has exactly one related tool, its explanation carries a **Start exercise** button for that tool's walkthrough. If the library has no match, Vision offers a **Search the web** button that runs the previous sourced lookup instead (uses AI allowance). REBT and MI worksheets live under SMART in this library, since SMART draws on REBT and CBT.
+
+## Interactive worksheets
+
+Every worksheet in the library can be filled out inside Discord, one question at a time, with no AI call and no allowance used. Their questions live in `data/worksheet_forms.json` — 36 forms, 142 questions — and adding another is a data-only change: add its questions there and it appears in `/fill` autocomplete and in `/worksheet` automatically. In `/worksheet` every entry is marked ✎; choosing one shows a **Fill out in Discord** button, and `/fill` starts one directly by name or ID. (Discord caps autocomplete at 25, so typing a few letters filters the rest.) For the index pages and longer workbooks — the SMART Toolbox, the DBT Skills List, the ACT worksheets, the Twelve Steps and the CCI workbooks — the form is a short guided version that helps pick a tool or work through the key questions, and says so in its introduction. Each question has Answer, Skip, Back, My answers, Pause and Stop, like the guided exercises. At the end, **Send me a copy** sends the finished worksheet to the participant's DMs (if DMs are closed it says so and the answers stay in the private message). Answers are kept in memory only while the worksheet is open, shown back in the private message, and never saved or sent to OpenAI.
 
 ## Recovery programs
 
@@ -138,7 +156,7 @@ The service creates `/var/lib/vision` and restricts filesystem writes to it. Con
 
 ## Validation and launch status
 
-Fifty-three local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, saved-answer matching and expiry, zero-call/quota behavior, private FAQ replies, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
+One hundred and seven local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, the unified library browser, approach facts and exercise start buttons, the problem finder, the worksheet library, interactive worksheet forms and DM export, saved-answer matching and expiry, zero-call/quota behavior, private FAQ replies, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
 
 Linux service startup, Discord server installation, model access and live clinical-answer quality still need acceptance testing. Before a public launch, review a sample of medication, off-label, resource, adversarial and crisis answers with a qualified reviewer and test in a private Discord server. Actual source content, clinical accuracy and local service availability cannot be established by mocked responses.
 
@@ -167,6 +185,6 @@ Program autocomplete now includes AA, NA, SLAA, Al-Anon/Alateen, ACA/ACoA, CoDA,
 
 ## Therapeutic approaches and medication lookups
 
-The primary meaning of psychology approaches here is CBT, REBT, DBT, ACT, Internal Family Systems (IFS), CPT, Prolonged Exposure (PE), EMDR, Schema Therapy, MBCT/MBSR, Interpersonal Psychotherapy (IPT), Compassion-Focused Therapy (CFT), somatic approaches, Contingency Management and related therapeutic methods, rather than academic psychology subfields. The existing 64 skills now carry approach associations and search aliases. `/skills approach:REBT` includes ABC, disputing beliefs and self-acceptance associations; `/skills approach:General` includes Play the tape through and other nonexclusive coping practices. Associations are discovery aids, not claims that a program owns a technique. `/tool`, `/worksheet` and `/exercise` still accept the same IDs. A standalone skill is not a complete therapy program. A user-selected skill outside the saved library can be explained using `/skill` through the paid sourced lookup; it is not automatically added as a local guided exercise.
+The primary meaning of psychology approaches here is CBT, REBT, DBT, ACT, Internal Family Systems (IFS), CPT, Prolonged Exposure (PE), EMDR, Schema Therapy, MBCT/MBSR, Interpersonal Psychotherapy (IPT), Compassion-Focused Therapy (CFT), somatic approaches, Contingency Management and related therapeutic methods, rather than academic psychology subfields. The existing 64 skills now carry approach associations and search aliases. `/skills approach:REBT` includes ABC, disputing beliefs and self-acceptance associations; `/skills approach:General` includes Play the tape through and other nonexclusive coping practices. See the skills and tools library section above for how entries, approach facts and exercises fit together. A user-selected skill outside the saved library can be explained using `/skill` through the paid sourced lookup; it is not automatically added as a local guided exercise.
 
 `/side-effects` accepts a medicine, country and optional formulation. `/interactions` accepts the medicine/product list and country, asks the answer system to identify active ingredients, clarify ambiguity and require at least two products. Both use the medication source filter, quota and emergency routing. Interactions are a limited web-researched information lookup, not a validated exhaustive interaction database. The response must distinguish documented risks and unverified pairs and must not call a combination safe because no interaction was found. It directs complete-list review to a pharmacist/prescriber without recommending drug/dose changes or timing workarounds. OTC products, supplements and alcohol can be included. Live clinical-answer acceptance testing remains pending.

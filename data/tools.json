@@ -9,7 +9,11 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "motivation",
+      "relapse"
+    ]
   },
   {
     "id": "T02",
@@ -21,7 +25,11 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "motivation",
+      "self-esteem"
+    ]
   },
   {
     "id": "T03",
@@ -33,7 +41,10 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "motivation"
+    ]
   },
   {
     "id": "T04",
@@ -45,7 +56,11 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "motivation",
+      "relapse"
+    ]
   },
   {
     "id": "T05",
@@ -59,6 +74,10 @@
     ],
     "aliases": [
       "motivational interviewing"
+    ],
+    "problems": [
+      "relationships",
+      "motivation"
     ]
   },
   {
@@ -67,11 +86,15 @@
     "description": "Choose a personally meaningful direction and take a small step toward it.",
     "caution": "Values belong to the participant; do not define the correct goal.",
     "source_name": "ACBS Six Core Processes of ACT",
-    "source_url": "https://contextualscience.org/six_core_processes_act",
+    "source_url": "https://contextualscience.org/the_six_core_processes_of_act",
     "approaches": [
       "ACT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "motivation",
+      "self-esteem"
+    ]
   },
   {
     "id": "T07",
@@ -85,6 +108,10 @@
     ],
     "aliases": [
       "solution focused therapy"
+    ],
+    "problems": [
+      "motivation",
+      "low-mood"
     ]
   },
   {
@@ -97,7 +124,11 @@
     "approaches": [
       "SFBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "motivation",
+      "low-mood"
+    ]
   },
   {
     "id": "T09",
@@ -109,7 +140,11 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "triggers",
+      "urges"
+    ]
   },
   {
     "id": "T10",
@@ -121,7 +156,10 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "urges"
+    ]
   },
   {
     "id": "T11",
@@ -133,7 +171,10 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "urges"
+    ]
   },
   {
     "id": "T12",
@@ -145,7 +186,10 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "urges"
+    ]
   },
   {
     "id": "T13",
@@ -153,7 +197,7 @@
     "description": "Mentally follow a tempting choice beyond its first reward to likely later effects and compare an alternative.",
     "caution": "Avoid graphic scare tactics or pretending to know the outcome.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "source_url": "https://nm5actions.com/wp-content/uploads/2018/12/reducing-relapse-risk-clinical-tool.pdf",
     "approaches": [
       "General"
     ],
@@ -161,6 +205,10 @@
       "play the tape",
       "play it forward",
       "play the tape forward"
+    ],
+    "problems": [
+      "urges",
+      "relapse"
     ]
   },
   {
@@ -169,11 +217,17 @@
     "description": "Check whether hunger, anger, loneliness or tiredness is adding to an urge.",
     "caution": "HALT is a prompt, not a diagnosis or full explanation.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "source_url": "https://nm5actions.com/wp-content/uploads/2018/12/reducing-relapse-risk-clinical-tool.pdf",
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "urges",
+      "anger",
+      "loneliness",
+      "sleep"
+    ]
   },
   {
     "id": "T15",
@@ -181,11 +235,14 @@
     "description": "Notice an urge rising and changing without immediately acting on it.",
     "caution": "Stop if attention to the urge increases distress.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "source_url": "https://nm5actions.com/wp-content/uploads/2018/12/reducing-relapse-risk-clinical-tool.pdf",
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "urges"
+    ]
   },
   {
     "id": "T16",
@@ -193,11 +250,15 @@
     "description": "Stop, observe, breathe, expand awareness and respond intentionally.",
     "caution": "Do not use it as a substitute for emergency support.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "source_url": "https://nm5actions.com/wp-content/uploads/2018/12/reducing-relapse-risk-clinical-tool.pdf",
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "urges",
+      "stress"
+    ]
   },
   {
     "id": "T17",
@@ -205,11 +266,15 @@
     "description": "Create time and distance before a choice.",
     "caution": "A delay is not a promise that risk disappears.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "source_url": "https://nm5actions.com/wp-content/uploads/2018/12/reducing-relapse-risk-clinical-tool.pdf",
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "urges",
+      "triggers"
+    ]
   },
   {
     "id": "T18",
@@ -217,11 +282,16 @@
     "description": "Keep personal reasons, coping actions and support options readily available.",
     "caution": "Never request phone numbers or personal details in Discord.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "source_url": "https://nm5actions.com/wp-content/uploads/2018/12/reducing-relapse-risk-clinical-tool.pdf",
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "urges",
+      "relapse",
+      "loneliness"
+    ]
   },
   {
     "id": "T19",
@@ -237,6 +307,12 @@
     "aliases": [
       "REBT ABC",
       "ABC model"
+    ],
+    "problems": [
+      "rumination",
+      "anxiety",
+      "anger",
+      "low-mood"
     ]
   },
   {
@@ -252,6 +328,11 @@
     ],
     "aliases": [
       "REBT disputing beliefs"
+    ],
+    "problems": [
+      "rumination",
+      "self-esteem",
+      "low-mood"
     ]
   },
   {
@@ -264,7 +345,12 @@
     "approaches": [
       "CBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "rumination",
+      "anxiety",
+      "low-mood"
+    ]
   },
   {
     "id": "T22",
@@ -276,7 +362,11 @@
     "approaches": [
       "CBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "anxiety",
+      "rumination"
+    ]
   },
   {
     "id": "T23",
@@ -284,12 +374,18 @@
     "description": "Notice thoughts as mental events and make room for feelings while choosing action.",
     "caution": "Acceptance does not mean approving harm or staying unsafe.",
     "source_name": "ACBS Six Core Processes of ACT",
-    "source_url": "https://contextualscience.org/six_core_processes_act",
+    "source_url": "https://contextualscience.org/the_six_core_processes_of_act",
     "approaches": [
       "ACT"
     ],
     "aliases": [
       "cognitive defusion"
+    ],
+    "problems": [
+      "rumination",
+      "anxiety",
+      "stress",
+      "grief"
     ]
   },
   {
@@ -302,7 +398,12 @@
     "approaches": [
       "DBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "anger",
+      "anxiety",
+      "rumination"
+    ]
   },
   {
     "id": "T25",
@@ -314,7 +415,11 @@
     "approaches": [
       "CBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "stress",
+      "rumination"
+    ]
   },
   {
     "id": "T26",
@@ -326,7 +431,12 @@
     "approaches": [
       "DBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "anger",
+      "stress",
+      "urges"
+    ]
   },
   {
     "id": "T27",
@@ -338,7 +448,12 @@
     "approaches": [
       "DBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "stress",
+      "anger",
+      "anxiety"
+    ]
   },
   {
     "id": "T28",
@@ -350,7 +465,12 @@
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "anxiety",
+      "stress",
+      "rumination"
+    ]
   },
   {
     "id": "T29",
@@ -362,7 +482,12 @@
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "anxiety",
+      "stress",
+      "sleep"
+    ]
   },
   {
     "id": "T30",
@@ -374,7 +499,12 @@
     "approaches": [
       "REBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "self-esteem",
+      "shame",
+      "low-mood"
+    ]
   },
   {
     "id": "T31",
@@ -386,7 +516,11 @@
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "relapse",
+      "triggers"
+    ]
   },
   {
     "id": "T32",
@@ -394,11 +528,16 @@
     "description": "Link a predictable cue to a feasible response and support.",
     "caution": "Plans are revisable; do not treat a lapse as noncompliance.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "source_url": "https://nm5actions.com/wp-content/uploads/2018/12/reducing-relapse-risk-clinical-tool.pdf",
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "relapse",
+      "triggers",
+      "urges"
+    ]
   },
   {
     "id": "T33",
@@ -410,7 +549,12 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "boredom",
+      "triggers",
+      "motivation"
+    ]
   },
   {
     "id": "T34",
@@ -422,7 +566,12 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "stress",
+      "boredom",
+      "low-mood"
+    ]
   },
   {
     "id": "T35",
@@ -434,7 +583,12 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "boredom",
+      "motivation",
+      "low-mood"
+    ]
   },
   {
     "id": "T36",
@@ -446,7 +600,10 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "relationships"
+    ]
   },
   {
     "id": "T37",
@@ -458,7 +615,10 @@
     "approaches": [
       "DBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "relationships"
+    ]
   },
   {
     "id": "T38",
@@ -470,7 +630,10 @@
     "approaches": [
       "DBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "relationships"
+    ]
   },
   {
     "id": "T39",
@@ -482,7 +645,11 @@
     "approaches": [
       "DBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "relationships",
+      "self-esteem"
+    ]
   },
   {
     "id": "T40",
@@ -494,7 +661,11 @@
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "relationships",
+      "anger"
+    ]
   },
   {
     "id": "T41",
@@ -506,7 +677,11 @@
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "relationships",
+      "shame"
+    ]
   },
   {
     "id": "T42",
@@ -514,11 +689,15 @@
     "description": "Identify safe, reachable people, groups and ways to contact them.",
     "caution": "A Discord meeting is one support, not an entire network.",
     "source_name": "VA Reducing Relapse Risk",
-    "source_url": "https://www.va.gov/WHOLEHEALTHLIBRARY/docs/Reducing-Relapse-Risk.pdf",
+    "source_url": "https://nm5actions.com/wp-content/uploads/2018/12/reducing-relapse-risk-clinical-tool.pdf",
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "loneliness",
+      "relationships"
+    ]
   },
   {
     "id": "T43",
@@ -530,7 +709,12 @@
     "approaches": [
       "CBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "low-mood",
+      "motivation",
+      "boredom"
+    ]
   },
   {
     "id": "T44",
@@ -542,7 +726,12 @@
     "approaches": [
       "CBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "anxiety",
+      "low-mood",
+      "stress"
+    ]
   },
   {
     "id": "T45",
@@ -554,7 +743,12 @@
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "triggers",
+      "urges",
+      "relapse"
+    ]
   },
   {
     "id": "T46",
@@ -566,7 +760,11 @@
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "motivation",
+      "low-mood"
+    ]
   },
   {
     "id": "T47",
@@ -578,7 +776,10 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "motivation"
+    ]
   },
   {
     "id": "T48",
@@ -590,7 +791,11 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "boredom",
+      "low-mood"
+    ]
   },
   {
     "id": "T49",
@@ -602,7 +807,10 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "relationships"
+    ]
   },
   {
     "id": "T50",
@@ -614,7 +822,10 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "relationships"
+    ]
   },
   {
     "id": "T51",
@@ -626,7 +837,12 @@
     "approaches": [
       "DBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "low-mood",
+      "anger",
+      "anxiety"
+    ]
   },
   {
     "id": "T52",
@@ -638,7 +854,12 @@
     "approaches": [
       "DBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "stress",
+      "anxiety",
+      "low-mood"
+    ]
   },
   {
     "id": "T53",
@@ -650,7 +871,12 @@
     "approaches": [
       "DBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "stress",
+      "anxiety",
+      "anger"
+    ]
   },
   {
     "id": "T54",
@@ -662,7 +888,13 @@
     "approaches": [
       "DBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "grief",
+      "shame",
+      "low-mood",
+      "stress"
+    ]
   },
   {
     "id": "T55",
@@ -674,7 +906,12 @@
     "approaches": [
       "DBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "urges",
+      "anger",
+      "stress"
+    ]
   },
   {
     "id": "T56",
@@ -686,7 +923,11 @@
     "approaches": [
       "CBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "anxiety",
+      "rumination"
+    ]
   },
   {
     "id": "T57",
@@ -698,7 +939,11 @@
     "approaches": [
       "General"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "sleep",
+      "stress"
+    ]
   },
   {
     "id": "T58",
@@ -706,11 +951,17 @@
     "description": "Make room for an uncomfortable feeling while choosing a valued action.",
     "caution": "Willingness is not consent to danger or abuse.",
     "source_name": "ACBS Six Core Processes of ACT",
-    "source_url": "https://contextualscience.org/six_core_processes_act",
+    "source_url": "https://contextualscience.org/the_six_core_processes_of_act",
     "approaches": [
       "ACT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "anxiety",
+      "stress",
+      "low-mood",
+      "grief"
+    ]
   },
   {
     "id": "T59",
@@ -722,7 +973,10 @@
     "approaches": [
       "MI"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "motivation"
+    ]
   },
   {
     "id": "T60",
@@ -734,7 +988,12 @@
     "approaches": [
       "SFBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "stress",
+      "low-mood",
+      "grief"
+    ]
   },
   {
     "id": "T61",
@@ -746,7 +1005,12 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "stress",
+      "anxiety",
+      "rumination"
+    ]
   },
   {
     "id": "T62",
@@ -758,7 +1022,12 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "stress",
+      "anxiety",
+      "sleep"
+    ]
   },
   {
     "id": "T63",
@@ -770,7 +1039,12 @@
     "approaches": [
       "SMART"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "stress",
+      "anxiety",
+      "sleep"
+    ]
   },
   {
     "id": "T64",
@@ -782,6 +1056,11 @@
     "approaches": [
       "CBT"
     ],
-    "aliases": []
+    "aliases": [],
+    "problems": [
+      "low-mood",
+      "boredom",
+      "motivation"
+    ]
   }
 ]

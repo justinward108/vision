@@ -9,10 +9,19 @@ from discord import app_commands
 
 from .answers import AnswerService, AnswerUnavailable, split_answer
 from .budget import Budget, BudgetExceeded
-from .catalog import PROGRAMS, find_tools, tool_card
+from .catalog import (
+    APPROACHES, DISCIPLINES, PROBLEMS, PROGRAMS, WORKSHEETS, WORKSHEET_FORMS,
+    WORKSHEETS_BY_ID, find_tools, find_worksheets, form_for_worksheet,
+    match_problems, problem_intro, tool_card, tools_for_problem,
+)
 from .config import Settings
 from .exercises import ExerciseView, exercise_text
-from .faq import FAQS, current_entry, saved_answer
+from .forms import WorksheetFormView, form_text
+from .faq import FAQS, current_entry
+from .library import (
+    PAGE_SIZE, LibraryView, ProblemPickerView, ToolCardView,
+    WorksheetSearchView, WorksheetView, library_page, worksheet_page,
+)
 from .pagination import FAQPages, faq_page
 from .policy import EMERGENCY_MESSAGE, possible_emergency
 
@@ -82,22 +91,24 @@ def register_commands(bot: RecoveryBot):
     @bot.tree.command(name="vision-help", description="Commands, privacy and information boundaries")
     async def help_command(interaction: discord.Interaction):
         await interaction.response.send_message(
-            "**Vision**\n`/tools` browses 64 tools. `/tool` explains one. "
+            "**Vision**\n`/tools` and `/skills` browse one library of 64 skills and tools. "
+            "Choose any entry to read what it is, what its approach is like, and start its guided exercise. "
+            "`/tool` and `/skill` explain one entry directly. "
+            "`/find` matches a problem you describe, like urges or anxiety, to skills and exercises. "
             "`/faq` lists saved answers that use no paid AI lookup, including CBT, REBT, DBT, ACT, IFS and other schools of therapy. "
             "`/steps` and `/traditions` link to program literature; `/just-for-today` finds daily readings. "
-            "`/exercise` walks through a tool step by step: type your answers and Vision shows them back to you. `/worksheet` finds a form. "
-            "`/skills approach:REBT` browses coping skills; `/skill` explains a named skill. "
+            "`/exercise` walks through a skill or tool step by step: type your answers and Vision shows them back to you. `/worksheet` searches the worksheet library by name and discipline. Worksheets marked ✎ can be filled out with `/fill`. "
             "`/side-effects` and `/interactions` research medicines. "
             "`/ask` explains recovery programs (12-step, secular and faith-based), "
             "treatments and mental-health information. `/medication` "
             "looks up uses, common off-label uses and side effects. `/resources` "
             "looks for non-police crisis and peer services.\n\n"
             "Replies are visible only to you in Discord. Saved answers stay local. Other `/ask` questions, "
-            "`/medication`, `/worksheet` and `/resources` go to OpenAI and may lead "
+            "`/medication`, `/resources` and `/worksheet`'s web search go to OpenAI and may lead "
             "to web searches. Omit identifying details. The bot stores usage counts, "
             "not question text or exercise answers. Discord and OpenAI have their "
-            "own data policies. Exercise answers are shown back to you in the private "
-            "exercise message and kept in memory only while it is open; they are never "
+            "own data policies. Exercise and worksheet answers are shown back to you in the private "
+            "message and kept in memory only while it is open; they are never "
             "saved or sent to OpenAI. A question typed into Clarify is sent to OpenAI.\n\n"
             "This is general information. It cannot monitor safety or dispatch help. "
             "In immediate medical danger, seek urgent medical care.\n\n"
@@ -105,19 +116,12 @@ def register_commands(bot: RecoveryBot):
             f"and {bot.settings.user_daily_limit} per person. "
             f"{bot.settings.off_topic_threshold} off-topic questions within {bot.settings.off_topic_window_minutes} minutes "
             f"pause AI questions for {bot.settings.off_topic_cooldown_minutes} minutes. "
-            "Tools and exercise steps do not use AI; only questions typed into Clarify do.",
+            "Tools, exercises and worksheets do not use AI; only questions typed into Clarify do.",
             ephemeral=True,
         )
 
     @bot.tree.command(name="faq", description="Browse source-checked common answers without using paid AI")
-    async def faq_command(interaction: discord.Interaction, question: str = "", page: int = 1):
-        if question:
-            answer = saved_answer(question)
-            await interaction.response.send_message(
-                answer or "No current saved answer matches that question. Use `/faq` to browse or `/ask` for a researched answer.",
-                ephemeral=True,
-            )
-            return
+    async def faq_command(interaction: discord.Interaction, page: int = 1):
         today = datetime.now(timezone.utc).date()
         questions = [entry["question"] for entry in FAQS if current_entry(entry, today)]
         pages = max(1, math.ceil(len(questions) / 12))
@@ -171,38 +175,83 @@ def register_commands(bot: RecoveryBot):
     async def daily_command(interaction: discord.Interaction, program: str):
         await program_resource(interaction, program, "daily")
 
-    @bot.tree.command(name="tools", description="Browse or search the 64 tools by name")
+    @bot.tree.command(name="tools", description="Browse the skills and tools library by name")
     async def tools_command(interaction: discord.Interaction, search: str = "", page: int = 1):
         tools = find_tools(search)
-        pages = max(1, math.ceil(len(tools) / 12))
+        pages = max(1, math.ceil(len(tools) / PAGE_SIZE))
         if not 1 <= page <= pages:
             await interaction.response.send_message(f"Choose a page from 1 to {pages}.", ephemeral=True)
             return
-        rows = [f"**{t['id']}** {t['name']}" for t in tools[(page - 1) * 12:page * 12]]
         await interaction.response.send_message(
-            f"**Tools · page {page}/{pages}**\n" + ("\n".join(rows) or "No matching tool name. Try an ID such as T21."),
+            library_page(tools, page, "Skills & tools"),
+            view=LibraryView(interaction.user.id, tools, page, "Skills & tools"),
             ephemeral=True,
         )
 
-    @bot.tree.command(name="tool", description="Explain a user-chosen tool and show its original source")
+    @bot.tree.command(name="tool", description="Explain a library entry and show its original source")
     @app_commands.autocomplete(tool=autocomplete)
     async def tool_command(interaction: discord.Interaction, tool: str):
         matches = find_tools(tool)
         if len(matches) != 1:
             await interaction.response.send_message("Choose a tool ID from `/tools`.", ephemeral=True)
             return
-        await interaction.response.send_message(tool_card(matches[0]), ephemeral=True)
+        await interaction.response.send_message(
+            tool_card(matches[0]),
+            view=ToolCardView(interaction.user.id, matches[0]["id"]),
+            ephemeral=True,
+        )
 
-    @bot.tree.command(name="exercise", description="Walk through a chosen tool step by step, with your answers shown back to you")
+    @bot.tree.command(name="exercise", description="Walk through a chosen skill or tool step by step, with your answers shown back to you")
     @app_commands.autocomplete(tool=autocomplete)
     async def exercise_command(interaction: discord.Interaction, tool: str):
         matches = find_tools(tool)
-        if len(matches) != 1:
-            await interaction.response.send_message("Choose a tool ID from `/tools`.", ephemeral=True)
+        if len(matches) == 1:
+            tool_id = matches[0]["id"]
+            await interaction.response.send_message(
+                exercise_text(tool_id, -1), view=ExerciseView(interaction.user.id, tool_id), ephemeral=True,
+            )
+        elif matches:
+            await interaction.response.send_message(
+                library_page(matches, 1, "Skills & tools",
+                             "Several entries match. Choose one below to read its explanation, then start its exercise."),
+                view=LibraryView(interaction.user.id, matches, 1, "Skills & tools"),
+                ephemeral=True,
+            )
+        else:
+            await interaction.response.send_message("Choose a skill or tool ID from `/tools`.", ephemeral=True)
             return
-        tool_id = matches[0]["id"]
+
+    async def problem_autocomplete(interaction: discord.Interaction, current: str):
+        current = current.casefold()
+        return [app_commands.Choice(name=p["name"][:100], value=p["name"])
+                for p in PROBLEMS if not current or current in p["name"].casefold()
+                or any(current in alias.casefold() for alias in p["aliases"])][:25]
+
+    @bot.tree.command(name="find", description="Describe what you are struggling with and find matching skills and exercises")
+    @app_commands.autocomplete(problem=problem_autocomplete)
+    async def find_command(interaction: discord.Interaction, problem: str):
+        if possible_emergency(problem):
+            await interaction.response.send_message(EMERGENCY_MESSAGE, ephemeral=True)
+            return
+        matches = match_problems(problem)
+        if matches:
+            chosen = matches[0][0]
+            tools = tools_for_problem(chosen["id"])
+            title = f"Help with {chosen['name']}"
+            intro = problem_intro(chosen)
+            others = [p["name"] for p, _ in matches[1:3]]
+            if others:
+                intro += f"\n\nAlso related: {', '.join(others)}. Run `/find` with one of those for its entries."
+            await interaction.response.send_message(
+                library_page(tools, 1, title, intro),
+                view=LibraryView(interaction.user.id, tools, 1, title, intro),
+                ephemeral=True,
+            )
+            return
         await interaction.response.send_message(
-            exercise_text(tool_id, -1), view=ExerciseView(interaction.user.id, tool_id), ephemeral=True,
+            "Vision could not match that description to a problem it knows. Choose one below to see its skills and exercises.",
+            view=ProblemPickerView(interaction.user.id),
+            ephemeral=True,
         )
 
     @bot.tree.command(name="ask", description="Get cited recovery or mental-health information")
@@ -217,26 +266,47 @@ def register_commands(bot: RecoveryBot):
     async def interactions_command(interaction: discord.Interaction, medicines: str, country: str):
         await send_answer(bot, interaction, f"Interaction lookup. Medicines and other products entered: {medicines}. Country: {country}. Require at least two clearly identified active ingredients/products; otherwise ask for clarification. Include OTC products, supplements and alcohol if supplied. Identify ambiguous brands/formulations rather than guessing. Examine each pair and any documented combined risks; identify which pairs could not be verified. Explain documented interaction, evidence and uncertainty with citations. This is a limited information lookup, not a comprehensive interaction database or a declaration of safety. No verified interaction found does not mean safe. Ask a pharmacist or prescriber to review the full list. Do not recommend starting/stopping drugs, changing doses, or timing workarounds.", "medication")
 
-    @bot.tree.command(name="skills", description="Browse coping skills by CBT, REBT, DBT, ACT, SMART, MI, SFBT or General")
+    @bot.tree.command(name="skills", description="Browse the skills and tools library by approach")
     async def skills_command(interaction: discord.Interaction, approach: str = "", page: int = 1):
         aliases = {"smart recovery": "SMART", "general coping": "General", "solution focused": "SFBT", "motivational interviewing": "MI"}
         approach = aliases.get(approach.strip().casefold(), approach.strip())
         tools = [t for t in find_tools("") if not approach or approach.casefold() in [a.casefold() for a in t["approaches"]]]
-        pages = max(1, math.ceil(len(tools) / 10))
+        if approach and not tools:
+            await interaction.response.send_message("No matching approach. Try CBT, REBT, DBT, ACT, SMART, MI, SFBT or General.", ephemeral=True)
+            return
+        pages = max(1, math.ceil(len(tools) / PAGE_SIZE))
         if not 1 <= page <= pages:
             await interaction.response.send_message(f"Choose a page from 1 to {pages}.", ephemeral=True)
             return
-        rows = "\n".join(f"**{t['id']}** {t['name']}" for t in tools[(page - 1) * 10:page * 10])
-        await interaction.response.send_message(f"**Skills · {approach or 'All'} · {page}/{pages}**\n{rows or 'No matching approach. Try CBT, REBT, DBT, ACT, SMART, MI, SFBT or General.'}\n\nUse `/skill` for an explanation or `/exercise` with an ID. Categories overlap; they do not imply exclusive ownership or equal evidence for every use.", ephemeral=True)
+        intro = None
+        if approach:
+            entry = next((a for a in APPROACHES if a["id"].casefold() == approach.casefold()), None)
+            if entry:
+                intro = f"**{entry['name']}** — {entry['description']}"
+        title = f"Skills & tools · {approach or 'All'}"
+        await interaction.response.send_message(
+            library_page(tools, page, title, intro),
+            view=LibraryView(interaction.user.id, tools, page, title, intro),
+            ephemeral=True,
+        )
 
-    @bot.tree.command(name="skill", description="Explain a named coping skill; research skills outside the saved catalog")
+    @bot.tree.command(name="skill", description="Explain a named skill or tool; research skills outside the saved library")
     @app_commands.autocomplete(name=autocomplete)
     async def skill_command(interaction: discord.Interaction, name: str):
         matches = find_tools(name) if name.strip() else []
         if len(matches) == 1:
-            await interaction.response.send_message(tool_card(matches[0]), ephemeral=True)
+            await interaction.response.send_message(
+                tool_card(matches[0]),
+                view=ToolCardView(interaction.user.id, matches[0]["id"]),
+                ephemeral=True,
+            )
         elif matches:
-            await interaction.response.send_message("Several skills match. Choose an ID from `/skills` or `/tools`.", ephemeral=True)
+            await interaction.response.send_message(
+                library_page(matches, 1, "Skills & tools",
+                             "Several entries match. Choose one below to read its explanation, then start its exercise."),
+                view=LibraryView(interaction.user.id, matches, 1, "Skills & tools"),
+                ephemeral=True,
+            )
         elif not name.strip():
             await interaction.response.send_message("Enter a skill name or ID.", ephemeral=True)
         else:
@@ -246,15 +316,76 @@ def register_commands(bot: RecoveryBot):
     async def medication_command(interaction: discord.Interaction, name: str, country: str, question: str = "Uses, side effects and warnings"):
         await send_answer(bot, interaction, f"Medication: {name}. Country: {country}. Question: {question}", "medication")
 
-    @bot.tree.command(name="worksheet", description="Find the original resource or worksheet for a chosen tool")
-    @app_commands.autocomplete(tool=autocomplete)
-    async def worksheet_command(interaction: discord.Interaction, tool: str):
-        matches = find_tools(tool)
-        if len(matches) != 1:
-            await interaction.response.send_message("Choose a tool ID from `/tools`.", ephemeral=True)
+    async def discipline_autocomplete(interaction: discord.Interaction, current: str):
+        current = current.casefold()
+        return [app_commands.Choice(name=d, value=d)
+                for d in DISCIPLINES if not current or current in d.casefold()][:25]
+
+    @bot.tree.command(name="worksheet", description="Search the worksheet library by name, topic or discipline")
+    @app_commands.autocomplete(discipline=discipline_autocomplete)
+    async def worksheet_command(interaction: discord.Interaction, search: str = "", discipline: str = "", page: int = 1):
+        sheets = find_worksheets(search, discipline)
+        if not sheets:
+            wanted = f"\"{search}\"" if search else "that"
+            if discipline:
+                wanted += f" in {discipline}"
+            await interaction.response.send_message(
+                f"No worksheet in the saved library matches {wanted}. Use the button below to search the web "
+                "instead (uses AI allowance), or try a different name, topic or discipline.",
+                view=WorksheetSearchView(interaction.user.id, search or discipline),
+                ephemeral=True,
+            )
             return
-        chosen = matches[0]
-        await send_answer(bot, interaction, f"Find the original worksheet or resource for {chosen['name']}. Start with {chosen['source_url']}. Verify whether it is a direct download, a web page, or requires payment/registration.", "worksheet")
+        pages = max(1, math.ceil(len(sheets) / PAGE_SIZE))
+        if not 1 <= page <= pages:
+            await interaction.response.send_message(f"Choose a page from 1 to {pages}.", ephemeral=True)
+            return
+        title = "Worksheets" + (f" · {discipline}" if discipline else "")
+        await interaction.response.send_message(
+            worksheet_page(sheets, page, title),
+            view=WorksheetView(interaction.user.id, sheets, page, title),
+            ephemeral=True,
+        )
+
+    async def form_autocomplete(interaction: discord.Interaction, current: str):
+        current = current.casefold()
+        choices = []
+        for form in WORKSHEET_FORMS:
+            sheet = WORKSHEETS_BY_ID[form["worksheet_id"]]
+            label = f"{sheet['id']} · {sheet['name']}"
+            if not current or current in label.casefold():
+                choices.append(app_commands.Choice(name=label[:100], value=sheet["id"]))
+        return choices[:25]
+
+    @bot.tree.command(name="fill", description="Fill out an interactive worksheet here in Discord, one question at a time")
+    @app_commands.autocomplete(worksheet=form_autocomplete)
+    async def fill_command(interaction: discord.Interaction, worksheet: str):
+        key = worksheet.strip().casefold()
+        form = next(
+            (candidate for candidate in WORKSHEET_FORMS
+             if key in (WORKSHEETS_BY_ID[candidate["worksheet_id"]]["id"].casefold(),
+                        WORKSHEETS_BY_ID[candidate["worksheet_id"]]["name"].casefold())),
+            None,
+        )
+        if form is not None:
+            await interaction.response.send_message(
+                form_text(form, -1), view=WorksheetFormView(interaction.user.id, form), ephemeral=True,
+                allowed_mentions=discord.AllowedMentions.none(),
+            )
+            return
+        sheet = next((item for item in WORKSHEETS
+                      if key in (item["id"].casefold(), item["name"].casefold())), None)
+        if sheet is not None:
+            await interaction.response.send_message(
+                f"**{sheet['id']} · {sheet['name']}** doesn't have an interactive version yet. "
+                "Use `/worksheet` to read about it or open its link.",
+                ephemeral=True,
+            )
+            return
+        await interaction.response.send_message(
+            "Choose a worksheet from autocomplete. Only worksheets marked ✎ in `/worksheet` can be filled out here.",
+            ephemeral=True,
+        )
 
     @bot.tree.command(name="resources", description="Find non-police crisis, respite and peer support options")
     async def resources_command(interaction: discord.Interaction, location: str, service: str = "Non-police crisis support"):
