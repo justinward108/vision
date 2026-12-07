@@ -83,7 +83,7 @@ def register_commands(bot: RecoveryBot):
     async def help_command(interaction: discord.Interaction):
         await interaction.response.send_message(
             "**Vision**\n`/tools` browses 64 tools. `/tool` explains one. "
-            "`/faq` lists saved answers that use no paid AI lookup, including CBT, REBT, DBT, ACT and other schools of therapy. "
+            "`/faq` lists saved answers that use no paid AI lookup, including CBT, REBT, DBT, ACT, IFS and other schools of therapy. "
             "`/steps` and `/traditions` link to program literature; `/just-for-today` finds daily readings. "
             "`/exercise` walks through a tool step by step: type your answers and Vision shows them back to you. `/worksheet` finds a form. "
             "`/skills approach:REBT` browses coping skills; `/skill` explains a named skill. "

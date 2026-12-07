@@ -171,7 +171,7 @@
       "what are the main approaches to psychotherapy",
       "what types of psychotherapy are there"
     ],
-    "answer": "The American Psychological Association groups psychotherapy into broad families: psychodynamic (including psychoanalysis), behavioral, cognitive (Albert Ellis's REBT and Aaron Beck's cognitive therapy), humanistic (client-centered, Gestalt and existential), and integrative or holistic therapy, which combines elements of several. CBT addresses both thoughts and behaviors. Later approaches such as DBT and ACT add acceptance strategies to behavior-change methods. Motivational interviewing is a collaborative conversation style for strengthening motivation, solution-focused brief therapy is a short-term, goal-focused approach, and family or systemic therapy looks at relationships within a group. EMDR is a structured therapy used for PTSD. Each has its own saved answer in `/faq`. This is a description of the approaches, not a ranking or a recommendation for any person.",
+    "answer": "The APA groups psychotherapy into broad families: psychodynamic (including psychoanalysis), behavioral, cognitive (Albert Ellis's REBT and Aaron Beck's cognitive therapy), humanistic (client-centered, Gestalt, existential), and integrative therapy. CBT addresses thoughts and behaviors; DBT, ACT, MBCT and Compassion-Focused Therapy (CFT) add acceptance, mindfulness or compassion, and Schema Therapy blends CBT with attachment work. Internal Family Systems (IFS) views the mind as interacting parts and a core Self. Trauma therapies include CPT, Prolonged Exposure (PE), EMDR and somatic approaches. Interpersonal Psychotherapy (IPT) focuses on current relationships, Motivational Interviewing builds motivation, SFBT is goal-focused, Contingency Management uses reinforcement in addiction recovery, and family/systemic therapy focuses on group relationships. Each has a saved answer in `/faq` (description only, not a ranking or recommendation).",
     "sources": [
       {
         "title": "APA: Different approaches to psychotherapy",
@@ -497,6 +497,212 @@
       }
     ],
     "reviewed_on": "2026-12-06",
+    "review_after_days": 90
+  },
+  {
+    "id": "ifs",
+    "question": "What is Internal Family Systems (IFS)?",
+    "aliases": [
+      "what is ifs",
+      "what is ifs therapy",
+      "what is internal family systems",
+      "what is internal family systems therapy",
+      "what is parts work",
+      "what is parts work therapy"
+    ],
+    "answer": "Internal Family Systems (IFS), developed by family therapist Richard Schwartz in the 1980s, is an integrative psychotherapy model that views the mind as made up of distinct subpersonalities, or \"parts,\" alongside a core, undamaged \"Self\" characterized by qualities such as curiosity, calm and compassion. IFS groups parts into three roles: Managers (proactive protectors trying to keep life controlled and safe), Firefighters (reactive protectors that act quickly to numb or distract from sudden pain) and Exiles (younger, wounded parts carrying painful memories or beliefs). Rather than trying to eliminate parts, IFS aims to help the Self build trust with protectors and \"unburden\" exiles. Preliminary clinical studies and pilot trials report promising results for conditions such as PTSD, depression and rheumatoid arthritis, though IFS has a smaller controlled-trial evidence base than first-line treatments like CBT, CPT or Prolonged Exposure. Vision can explain IFS concepts neutrally but does not guide parts work or recommend a therapy.",
+    "sources": [
+      {
+        "title": "IFS Institute: What is Internal Family Systems?",
+        "url": "https://ifs-institute.com/resources/articles/internal-family-systems-model-outline"
+      },
+      {
+        "title": "APA: Different approaches to psychotherapy",
+        "url": "https://www.apa.org/topics/psychotherapy/approaches"
+      }
+    ],
+    "reviewed_on": "2026-12-07",
+    "review_after_days": 90
+  },
+  {
+    "id": "cpt",
+    "question": "What is Cognitive Processing Therapy (CPT)?",
+    "aliases": [
+      "what is cpt",
+      "what is cpt therapy",
+      "what is cognitive processing therapy"
+    ],
+    "answer": "Cognitive Processing Therapy (CPT) is a structured, specific type of cognitive behavioral therapy developed for post-traumatic stress disorder (PTSD). Typically delivered over about 12 sessions, CPT helps people identify and examine \"stuck points\" — unhelpful beliefs related to trauma, such as self-blame or beliefs about safety, trust, power, esteem and intimacy — and decide whether to modify them. Both the APA and the U.S. Department of Veterans Affairs list CPT as a first-line, strongly recommended psychotherapy for PTSD. CPT can be delivered with or without a written trauma account. Vision can explain CPT concepts but does not deliver trauma therapy.",
+    "sources": [
+      {
+        "title": "APA: Cognitive Processing Therapy (CPT)",
+        "url": "https://www.apa.org/ptsd-guideline/treatments/cognitive-processing-therapy"
+      },
+      {
+        "title": "VA National Center for PTSD: Cognitive Processing Therapy",
+        "url": "https://www.ptsd.va.gov/understand_tx/cognitive_processing.asp"
+      }
+    ],
+    "reviewed_on": "2026-12-07",
+    "review_after_days": 90
+  },
+  {
+    "id": "prolonged-exposure",
+    "question": "What is Prolonged Exposure (PE) therapy?",
+    "aliases": [
+      "what is prolonged exposure",
+      "what is prolonged exposure therapy",
+      "what is pe therapy"
+    ],
+    "answer": "Prolonged Exposure (PE) is a structured cognitive behavioral therapy for PTSD that helps people gradually approach trauma-related memories, feelings and situations they have been avoiding. Standard PE typically runs 8 to 15 sessions and includes psychoeducation, breathing retraining, imaginal exposure (revisiting the trauma memory safely with a clinician) and in vivo exposure (gradually approaching safe real-life reminders). Both the APA and VA list PE as a first-line, strongly recommended treatment for PTSD. Vision explains PE for general information and does not coach exposure exercises.",
+    "sources": [
+      {
+        "title": "APA: Prolonged Exposure (PE)",
+        "url": "https://www.apa.org/ptsd-guideline/treatments/prolonged-exposure"
+      },
+      {
+        "title": "VA National Center for PTSD: Prolonged Exposure",
+        "url": "https://www.ptsd.va.gov/understand_tx/prolonged_exposure.asp"
+      }
+    ],
+    "reviewed_on": "2026-12-07",
+    "review_after_days": 90
+  },
+  {
+    "id": "schema-therapy",
+    "question": "What is Schema Therapy?",
+    "aliases": [
+      "what is schema therapy",
+      "what is schema-focused therapy",
+      "what is schema focused therapy"
+    ],
+    "answer": "Schema Therapy, developed by psychologist Jeffrey Young, is an integrative psychotherapy that combines elements of CBT, attachment theory, psychodynamic therapy and experiential techniques. It focuses on \"early maladaptive schemas\" — broad, enduring patterns of beliefs, emotions and bodily reactions that often begin when core emotional needs are unmet in childhood — as well as \"schema modes\" (shifting emotional states and coping styles such as avoidance or overcompensation). It was developed especially for long-standing patterns that do not respond fully to standard short-term CBT, including personality-related difficulties and chronic depression.",
+    "sources": [
+      {
+        "title": "APA: Different approaches to psychotherapy",
+        "url": "https://www.apa.org/topics/psychotherapy/approaches"
+      },
+      {
+        "title": "BACP: Schema therapy",
+        "url": "https://www.bacp.co.uk/about-therapy/types-of-therapy/schema-therapy/"
+      }
+    ],
+    "reviewed_on": "2026-12-07",
+    "review_after_days": 90
+  },
+  {
+    "id": "mbct",
+    "question": "What is Mindfulness-Based Cognitive Therapy (MBCT)?",
+    "aliases": [
+      "what is mbct",
+      "what is mindfulness-based cognitive therapy",
+      "what is mindfulness based cognitive therapy",
+      "what is mbsr",
+      "what is mindfulness-based stress reduction",
+      "what is mindfulness based stress reduction"
+    ],
+    "answer": "Mindfulness-Based Cognitive Therapy (MBCT), developed by Zindel Segal, Mark Williams and John Teasdale, combines cognitive therapy principles with mindfulness practices adapted from Jon Kabat-Zinn's Mindfulness-Based Stress Reduction (MBSR). Usually delivered as an 8-week group program, MBCT helps participants notice recurring negative thought patterns and mood shifts early without automatically getting pulled into rumination. Clinical guidelines such as NICE in the UK recommend MBCT as an evidence-based option for preventing relapse in people who have experienced repeated episodes of depression.",
+    "sources": [
+      {
+        "title": "NICE: Depression in adults guideline",
+        "url": "https://www.nice.org.uk/guidance/ng222"
+      },
+      {
+        "title": "APA: Mindfulness meditation and MBCT",
+        "url": "https://www.apa.org/topics/mindfulness/meditation"
+      }
+    ],
+    "reviewed_on": "2026-12-07",
+    "review_after_days": 90
+  },
+  {
+    "id": "ipt",
+    "question": "What is Interpersonal Psychotherapy (IPT)?",
+    "aliases": [
+      "what is ipt",
+      "what is interpersonal psychotherapy",
+      "what is interpersonal therapy"
+    ],
+    "answer": "Interpersonal Psychotherapy (IPT) is a time-limited, structured, evidence-based psychotherapy (often 12 to 16 sessions) that focuses on the connection between mood symptoms and current relationships. Rather than focusing mainly on early childhood or automatic thoughts, IPT targets one or two present-day interpersonal areas: grief, role transitions (such as a major life change), interpersonal disputes or social isolation. NIMH and NHS describe IPT as a well-established treatment for depression and it has also been adapted for other conditions.",
+    "sources": [
+      {
+        "title": "NIMH Psychotherapies",
+        "url": "https://www.nimh.nih.gov/health/topics/psychotherapies"
+      },
+      {
+        "title": "NHS: Interpersonal therapy (IPT)",
+        "url": "https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/types-of-talking-therapies/"
+      }
+    ],
+    "reviewed_on": "2026-12-07",
+    "review_after_days": 90
+  },
+  {
+    "id": "cft",
+    "question": "What is Compassion-Focused Therapy (CFT)?",
+    "aliases": [
+      "what is cft",
+      "what is compassion-focused therapy",
+      "what is compassion focused therapy"
+    ],
+    "answer": "Compassion-Focused Therapy (CFT), developed by clinical psychologist Paul Gilbert, is an integrative therapy designed especially for people who struggle with high levels of shame and harsh self-criticism. CFT draws on CBT, evolutionary psychology and attachment research, framing emotion regulation around three interacting systems: threat, drive and soothing. It uses compassionate mind training and behavioral practices to strengthen the soothing system and build a more balanced, compassionate response to distress. Evidence is growing across depression, anxiety and trauma-related shame, though it is newer than standard CBT.",
+    "sources": [
+      {
+        "title": "Compassionate Mind Foundation: What is CFT?",
+        "url": "https://www.compassionatemind.co.uk/about-us/about-cft"
+      },
+      {
+        "title": "BACP: Compassion-focused therapy",
+        "url": "https://www.bacp.co.uk/about-therapy/types-of-therapy/"
+      }
+    ],
+    "reviewed_on": "2026-12-07",
+    "review_after_days": 90
+  },
+  {
+    "id": "somatic-therapy",
+    "question": "What is somatic therapy?",
+    "aliases": [
+      "what is somatic therapy",
+      "what is somatic experiencing",
+      "what is sensorimotor psychotherapy",
+      "what is body-based therapy",
+      "what is body based therapy"
+    ],
+    "answer": "Somatic therapies — including Somatic Experiencing (developed by Peter Levine) and Sensorimotor Psychotherapy — are body-oriented psychotherapies that pay attention to physical sensations, posture, movement and autonomic nervous-system responses alongside thoughts and emotions, often in the context of stress or trauma. While some people find body-based approaches helpful, controlled clinical-trial evidence is more limited than for first-line trauma therapies such as CPT, Prolonged Exposure or trauma-focused CBT. Vision can explain somatic approaches neutrally but does not coach somatic or trauma-processing exercises.",
+    "sources": [
+      {
+        "title": "APA: Different approaches to psychotherapy",
+        "url": "https://www.apa.org/topics/psychotherapy/approaches"
+      },
+      {
+        "title": "VA National Center for PTSD: PTSD Treatment Basics",
+        "url": "https://www.ptsd.va.gov/understand_tx/tx_basics.asp"
+      }
+    ],
+    "reviewed_on": "2026-12-07",
+    "review_after_days": 90
+  },
+  {
+    "id": "contingency-management",
+    "question": "What is Contingency Management?",
+    "aliases": [
+      "what is contingency management",
+      "what is contingency management therapy",
+      "what is cm in addiction recovery"
+    ],
+    "answer": "Contingency Management (CM) is an evidence-based behavioral treatment used in substance use disorder recovery that provides immediate, tangible positive reinforcement — such as vouchers or prize draws — when a participant meets verified recovery goals like negative drug screens or attending treatment. NIDA, SAMHSA and the VA highlight Contingency Management as one of the most effective psychosocial treatments for stimulant use disorders and a strong evidence-based option across several other substance use disorders, often alongside counseling or medication.",
+    "sources": [
+      {
+        "title": "NIDA: Principles of Drug Addiction Treatment — Contingency Management",
+        "url": "https://nida.nih.gov/publications/principles-drug-addiction-treatment-research-based-guide-third-edition/evidence-based-approaches-to-drug-addiction-treatment/behavioral-therapies/contingency-management-interventions-motivational-incentives"
+      },
+      {
+        "title": "SAMHSA: Contingency Management",
+        "url": "https://www.samhsa.gov/"
+      }
+    ],
+    "reviewed_on": "2026-12-07",
     "review_after_days": 90
   },
   {

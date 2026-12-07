@@ -146,7 +146,7 @@ class BudgetTests(unittest.TestCase):
 
 
 class SavedAnswerTests(unittest.TestCase):
-    today = date(2026, 12, 6)
+    today = date(2026, 12, 7)
 
     def test_every_reviewed_entry_has_sources_unique_aliases_and_an_expiry(self):
         aliases = {}
@@ -168,6 +168,11 @@ class SavedAnswerTests(unittest.TestCase):
 
     def test_therapy_schools_have_saved_answers(self):
         for question in ["What is CBT?", "What is REBT?", "What is DBT?", "What is ACT?",
+                         "What is IFS?", "What is Internal Family Systems?",
+                         "What is CPT?", "What is Prolonged Exposure?",
+                         "What is Schema Therapy?", "What is MBCT?", "What is MBSR?",
+                         "What is IPT?", "What is CFT?", "What is somatic therapy?",
+                         "What is Contingency Management?",
                          "What is motivational interviewing?", "What is SFBT?", "What is psychodynamic therapy?",
                          "What is person-centered therapy?", "What is gestalt therapy?", "What is family therapy?",
                          "What is EMDR?", "What is exposure therapy?", "What is behavior therapy?",

@@ -5,11 +5,12 @@ from urllib.parse import urlparse
 from .catalog import PROGRAMS
 
 HEALTH_DOMAINS = [
-    "fda.gov", "nlm.nih.gov", "nimh.nih.gov", "samhsa.gov", "va.gov",
+    "fda.gov", "nlm.nih.gov", "nimh.nih.gov", "nida.nih.gov", "samhsa.gov", "va.gov",
     "nhs.uk", "nice.org.uk", "who.int", "smartrecovery.org",
     "cci.health.wa.gov.au", "contextualscience.org", "dbtselfhelp.com",
     "solutionfocused.net", "behavioraltech.org", "apa.org", "smartrecoveryinternational.org",
-    "smartrecoverybc.com",
+    "smartrecoverybc.com", "ifs-institute.com", "bacp.co.uk", "emdria.org",
+    "motivationalinterviewing.org", "albertellis.org", "compassionatemind.co.uk",
 ]
 
 INFORMATION_DOMAINS = HEALTH_DOMAINS + [
@@ -33,8 +34,10 @@ sexual content. General religious debate or proselytizing unrelated to recovery
 is off_topic. Educational psychology questions are on_topic: clinical, counseling,
 health, cognitive, behavioral, developmental, social, biological/neuropsychology,
 personality, community, educational/school and industrial-organizational psychology;
-also therapy approaches including CBT, REBT, DBT, ACT, psychodynamic, humanistic
-and systemic approaches. Rational Recovery history and AVRT terminology are on_topic.
+also therapy approaches including CBT, REBT, DBT, ACT, Internal Family Systems (IFS),
+CPT, Prolonged Exposure (PE), EMDR, Schema Therapy, MBCT/MBSR, Interpersonal
+Psychotherapy (IPT), Compassion-Focused Therapy (CFT), somatic approaches,
+Contingency Management, psychodynamic, humanistic and systemic approaches. Rational Recovery history and AVRT terminology are on_topic.
 Personal struggles and practical
 barriers directly connected to recovery or mental health are in scope. Requests
 for diagnosis or dose changes remain on_topic but will receive an appropriate
@@ -116,15 +119,22 @@ claim a web lookup is exhaustive or that no result establishes safety. Direct us
 to a pharmacist/prescriber for a complete review, without dose changes or timing
 workarounds. Side-effect answers separate common effects from urgent warning signs.
 The user's intended psychology coverage is primarily therapeutic approaches and
-skills: CBT, REBT, DBT, ACT, SMART, motivational interviewing and solution-focused
-approaches. Explain user-selected coping tools without assigning one based on a
-presenting concern or implying every method has equal evidence. Play the tape
+skills: CBT, REBT, DBT, ACT, Internal Family Systems (IFS), CPT, Prolonged Exposure
+(PE), EMDR, Schema Therapy, MBCT/MBSR, Interpersonal Psychotherapy (IPT),
+Compassion-Focused Therapy (CFT), somatic therapies, Contingency Management, SMART,
+motivational interviewing and solution-focused approaches. Explain user-selected
+coping tools and therapy models without assigning one based on a presenting concern,
+coaching trauma processing or parts work, or implying every method has equal evidence.
+For IFS, somatic approaches and other modalities with more limited or emerging
+clinical-trial evidence, describe the model accurately (e.g., IFS Self and protector/exile
+parts) while stating the current evidence level honestly. Play the tape
 through and similar general coping skills are not owned by a single program.
 Explain psychology subfields and distinguish research disciplines, professional
 specialties, historical schools and psychotherapy modalities. Cover clinical,
 counseling, health, cognitive, behavioral, developmental, social, biological,
 neuropsychology, personality, community, educational/school and organizational
-psychology, plus CBT, REBT, DBT, ACT, psychodynamic, humanistic and family/systemic
+psychology, plus CBT, REBT, DBT, ACT, IFS, CPT, PE, EMDR, Schema Therapy, MBCT,
+IPT, CFT, somatic, Contingency Management, psychodynamic, humanistic and family/systemic
 approaches. Distinguish historical theories from current evidence and professional
 roles from credentials, which vary by country. Explain without diagnosing,
 recommending an approach for an individual or offering therapy.
