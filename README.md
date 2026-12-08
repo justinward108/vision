@@ -16,12 +16,13 @@ The tool catalog contains the 64 teaching-card tools from `Recovery_Meeting_Mega
 | `/tools` | Browse the skills and tools library by name; choose an entry to read its explanation |
 | `/tool` | Explain a library entry, with its approach's description and qualities, and start its exercise |
 | `/exercise` | Step-by-step walkthrough of any skill or tool. Answer (type a response, shown back to you), Begin, Next/Skip, Back, Clarify (saved help or a typed question), My answers, Pause, Resume and Stop |
-| `/ask` | Cited recovery-program, mental-health and treatment information |
+| `/ask` | Cited recovery-program, mental-health and treatment information. The reply shows your question first, labeled **Question**, then the answer, labeled **Answer** |
 | `/side-effects medicine: country:` | Current sourced common effects and serious warning information |
 | `/interactions medicines: country:` | Limited sourced interaction lookup for entered medicines/products |
 | `/skills approach:` | Browse the library by approach, with a factual description of the approach |
 | `/skill name:` | Explain a library entry, with its approach's description and qualities; researched lookup for a skill outside the library |
 | `/find problem:` | Describe what you are struggling with and find matching skills and exercises |
+| `/approach` | Browse the 17 therapy approaches; choose one to read what it is and see its skills and tools |
 | `/medication` | Information about approved uses, common off-label uses, evidence, side effects and warnings, with country supplied |
 | `/worksheet` | Search the worksheet library by name, topic or discipline; choose one to read about it |
 | `/fill` | Fill out an interactive worksheet here in Discord, one question at a time |
@@ -50,6 +51,10 @@ Skills and tools are one library, not two concepts: the 64 entries in `data/tool
 ## Finding help for a specific problem
 
 `/find` matches a description of what someone is struggling with — urges, anxiety, low mood, self-esteem, sleep, and eleven more — to library entries that can help. Matching is keyword-based and local, using the problem list in `data/problems.json` and the problem tags on each tool: no AI call, and no question text is stored. A description that matches a problem opens that problem's entries in the library browser, where any entry can be read and started as an exercise. For example, describing a craving leads to the urge tools, including urge surfing, and the guided walkthrough with practical next steps — not just a definition. If the description matches more than one problem, the others are named as related. If nothing matches, Vision offers a list of problems to choose from. Crisis language gets the safety message instead of a match.
+
+## Therapy approaches
+
+`/approach` browses the 17 approaches in `data/approaches.json` — CBT, REBT, DBT, ACT, SMART, MI, SFBT, General, IFS, CPT, PE, Schema, MBCT, IPT, CFT, somatic and CM. Choosing one shows its factual description, qualities and sources, drawn from the source-checked saved FAQ answers. A **Browse its tools** button opens that approach's skills and tools in the library browser, where each entry can be read and started as an exercise. Naming an approach (`/approach IFS`, or a partial name like `cognitive`) jumps straight to it, or to a short list when several match. Nine approaches — IFS, CPT, PE, Schema, MBCT, IPT, CFT, somatic and CM — have no library entries tagged to them yet, so their button says so honestly instead of showing an empty list; the explanation and the `/faq` answer are still there. No AI call is used.
 
 ## Worksheet library
 
@@ -156,7 +161,7 @@ The service creates `/var/lib/vision` and restricts filesystem writes to it. Con
 
 ## Validation and launch status
 
-One hundred and seven local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, the unified library browser, approach facts and exercise start buttons, the problem finder, the worksheet library, interactive worksheet forms and DM export, saved-answer matching and expiry, zero-call/quota behavior, private FAQ replies, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
+One hundred and sixteen local automated tests pass using mocked OpenAI and Discord interactions. They cover all 64 tools, the unified library browser, approach facts and exercise start buttons, the `/approach` browser, the problem finder, the worksheet library, interactive worksheet forms and DM export, saved-answer matching and expiry, zero-call/quota behavior, private FAQ replies, lookup by name/ID, neutral prompt content, citation provenance, URL restrictions, quota persistence, concurrent quota reservations, UTC rollover, user-bound controls, duplicate button behavior, emergency routing and the normal command registration path. Dependencies were checked with discord.py 2.7.1 and aiohttp 3.14.5 on Python 3.15.1 in the available Windows environment.
 
 Linux service startup, Discord server installation, model access and live clinical-answer quality still need acceptance testing. Before a public launch, review a sample of medication, off-label, resource, adversarial and crisis answers with a qualified reviewer and test in a private Discord server. Actual source content, clinical accuracy and local service availability cannot be established by mocked responses.
 

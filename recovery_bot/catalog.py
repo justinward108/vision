@@ -32,6 +32,23 @@ def tools_for_problem(problem_id: str) -> list[dict]:
     return [tool for tool in TOOLS if problem_id in tool.get("problems", [])]
 
 
+def tools_for_approach(approach_id: str) -> list[dict]:
+    wanted = approach_id.strip().casefold()
+    return [tool for tool in TOOLS
+            if any(a.casefold() == wanted for a in tool.get("approaches", []))]
+
+
+def find_approach(query: str) -> list[dict]:
+    query = query.strip().casefold()
+    if not query:
+        return []
+    exact = [a for a in APPROACHES if a["id"].casefold() == query]
+    if exact:
+        return exact
+    return [a for a in APPROACHES
+            if query in a["id"].casefold() or query in a["name"].casefold()]
+
+
 def find_worksheets(search: str = "", discipline: str = "") -> list[dict]:
     query = search.strip().casefold()
     discipline = discipline.strip().casefold()
@@ -106,9 +123,9 @@ def approach_card(approach: dict) -> str:
     links = "\n".join(f"[{source['title']}]({source['url']})" for source in approach["sources"])
     qualities = "\n".join(f"• {quality}" for quality in approach["qualities"])
     return (
-        f"**{approach['name']}**\n{approach['description']}\n\n"
+        f"**Approach: {approach['name']}**\n{approach['description']}\n\n"
         f"**Qualities**\n{qualities}\n\n{links}\n\n"
-        f"Use `/skills approach:{approach['id']}` to browse its tools, or `/faq` for the full saved answer."
+        "Use the button below to browse its skills and tools, or `/faq` for the full saved answer."
     )
 
 

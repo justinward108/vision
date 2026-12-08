@@ -237,6 +237,7 @@ class ClarifyModal(discord.ui.Modal):
         await send_answer(
             interaction.client, interaction, clarify_request(view.tool_id, view.step, question), "information",
             preface=saved + "\n\nLooking up your question…",
+            display_question=question,
         )
 
 

@@ -11,8 +11,9 @@ import math
 import discord
 
 from .catalog import (
-    BY_ID, PROBLEMS, PROBLEMS_BY_ID, WORKSHEETS_BY_ID,
-    form_for_worksheet, problem_intro, tool_card, tools_for_problem, worksheet_card,
+    APPROACHES, BY_ID, PROBLEMS, PROBLEMS_BY_ID, WORKSHEETS_BY_ID,
+    approach_card, form_for_worksheet, problem_intro, tool_card,
+    tools_for_approach, tools_for_problem, worksheet_card,
 )
 from .exercises import ExerciseView, exercise_text
 from .forms import WorksheetFormView, form_text
@@ -125,9 +126,116 @@ class ToolCardView(discord.ui.View):
         self.stop()
 
 
+def approach_page(approaches, page, title="Approaches"):
+    pages = max(1, math.ceil(len(approaches) / PAGE_SIZE))
+    rows = "\n".join(f"**{a['id']}** {a['name']}" for a in approaches[(page - 1) * PAGE_SIZE:page * PAGE_SIZE])
+    text = f"**{title} · page {page}/{pages}**\n" + (rows or "No matching approach. Try CBT, IFS, DBT or ACT.")
+    return (
+        text + "\n\nChoose an approach from the dropdown below to read what it is, "
+        "its qualities and its sources, then browse its skills and tools. "
+        "Use Previous / Next to browse. Buttons expire after 15 minutes; rerun the command to reopen."
+    )
+
+
+class ApproachView(discord.ui.View):
+    """Paged, user-bound browser for the therapy approaches."""
+
+    def __init__(self, user_id, approaches, page=1, title="Approaches"):
+        super().__init__(timeout=CONTROL_TIMEOUT)
+        self.user_id = user_id
+        self.approaches = tuple(approaches)
+        self.page = page
+        self.pages = max(1, math.ceil(len(self.approaches) / PAGE_SIZE))
+        self.title = title
+        self.previous.disabled = page <= 1
+        self.next.disabled = page >= self.pages
+        visible = self.approaches[(page - 1) * PAGE_SIZE:page * PAGE_SIZE]
+        if visible:
+            self.add_item(ApproachSelect(visible))
+
+    async def interaction_check(self, interaction):
+        if interaction.user.id != self.user_id:
+            await interaction.response.send_message("Run `/approach` to open your own private list.", ephemeral=True)
+            return False
+        return True
+
+    async def show(self, interaction, page):
+        page = max(1, min(self.pages, page))
+        await interaction.response.edit_message(
+            content=approach_page(self.approaches, page, self.title),
+            view=ApproachView(self.user_id, self.approaches, page, self.title),
+        )
+        self.stop()
+
+    @discord.ui.button(label="Previous", style=discord.ButtonStyle.secondary)
+    async def previous(self, interaction, button):
+        await self.show(interaction, self.page - 1)
+
+    @discord.ui.button(label="Next", style=discord.ButtonStyle.primary)
+    async def next(self, interaction, button):
+        await self.show(interaction, self.page + 1)
+
+
+class ApproachSelect(discord.ui.Select):
+    def __init__(self, approaches):
+        self.approaches = tuple(approaches)
+        super().__init__(
+            placeholder="Choose an approach to read about it",
+            options=[discord.SelectOption(label=f"{a['id']} · {a['name']}"[:100], value=a["id"])
+                     for a in approaches],
+            row=1,
+        )
+
+    async def callback(self, interaction):
+        approach = next((a for a in APPROACHES if a["id"] == self.values[0]), None)
+        if approach is None:
+            await interaction.response.send_message(
+                "That approach is no longer available. Run `/approach` to refresh the list.", ephemeral=True)
+            return
+        await interaction.response.send_message(
+            approach_card(approach),
+            view=ApproachCardView(interaction.user.id, approach),
+            ephemeral=True,
+            allowed_mentions=discord.AllowedMentions.none(),
+        )
+
+
+class ApproachCardView(discord.ui.View):
+    """Actions for one approach's explanation: browse its skills and tools."""
+
+    def __init__(self, user_id, approach):
+        super().__init__(timeout=CONTROL_TIMEOUT)
+        self.user_id = user_id
+        self.approach = approach
+
+    async def interaction_check(self, interaction):
+        if interaction.user.id != self.user_id:
+            await interaction.response.send_message("This explanation belongs to another user.", ephemeral=True)
+            return False
+        return True
+
+    @discord.ui.button(label="Browse its tools", style=discord.ButtonStyle.primary)
+    async def browse_tools(self, interaction, button):
+        tools = tools_for_approach(self.approach["id"])
+        if not tools:
+            await interaction.response.send_message(
+                f"No skills or tools in the library are tagged to **{self.approach['name']}** yet. "
+                "Use `/faq` for the full saved answer on this approach, or `/ask` to research it.",
+                ephemeral=True,
+            )
+            return
+        title = f"Skills & tools · {self.approach['id']}"
+        intro = f"**{self.approach['name']}** — {self.approach['description']}"
+        await interaction.response.send_message(
+            library_page(tools, 1, title, intro),
+            view=LibraryView(interaction.user.id, tools, 1, title, intro),
+            ephemeral=True,
+        )
+        self.stop()
+
+
 class ProblemPickerView(discord.ui.View):
     """Choose a problem when /find could not match the description."""
-
     def __init__(self, user_id):
         super().__init__(timeout=CONTROL_TIMEOUT)
         self.user_id = user_id
@@ -318,5 +426,6 @@ class WorksheetSearchView(discord.ui.View):
             f"Find a worksheet or resource for: {self.search}. Verify whether it is a direct download, "
             "a web page, or requires payment/registration. Prefer official or reputable sources.",
             "worksheet",
+            display_question=f"Find a worksheet or resource for: {self.search}",
         )
         self.stop()

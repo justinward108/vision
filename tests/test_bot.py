@@ -523,7 +523,7 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         bot = RecoveryBot(self.settings)
         self.assertEqual(
             {command.name for command in bot.tree.get_commands()},
-            {"side-effects", "interactions", "skills", "skill", "steps", "traditions", "just-for-today", "vision-help", "faq", "tools", "tool", "exercise", "ask", "medication", "worksheet", "resources", "find", "fill"},
+            {"side-effects", "interactions", "skills", "skill", "steps", "traditions", "just-for-today", "vision-help", "faq", "tools", "tool", "exercise", "ask", "medication", "worksheet", "resources", "find", "fill", "approach"},
         )
         self.assertFalse(bot.intents.message_content)
         await bot.close()
@@ -537,7 +537,9 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         command = bot.tree.get_command("medication")
         await command.callback(interaction, "sertraline", "US")
         interaction.response.defer.assert_awaited_once_with(ephemeral=True, thinking=True)
-        interaction.followup.send.assert_awaited_once()
+        self.assertEqual(interaction.followup.send.await_count, 2)
+        question = interaction.followup.send.call_args_list[0].kwargs["embed"].description
+        self.assertTrue(question.startswith("**Question**\nsertraline (US) — Uses, side effects and warnings"))
         self.assertTrue(interaction.followup.send.call_args.kwargs["ephemeral"])
         request = session.calls[1][1]["json"]
         self.assertIn("sertraline", request["input"])
@@ -637,6 +639,60 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(session.calls, [])
         self.assertTrue(interaction.followup.send.call_args.kwargs["ephemeral"])
         await bot.close()
+
+    async def test_ask_shows_the_question_before_the_answer(self):
+        bot = RecoveryBot(self.settings)
+        interaction = AsyncMock()
+        interaction.user.id = 100
+        bot.answers = AsyncMock()
+        bot.answers.answer.return_value = "Sex and Love Addicts Anonymous is a twelve-step fellowship."
+        await bot.tree.get_command("ask").callback(interaction, "What is SLAA?")
+        calls = interaction.followup.send.call_args_list
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(calls[0].kwargs["embed"].description.startswith("**Question**\nWhat is SLAA?"))
+        self.assertTrue(calls[1].kwargs["embed"].description.startswith("**Answer**\nSex and Love"))
+        await bot.close()
+
+    async def test_ask_labels_only_the_first_answer_chunk(self):
+        bot = RecoveryBot(self.settings)
+        interaction = AsyncMock()
+        interaction.user.id = 100
+        bot.answers = AsyncMock()
+        bot.answers.answer.return_value = "word " * 500
+        await bot.tree.get_command("ask").callback(interaction, "What is SLAA?")
+        calls = interaction.followup.send.call_args_list
+        self.assertEqual(len(calls), 3)
+        self.assertTrue(calls[0].kwargs["embed"].description.startswith("**Question**"))
+        self.assertTrue(calls[1].kwargs["embed"].description.startswith("**Answer**"))
+        self.assertFalse(calls[2].kwargs["embed"].description.startswith("**Answer**"))
+        await bot.close()
+
+    async def test_side_effects_shows_the_request_before_the_answer(self):
+        bot = RecoveryBot(self.settings)
+        interaction = AsyncMock()
+        interaction.user.id = 100
+        bot.answers = AsyncMock()
+        bot.answers.answer.return_value = "Common effects include nausea. [label](https://www.fda.gov/a)"
+        await bot.tree.get_command("side-effects").callback(interaction, "sertraline", "US", "tablet")
+        calls = interaction.followup.send.call_args_list
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(calls[0].kwargs["embed"].description.startswith(
+            "**Question**\nSide effects of sertraline (tablet) in US"))
+        self.assertTrue(calls[1].kwargs["embed"].description.startswith("**Answer**\nCommon effects"))
+        await bot.close()
+
+    async def test_clarify_shows_the_typed_question(self):
+        view = ExerciseView(100, "T21", 0, {0: "PRIVATE ANSWER TEXT", FOCUS: "PRIVATE FOCUS"})
+        modal = ClarifyModal(view)
+        modal.question._value = "What counts as a situation?"
+        submit = AsyncMock()
+        submit.client.answers.answer = AsyncMock(return_value="Sourced explanation [x](https://www.nimh.nih.gov/a)")
+        await modal.on_submit(submit)
+        calls = submit.followup.send.call_args_list
+        self.assertEqual(len(calls), 2)
+        self.assertTrue(calls[0].kwargs["embed"].description.startswith("**Question**\nWhat counts as a situation?"))
+        self.assertTrue(calls[1].kwargs["embed"].description.startswith("**Answer**\nSourced explanation"))
+        self.assertNotIn("PRIVATE", calls[0].kwargs["embed"].description)
 
 
 if __name__ == "__main__":

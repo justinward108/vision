@@ -117,6 +117,7 @@ class FindCommandTests(unittest.IsolatedAsyncioTestCase):
         call = interaction.response.send_message.call_args
         self.assertTrue(call.kwargs["ephemeral"])
         self.assertIn("could not match", call.args[0])
+        self.assertIn('"something random xyz"', call.args[0])
         self.assertIsInstance(call.kwargs["view"], ProblemPickerView)
 
     async def test_crisis_language_gets_the_safety_message(self):

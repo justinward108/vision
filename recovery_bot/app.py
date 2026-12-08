@@ -11,16 +11,17 @@ from .answers import AnswerService, AnswerUnavailable, split_answer
 from .budget import Budget, BudgetExceeded
 from .catalog import (
     APPROACHES, DISCIPLINES, PROBLEMS, PROGRAMS, WORKSHEETS, WORKSHEET_FORMS,
-    WORKSHEETS_BY_ID, find_tools, find_worksheets, form_for_worksheet,
-    match_problems, problem_intro, tool_card, tools_for_problem,
+    WORKSHEETS_BY_ID, approach_card, find_approach, find_tools, find_worksheets,
+    form_for_worksheet, match_problems, problem_intro, tool_card, tools_for_problem,
 )
 from .config import Settings
 from .exercises import ExerciseView, exercise_text
 from .forms import WorksheetFormView, form_text
 from .faq import FAQS, current_entry
 from .library import (
-    PAGE_SIZE, LibraryView, ProblemPickerView, ToolCardView,
-    WorksheetSearchView, WorksheetView, library_page, worksheet_page,
+    PAGE_SIZE, ApproachCardView, ApproachView, LibraryView, ProblemPickerView,
+    ToolCardView, WorksheetSearchView, WorksheetView, approach_page, library_page,
+    worksheet_page,
 )
 from .pagination import FAQPages, faq_page
 from .policy import EMERGENCY_MESSAGE, possible_emergency
@@ -55,7 +56,13 @@ class RecoveryBot(discord.Client):
         await super().close()
 
 
-async def send_answer(bot: RecoveryBot, interaction: discord.Interaction, question: str, kind: str, preface: str | None = None):
+def _echo(text: str, limit: int = 100) -> str:
+    """One user-typed line, shortened for titles and error messages."""
+    one_line = " ".join(str(text).split())
+    return one_line if len(one_line) <= limit else one_line[: max(1, limit - 1)].rstrip() + "…"
+
+
+async def send_answer(bot: RecoveryBot, interaction: discord.Interaction, question: str, kind: str, preface: str | None = None, display_question: str | None = None):
     if possible_emergency(question):
         await interaction.response.send_message(EMERGENCY_MESSAGE, ephemeral=True)
         return
@@ -66,6 +73,13 @@ async def send_answer(bot: RecoveryBot, interaction: discord.Interaction, questi
     else:
         await interaction.response.defer(ephemeral=True, thinking=True)
     try:
+        if display_question is not None:
+            # Show what was asked first, so the answer is never separated from its question.
+            for chunk in split_answer(f"**Question**\n{display_question}"):
+                await interaction.followup.send(
+                    embed=discord.Embed(description=chunk),
+                    ephemeral=True, allowed_mentions=discord.AllowedMentions.none(),
+                )
         answer = await bot.answers.answer(interaction.user.id, question, kind)
         chunks = split_answer(answer)
     except (AnswerUnavailable, BudgetExceeded) as error:
@@ -77,9 +91,10 @@ async def send_answer(bot: RecoveryBot, interaction: discord.Interaction, questi
         await interaction.followup.send("The lookup failed. Please try again later.", ephemeral=True)
         return
     # One embed per message keeps UTF-16 sizes below Discord's limits, including emoji.
-    for chunk in chunks:
+    for index, chunk in enumerate(chunks):
+        text = f"**Answer**\n{chunk}" if display_question is not None and index == 0 else chunk
         await interaction.followup.send(
-            embed=discord.Embed(description=chunk),
+            embed=discord.Embed(description=text),
             ephemeral=True, allowed_mentions=discord.AllowedMentions.none(),
         )
 
@@ -91,32 +106,33 @@ def register_commands(bot: RecoveryBot):
     @bot.tree.command(name="vision-help", description="Commands, privacy and information boundaries")
     async def help_command(interaction: discord.Interaction):
         await interaction.response.send_message(
-            "**Vision**\n`/tools` and `/skills` browse one library of 64 skills and tools. "
-            "Choose any entry to read what it is, what its approach is like, and start its guided exercise. "
-            "`/tool` and `/skill` explain one entry directly. "
-            "`/find` matches a problem you describe, like urges or anxiety, to skills and exercises. "
-            "`/faq` lists saved answers that use no paid AI lookup, including CBT, REBT, DBT, ACT, IFS and other schools of therapy. "
-            "`/steps` and `/traditions` link to program literature; `/just-for-today` finds daily readings. "
-            "`/exercise` walks through a skill or tool step by step: type your answers and Vision shows them back to you. `/worksheet` searches the worksheet library by name and discipline. Worksheets marked ✎ can be filled out with `/fill`. "
-            "`/side-effects` and `/interactions` research medicines. "
-            "`/ask` explains recovery programs (12-step, secular and faith-based), "
-            "treatments and mental-health information. `/medication` "
-            "looks up uses, common off-label uses and side effects. `/resources` "
-            "looks for non-police crisis and peer services.\n\n"
-            "Replies are visible only to you in Discord. Saved answers stay local. Other `/ask` questions, "
-            "`/medication`, `/resources` and `/worksheet`'s web search go to OpenAI and may lead "
-            "to web searches. Omit identifying details. The bot stores usage counts, "
-            "not question text or exercise answers. Discord and OpenAI have their "
-            "own data policies. Exercise and worksheet answers are shown back to you in the private "
-            "message and kept in memory only while it is open; they are never "
-            "saved or sent to OpenAI. A question typed into Clarify is sent to OpenAI.\n\n"
-            "This is general information. It cannot monitor safety or dispatch help. "
+            "**Vision**\n\n"
+            "**When you're struggling**\n"
+            "`/find` — describe it (urges, anxiety, low mood…) and get matching skills\n"
+            "`/tools` — browse all 64 skills and tools; `/skills` browses by approach; `/tool` explains one directly\n"
+            "`/exercise` — walk through a skill step by step; your answers are shown back to you\n\n"
+            "**Learn about therapy**\n"
+            "`/approach` — read what each therapy approach is, and see its skills\n"
+            "`/faq` — saved, source-checked answers (no AI lookup): CBT, DBT, ACT, IFS and more\n\n"
+            "**Worksheets**\n"
+            "`/worksheet` — search the library by name, topic or discipline\n"
+            "`/fill` — fill out a worksheet here, one question at a time (marked ✎)\n\n"
+            "**Ask a question**\n"
+            "`/ask` — cited recovery and mental-health information; your question is shown back, then the answer\n"
+            "`/medication`, `/side-effects`, `/interactions` — medicine lookups\n"
+            "`/resources` — non-police crisis and peer support near you\n\n"
+            "**Programs**\n"
+            "`/steps`, `/traditions`, `/just-for-today` — official program literature and daily readings\n\n"
+            "Replies are visible only to you. Saved answers stay local; `/ask`, `/medication`, `/resources` "
+            "and worksheet web searches go to OpenAI and may search the web. Omit identifying details. "
+            "Exercise and worksheet answers are kept in memory only while open, never saved or sent to OpenAI. "
+            "A question typed into Clarify is sent to OpenAI.\n\n"
+            "This is general information, not medical advice. It cannot monitor safety or dispatch help. "
             "In immediate medical danger, seek urgent medical care.\n\n"
-            f"AI limits are {bot.settings.daily_limit} questions per UTC day for this bot "
-            f"and {bot.settings.user_daily_limit} per person. "
-            f"{bot.settings.off_topic_threshold} off-topic questions within {bot.settings.off_topic_window_minutes} minutes "
-            f"pause AI questions for {bot.settings.off_topic_cooldown_minutes} minutes. "
-            "Tools, exercises and worksheets do not use AI; only questions typed into Clarify do.",
+            f"AI limits: {bot.settings.daily_limit} questions per bot per UTC day, "
+            f"{bot.settings.user_daily_limit} per person. {bot.settings.off_topic_threshold} off-topic questions "
+            f"in {bot.settings.off_topic_window_minutes} minutes pauses AI questions for "
+            f"{bot.settings.off_topic_cooldown_minutes} minutes.",
             ephemeral=True,
         )
 
@@ -143,7 +159,7 @@ def register_commands(bot: RecoveryBot):
         matches = [p for p in PROGRAMS if program.strip().casefold()
                    in [v.casefold() for v in [p["name"], *p["aliases"]]]]
         if len(matches) != 1:
-            await interaction.response.send_message("Choose a program from autocomplete. Use `/ask` for a fellowship not listed yet.", ephemeral=True)
+            await interaction.response.send_message(f"No program matches \"{_echo(program)}\". Choose a program from autocomplete. Use `/ask` for a fellowship not listed yet.", ephemeral=True)
             return
         chosen = matches[0]
         if resource in {"steps", "traditions"} and not chosen["twelve_step"]:
@@ -158,7 +174,8 @@ def register_commands(bot: RecoveryBot):
             await interaction.response.send_message(f"**{chosen['name']} · {title}**\n{url}\n\n{note}\nNo paid AI lookup used.", ephemeral=True)
         else:
             await send_answer(bot, interaction,
-                f"For {chosen['name']} ({chosen['url']}), find the official {resource if resource != 'daily' else 'daily reading such as Just for Today'}. Link to its official source without reproducing full copyrighted text. Do not substitute another fellowship. Verify availability and access requirements; if none can be verified, say so. For daily readings verify the displayed date and timezone rather than assuming UTC means the publisher's today.", "information")
+                f"For {chosen['name']} ({chosen['url']}), find the official {resource if resource != 'daily' else 'daily reading such as Just for Today'}. Link to its official source without reproducing full copyrighted text. Do not substitute another fellowship. Verify availability and access requirements; if none can be verified, say so. For daily readings verify the displayed date and timezone rather than assuming UTC means the publisher's today.", "information",
+                display_question=f"{chosen['name']} — official {resource if resource != 'daily' else 'daily reading'}")
 
     @bot.tree.command(name="steps", description="Get a program's official steps source")
     @app_commands.autocomplete(program=program_autocomplete)
@@ -182,9 +199,10 @@ def register_commands(bot: RecoveryBot):
         if not 1 <= page <= pages:
             await interaction.response.send_message(f"Choose a page from 1 to {pages}.", ephemeral=True)
             return
+        title = "Skills & tools" + (f" · matching \"{_echo(search)}\"" if search.strip() else "")
         await interaction.response.send_message(
-            library_page(tools, page, "Skills & tools"),
-            view=LibraryView(interaction.user.id, tools, page, "Skills & tools"),
+            library_page(tools, page, title),
+            view=LibraryView(interaction.user.id, tools, page, title),
             ephemeral=True,
         )
 
@@ -193,7 +211,7 @@ def register_commands(bot: RecoveryBot):
     async def tool_command(interaction: discord.Interaction, tool: str):
         matches = find_tools(tool)
         if len(matches) != 1:
-            await interaction.response.send_message("Choose a tool ID from `/tools`.", ephemeral=True)
+            await interaction.response.send_message(f"No entry matches \"{_echo(tool)}\". Choose a tool ID from `/tools`.", ephemeral=True)
             return
         await interaction.response.send_message(
             tool_card(matches[0]),
@@ -213,12 +231,12 @@ def register_commands(bot: RecoveryBot):
         elif matches:
             await interaction.response.send_message(
                 library_page(matches, 1, "Skills & tools",
-                             "Several entries match. Choose one below to read its explanation, then start its exercise."),
+                             f"Several entries match \"{_echo(tool)}\". Choose one below to read its explanation, then start its exercise."),
                 view=LibraryView(interaction.user.id, matches, 1, "Skills & tools"),
                 ephemeral=True,
             )
         else:
-            await interaction.response.send_message("Choose a skill or tool ID from `/tools`.", ephemeral=True)
+            await interaction.response.send_message(f"No entry matches \"{_echo(tool)}\". Choose a skill or tool ID from `/tools`.", ephemeral=True)
             return
 
     async def problem_autocomplete(interaction: discord.Interaction, current: str):
@@ -249,22 +267,63 @@ def register_commands(bot: RecoveryBot):
             )
             return
         await interaction.response.send_message(
-            "Vision could not match that description to a problem it knows. Choose one below to see its skills and exercises.",
+            f"Vision could not match \"{_echo(problem, 200)}\" to a problem it knows. Choose one below to see its skills and exercises.",
             view=ProblemPickerView(interaction.user.id),
+            ephemeral=True,
+        )
+
+    async def approach_autocomplete(interaction: discord.Interaction, current: str):
+        current = current.casefold()
+        return [app_commands.Choice(name=f"{a['id']} · {a['name']}"[:100], value=a["id"])
+                for a in APPROACHES
+                if not current or current in a["id"].casefold() or current in a["name"].casefold()][:25]
+
+    @bot.tree.command(name="approach", description="Browse therapy approaches: read what each is and see its skills and tools")
+    @app_commands.autocomplete(approach=approach_autocomplete)
+    async def approach_command(interaction: discord.Interaction, approach: str = "", page: int = 1):
+        if approach.strip():
+            matches = find_approach(approach)
+            if len(matches) == 1:
+                chosen = matches[0]
+                await interaction.response.send_message(
+                    approach_card(chosen),
+                    view=ApproachCardView(interaction.user.id, chosen),
+                    ephemeral=True,
+                )
+                return
+            if matches:
+                await interaction.response.send_message(
+                    approach_page(matches, 1, "Approaches"),
+                    view=ApproachView(interaction.user.id, matches, 1, "Approaches"),
+                    ephemeral=True,
+                )
+                return
+            await interaction.response.send_message(
+                f"No approach matches \"{_echo(approach)}\". Try CBT, IFS, DBT, ACT or SMART.", ephemeral=True)
+            return
+        pages = max(1, math.ceil(len(APPROACHES) / PAGE_SIZE))
+        if not 1 <= page <= pages:
+            await interaction.response.send_message(f"Choose a page from 1 to {pages}.", ephemeral=True)
+            return
+        await interaction.response.send_message(
+            approach_page(APPROACHES, page, "Approaches"),
+            view=ApproachView(interaction.user.id, APPROACHES, page, "Approaches"),
             ephemeral=True,
         )
 
     @bot.tree.command(name="ask", description="Get cited recovery or mental-health information")
     async def ask_command(interaction: discord.Interaction, question: str):
-        await send_answer(bot, interaction, question, "information")
+        await send_answer(bot, interaction, question, "information", display_question=question)
 
     @bot.tree.command(name="side-effects", description="Research a medicine's common and serious side effects")
     async def side_effects_command(interaction: discord.Interaction, medicine: str, country: str, formulation: str = "Unspecified"):
-        await send_answer(bot, interaction, f"Side effects lookup. Medicine: {medicine}. Country: {country}. Formulation: {formulation}. Identify the active ingredient and clarify ambiguity before answering. Separate common effects from serious warning signs, cite current labeling, and do not diagnose a symptom or suggest a medication change.", "medication")
+        await send_answer(bot, interaction, f"Side effects lookup. Medicine: {medicine}. Country: {country}. Formulation: {formulation}. Identify the active ingredient and clarify ambiguity before answering. Separate common effects from serious warning signs, cite current labeling, and do not diagnose a symptom or suggest a medication change.", "medication",
+                          display_question=f"Side effects of {medicine} ({formulation}) in {country}")
 
     @bot.tree.command(name="interactions", description="Research possible interactions; not an exhaustive safety check")
     async def interactions_command(interaction: discord.Interaction, medicines: str, country: str):
-        await send_answer(bot, interaction, f"Interaction lookup. Medicines and other products entered: {medicines}. Country: {country}. Require at least two clearly identified active ingredients/products; otherwise ask for clarification. Include OTC products, supplements and alcohol if supplied. Identify ambiguous brands/formulations rather than guessing. Examine each pair and any documented combined risks; identify which pairs could not be verified. Explain documented interaction, evidence and uncertainty with citations. This is a limited information lookup, not a comprehensive interaction database or a declaration of safety. No verified interaction found does not mean safe. Ask a pharmacist or prescriber to review the full list. Do not recommend starting/stopping drugs, changing doses, or timing workarounds.", "medication")
+        await send_answer(bot, interaction, f"Interaction lookup. Medicines and other products entered: {medicines}. Country: {country}. Require at least two clearly identified active ingredients/products; otherwise ask for clarification. Include OTC products, supplements and alcohol if supplied. Identify ambiguous brands/formulations rather than guessing. Examine each pair and any documented combined risks; identify which pairs could not be verified. Explain documented interaction, evidence and uncertainty with citations. This is a limited information lookup, not a comprehensive interaction database or a declaration of safety. No verified interaction found does not mean safe. Ask a pharmacist or prescriber to review the full list. Do not recommend starting/stopping drugs, changing doses, or timing workarounds.", "medication",
+                          display_question=f"Interactions between {medicines} in {country}")
 
     @bot.tree.command(name="skills", description="Browse the skills and tools library by approach")
     async def skills_command(interaction: discord.Interaction, approach: str = "", page: int = 1):
@@ -303,18 +362,20 @@ def register_commands(bot: RecoveryBot):
         elif matches:
             await interaction.response.send_message(
                 library_page(matches, 1, "Skills & tools",
-                             "Several entries match. Choose one below to read its explanation, then start its exercise."),
+                             f"Several entries match \"{_echo(name)}\". Choose one below to read its explanation, then start its exercise."),
                 view=LibraryView(interaction.user.id, matches, 1, "Skills & tools"),
                 ephemeral=True,
             )
         elif not name.strip():
             await interaction.response.send_message("Enter a skill name or ID.", ephemeral=True)
         else:
-            await send_answer(bot, interaction, f"Explain the user-selected coping skill: {name}. Verify its source and method, describe its purpose and neutral steps without filling personal entries or suggesting what to write. Distinguish a skill from full treatment and explain limitations. Do not attribute general coping methods exclusively to one program.", "information")
+            await send_answer(bot, interaction, f"Explain the user-selected coping skill: {name}. Verify its source and method, describe its purpose and neutral steps without filling personal entries or suggesting what to write. Distinguish a skill from full treatment and explain limitations. Do not attribute general coping methods exclusively to one program.", "information",
+                              display_question=f"Explain the coping skill: {name}")
 
     @bot.tree.command(name="medication", description="Look up approved and common off-label uses, side effects and warnings")
     async def medication_command(interaction: discord.Interaction, name: str, country: str, question: str = "Uses, side effects and warnings"):
-        await send_answer(bot, interaction, f"Medication: {name}. Country: {country}. Question: {question}", "medication")
+        await send_answer(bot, interaction, f"Medication: {name}. Country: {country}. Question: {question}", "medication",
+                          display_question=f"{name} ({country}) — {question}")
 
     async def discipline_autocomplete(interaction: discord.Interaction, current: str):
         current = current.casefold()
@@ -340,7 +401,7 @@ def register_commands(bot: RecoveryBot):
         if not 1 <= page <= pages:
             await interaction.response.send_message(f"Choose a page from 1 to {pages}.", ephemeral=True)
             return
-        title = "Worksheets" + (f" · {discipline}" if discipline else "")
+        title = "Worksheets" + (f" · {discipline}" if discipline else "") + (f" · matching \"{_echo(search)}\"" if search.strip() else "")
         await interaction.response.send_message(
             worksheet_page(sheets, page, title),
             view=WorksheetView(interaction.user.id, sheets, page, title),
@@ -383,13 +444,14 @@ def register_commands(bot: RecoveryBot):
             )
             return
         await interaction.response.send_message(
-            "Choose a worksheet from autocomplete. Only worksheets marked ✎ in `/worksheet` can be filled out here.",
+            f"No worksheet matches \"{_echo(worksheet)}\". Choose a worksheet from autocomplete. Only worksheets marked ✎ in `/worksheet` can be filled out here.",
             ephemeral=True,
         )
 
     @bot.tree.command(name="resources", description="Find non-police crisis, respite and peer support options")
     async def resources_command(interaction: discord.Interaction, location: str, service: str = "Non-police crisis support"):
-        await send_answer(bot, interaction, f"Location (city/region and country): {location}. Requested service: {service}. Prioritize non-police options. Verify coverage, hours, eligibility and stated police-involvement policy, or mark unknown.", "resources")
+        await send_answer(bot, interaction, f"Location (city/region and country): {location}. Requested service: {service}. Prioritize non-police options. Verify coverage, hours, eligibility and stated police-involvement policy, or mark unknown.", "resources",
+                          display_question=f"{service} near {location}")
 
     @bot.tree.error
     async def command_error(interaction: discord.Interaction, error: app_commands.AppCommandError):

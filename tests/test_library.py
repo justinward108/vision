@@ -7,23 +7,31 @@ from unittest.mock import AsyncMock
 
 from recovery_bot.app import RecoveryBot
 from recovery_bot.catalog import (
-    APPROACHES, APPROACHES_BY_ID, TOOLS, approach_card, find_tools, tool_card,
+    APPROACHES, APPROACHES_BY_ID, TOOLS, approach_card, find_approach, find_tools,
+    tool_card, tools_for_approach,
 )
 from recovery_bot.exercises import ExerciseView
 from recovery_bot.faq import FAQS
 from recovery_bot.library import (
-    PAGE_SIZE, LibraryEntrySelect, LibraryView, ToolCardView, library_page,
+    PAGE_SIZE, ApproachCardView, ApproachView, LibraryEntrySelect, LibraryView,
+    ToolCardView, approach_page, library_page,
 )
 
 
 class ApproachDataTests(unittest.TestCase):
+    def test_approach_card_labels_the_approach(self):
+        card = approach_card(APPROACHES_BY_ID["IFS"])
+        self.assertTrue(card.startswith("**Approach: Internal Family Systems (IFS)**"))
+        self.assertLess(len(card), 2000)
+
     def test_every_tool_approach_has_a_factual_entry(self):
         faq_questions = {entry["question"] for entry in FAQS}
         for approach in APPROACHES:
             self.assertTrue(approach["id"])
             self.assertTrue(approach["name"])
             self.assertTrue(approach["description"].strip())
-            self.assertGreaterEqual(len(approach["qualities"]), 2)
+            self.assertGreaterEqual(len(approach["description"]), 300)
+            self.assertGreaterEqual(len(approach["qualities"]), 4)
             for quality in approach["qualities"]:
                 self.assertTrue(quality.strip())
             self.assertTrue(approach["sources"])
@@ -43,6 +51,18 @@ class ApproachDataTests(unittest.TestCase):
                 self.assertIn(approach["name"], card)
                 self.assertIn(approach["qualities"][0], card)
             self.assertIn("not exclusive ownership", card)
+
+    def test_find_approach_matches_id_then_name(self):
+        self.assertEqual([a["id"] for a in find_approach("ifs")], ["IFS"])
+        self.assertEqual([a["id"] for a in find_approach("cognitive")], ["CBT", "CPT", "MBCT"])
+        self.assertEqual([a["id"] for a in find_approach("general coping")], ["General"])
+        self.assertEqual(find_approach("not a real approach"), [])
+        self.assertEqual(find_approach(""), [])
+
+    def test_tools_for_approach_counts(self):
+        self.assertEqual(len(tools_for_approach("CBT")), 7)
+        self.assertEqual(len(tools_for_approach("cbt")), 7)
+        self.assertEqual(tools_for_approach("IFS"), [])
 
 
 class LibraryViewTests(unittest.IsolatedAsyncioTestCase):
@@ -173,6 +193,19 @@ class LibraryCommandTests(unittest.IsolatedAsyncioTestCase):
             self.assertIn("Qualities:", call.args[0])
             self.assertIsInstance(call.kwargs["view"], ToolCardView)
 
+    async def test_no_match_replies_echo_what_was_typed(self):
+        interaction = self._interaction()
+        await self.bot.tree.get_command("tool").callback(interaction, "not a real tool")
+        self.assertIn('"not a real tool"', interaction.response.send_message.call_args.args[0])
+        missing = self._interaction()
+        await self.bot.tree.get_command("exercise").callback(missing, "not a real tool")
+        self.assertIn('"not a real tool"', missing.response.send_message.call_args.args[0])
+
+    async def test_tools_search_echoes_the_search(self):
+        interaction = self._interaction()
+        await self.bot.tree.get_command("tools").callback(interaction, "urge")
+        self.assertIn('matching "urge"', interaction.response.send_message.call_args.args[0])
+
     async def test_ambiguous_exercise_name_opens_a_picker_instead_of_an_error(self):
         self.assertGreater(len(find_tools("cbt")), 1)
         interaction = self._interaction()
@@ -191,6 +224,108 @@ class LibraryCommandTests(unittest.IsolatedAsyncioTestCase):
         await command.callback(interaction)
         kwargs = interaction.response.send_message.call_args.kwargs
         self.assertTrue(kwargs["ephemeral"])
+
+
+class ApproachCommandTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        from recovery_bot.config import Settings
+        self.settings = Settings(
+            discord_token="fake-discord-token", openai_key="fake-openai-key",
+            state_path=Path(self.temp.name) / "usage.sqlite3", daily_limit=1,
+        )
+        self.bot = RecoveryBot(self.settings)
+
+    async def asyncTearDown(self):
+        await self.bot.close()
+
+    def _interaction(self):
+        interaction = AsyncMock()
+        interaction.user.id = 100
+        return interaction
+
+    def _simple(self, user_id=1):
+        return SimpleNamespace(
+            user=SimpleNamespace(id=user_id),
+            response=SimpleNamespace(send_message=AsyncMock(), edit_message=AsyncMock()),
+        )
+
+    async def test_approach_command_lists_all_seventeen_across_two_pages(self):
+        interaction = self._interaction()
+        await self.bot.tree.get_command("approach").callback(interaction)
+        call = interaction.response.send_message.call_args
+        self.assertTrue(call.kwargs["ephemeral"])
+        self.assertLess(len(call.args[0]), 2000)
+        self.assertIn("Internal Family Systems", call.args[0])
+        self.assertIn("page 1/2", call.args[0])
+        view = call.kwargs["view"]
+        self.assertIsInstance(view, ApproachView)
+        self.assertEqual(view.pages, 2)
+        page_two = self._interaction()
+        await self.bot.tree.get_command("approach").callback(page_two, "", 2)
+        self.assertIn("Contingency Management", page_two.response.send_message.call_args.args[0])
+        self.assertIn("page 2/2", page_two.response.send_message.call_args.args[0])
+
+    async def test_named_approach_shows_its_card_with_a_tools_button(self):
+        interaction = self._interaction()
+        await self.bot.tree.get_command("approach").callback(interaction, "IFS")
+        call = interaction.response.send_message.call_args
+        self.assertIn("Internal Family Systems", call.args[0])
+        self.assertIn("Managers, Firefighters and Exiles", call.args[0])
+        self.assertLess(len(call.args[0]), 2000)
+        view = call.kwargs["view"]
+        self.assertIsInstance(view, ApproachCardView)
+        self.assertEqual(view.approach["id"], "IFS")
+
+    async def test_partial_name_opens_a_picker_and_unknown_names_say_so(self):
+        interaction = self._interaction()
+        await self.bot.tree.get_command("approach").callback(interaction, "cognitive")
+        call = interaction.response.send_message.call_args
+        self.assertIsInstance(call.kwargs["view"], ApproachView)
+        self.assertEqual(len(call.kwargs["view"].approaches), 3)
+        missing = self._interaction()
+        await self.bot.tree.get_command("approach").callback(missing, "not a real approach")
+        self.assertIn('No approach matches "not a real approach"', missing.response.send_message.call_args.args[0])
+
+    async def test_dropdown_selection_shows_the_approach_card(self):
+        view = ApproachView(1, APPROACHES, 1, "Approaches")
+        select = next(item for item in view.children if hasattr(item, "options"))
+        select._values = ["DBT"]
+        interaction = self._simple()
+        await select.callback(interaction)
+        call = interaction.response.send_message.call_args
+        self.assertIn("Dialectical Behavior Therapy", call.args[0])
+        self.assertIn("mindfulness, distress tolerance", call.args[0])
+        self.assertIsInstance(call.kwargs["view"], ApproachCardView)
+        view.stop()
+
+    async def test_browse_tools_opens_the_library_when_tools_exist(self):
+        view = ApproachCardView(1, APPROACHES_BY_ID["CBT"])
+        interaction = self._simple()
+        await view.browse_tools.callback(interaction)
+        call = interaction.response.send_message.call_args
+        self.assertTrue(call.kwargs["ephemeral"])
+        self.assertIn("Skills & tools · CBT", call.args[0])
+        self.assertIsInstance(call.kwargs["view"], LibraryView)
+        self.assertEqual(len(call.kwargs["view"].tools), 7)
+
+    async def test_browse_tools_is_honest_when_no_tools_are_tagged_yet(self):
+        self.assertIn("**IFS** Internal Family Systems (IFS)", approach_page(APPROACHES, 1, "Approaches"))
+        view = ApproachCardView(1, APPROACHES_BY_ID["IFS"])
+        interaction = self._simple()
+        await view.browse_tools.callback(interaction)
+        call = interaction.response.send_message.call_args
+        self.assertIn("No skills or tools", call.args[0])
+        self.assertIn("tagged to", call.args[0])
+
+    async def test_only_original_user_can_browse_an_approach(self):
+        view = ApproachView(1, APPROACHES, 1, "Approaches")
+        stranger = self._simple(user_id=2)
+        self.assertFalse(await view.interaction_check(stranger))
+        self.assertTrue(stranger.response.send_message.call_args.kwargs["ephemeral"])
+        card = ApproachCardView(1, APPROACHES_BY_ID["CBT"])
+        self.assertFalse(await card.interaction_check(stranger))
 
 
 if __name__ == "__main__":
